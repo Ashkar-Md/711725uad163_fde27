@@ -1,0 +1,46 @@
+{
+  "id": "d10-checkpoint",
+  "title": "Day 10 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d10-q-null",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d10-q-predict-books",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d10-q-fill-sql",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d10-q-order-sql",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d10-q-fix-books",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d10-q-thin-books",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d10-q-python-books",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

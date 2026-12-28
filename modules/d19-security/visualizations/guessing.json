@@ -1,0 +1,108 @@
+{
+  "description": "A thief tries one million common passwords on a stolen hash. Make the hash slower.",
+  "alt": "A thief with a clock. With a fast hash, the million guesses take a moment. With a slow hash, they take many hours.",
+  "height": 200,
+  "guess": {
+    "question": "Each hash needs 0.1 seconds. How long do one million guesses take?",
+    "after": "Compare 0.001 seconds with 0.3 seconds.",
+    "options": [
+      {
+        "text": "About 10 seconds"
+      },
+      {
+        "text": "About one hour"
+      },
+      {
+        "text": "More than one day",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "ms",
+      "label": "Time for one hash",
+      "min": 1,
+      "max": 300,
+      "step": 1,
+      "value": 100,
+      "unit": "ms"
+    }
+  ],
+  "values": [
+    {
+      "id": "hours",
+      "formula": "round(ms * 1000 / 360) / 10"
+    },
+    {
+      "id": "m",
+      "formula": "ms"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "lock",
+      "x": 90,
+      "y": 170,
+      "h": 110,
+      "fill": "sand"
+    },
+    {
+      "kind": "object",
+      "name": "magnifier",
+      "x": "150 + 20 * pulse",
+      "y": 160,
+      "h": 60
+    },
+    {
+      "kind": "text",
+      "x": 400,
+      "y": 45,
+      "text": "1,000,000 guesses need {hours} hours",
+      "size": 22
+    },
+    {
+      "kind": "rect",
+      "x": 210,
+      "y": 90,
+      "w": 400,
+      "h": 36,
+      "fill": "light",
+      "round": 8
+    },
+    {
+      "kind": "rect",
+      "x": 210,
+      "y": 90,
+      "w": "400 * ms / 300",
+      "h": 36,
+      "fill": "green",
+      "round": 8
+    },
+    {
+      "kind": "text",
+      "x": 400,
+      "y": 160,
+      "text": "one login needs {m} ms",
+      "size": 20
+    }
+  ],
+  "messages": [
+    {
+      "when": "ms < 20",
+      "text": "The thief is finished before lunch.",
+      "tone": "danger"
+    },
+    {
+      "when": "ms > 250",
+      "text": "Very safe, but the user begins to feel the waiting.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The user does not notice it, but the thief needs days, and for each user again.",
+      "tone": "success"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "description": "Which stage does this work?",
+  "groups": [
+    {
+      "id": "e",
+      "label": "Extract"
+    },
+    {
+      "id": "t",
+      "label": "Transform"
+    },
+    {
+      "id": "l",
+      "label": "Load"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Reading the file of the night",
+      "group": "e",
+      "why": "It gets the data."
+    },
+    {
+      "id": "i2",
+      "text": "Turning 05/06/2027 into 2027-06-05",
+      "group": "t",
+      "why": "It changes the form of a value."
+    },
+    {
+      "id": "i3",
+      "text": "Writing the rows in one transaction",
+      "group": "l",
+      "why": "It saves the result."
+    },
+    {
+      "id": "i4",
+      "text": "Giving a bad row its reason",
+      "group": "t",
+      "why": "Checking belongs to the cleaning."
+    },
+    {
+      "id": "i5",
+      "text": "Keeping a copy of the original file",
+      "group": "e",
+      "why": "The original must stay unchanged."
+    },
+    {
+      "id": "i6",
+      "text": "Updating a ticket that already exists",
+      "group": "l",
+      "why": "The upsert happens in the database."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "description": "Yesterday the file had 900 rows. When should the pipeline ask a person?",
+  "inputs": [
+    {
+      "id": "today",
+      "label": "Rows today",
+      "min": 0,
+      "max": 1500,
+      "step": 50,
+      "value": 850
+    },
+    {
+      "id": "bad",
+      "label": "Bad rows",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "value": 20
+    }
+  ],
+  "outputs": [
+    {
+      "id": "change",
+      "label": "Change from yesterday",
+      "formula": "abs(today - 900) / 900 * 100",
+      "decimals": 0,
+      "unit": "%"
+    },
+    {
+      "id": "share",
+      "label": "Bad rows today",
+      "formula": "if(today > 0, min(100, bad / today * 100), 100)",
+      "decimals": 1,
+      "unit": "%"
+    }
+  ],
+  "messages": [
+    {
+      "when": "today == 0",
+      "text": "The file is empty. Do not delete anything, and call a person.",
+      "tone": "danger"
+    },
+    {
+      "when": "change > 50",
+      "text": "The number of rows is very different. Stop and ask.",
+      "tone": "danger"
+    },
+    {
+      "when": "share > 10",
+      "text": "Too many bad rows. Look for a changed column.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "This looks like a normal night.",
+      "tone": "success"
+    }
+  ]
+}

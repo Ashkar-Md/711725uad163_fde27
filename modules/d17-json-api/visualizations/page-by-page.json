@@ -1,0 +1,113 @@
+{
+  "description": "There are 120 tickets. Choose how many come with each answer.",
+  "alt": "A stack of 120 tickets is cut into pages. Boxes show the number of requests that are needed.",
+  "height": 230,
+  "guess": {
+    "question": "120 tickets come in pages of 20. How many requests do you need for all of them?",
+    "after": "Compare a page size of 10 with a page size of 60.",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "6",
+        "correct": true
+      },
+      {
+        "text": "20"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "size",
+      "label": "Tickets on each page",
+      "min": 10,
+      "max": 60,
+      "step": 10,
+      "value": 20,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "pages",
+      "formula": "ceil(120 / size)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "38 + 47 * (k % 12)",
+      "y": 90,
+      "h": 36,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 12
+        }
+      ],
+      "when": "k < pages",
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": "38 + 47 * (k % 12)",
+      "y": 110,
+      "text": "{p}",
+      "size": 15,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 12
+        }
+      ],
+      "when": "k < pages",
+      "let": [
+        {
+          "id": "p",
+          "formula": "k + 1"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "120 / {size} = {pages} requests",
+      "size": 22
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 150,
+      "w": "9 * size",
+      "h": 40,
+      "fill": "teal",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 210,
+      "text": "{size} tickets in each answer",
+      "size": 18
+    }
+  ],
+  "messages": [
+    {
+      "when": "size <= 10",
+      "text": "Many small answers. Each one is fast, but all together they take time."
+    },
+    {
+      "when": "size >= 60",
+      "text": "Few large answers. Each one is slower and needs more memory."
+    },
+    {
+      "when": "1",
+      "text": "This is a good middle.",
+      "tone": "success"
+    }
+  ]
+}

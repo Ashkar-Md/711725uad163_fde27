@@ -1,0 +1,21 @@
+{
+  "question": "Which message helps the client most during an incident?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "\"We have some technical difficulties.\"",
+      "why": "This says nothing about the effect or the time."
+    },
+    {
+      "id": "o2",
+      "text": "\"Since 9:05, students cannot write tickets. We are going back to the old version. I will write again at 9:30.\"",
+      "why": "It names the effect, the action and the next message.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "\"Everything will be fine soon.\"",
+      "why": "You cannot promise this, and it has no time."
+    }
+  ]
+}

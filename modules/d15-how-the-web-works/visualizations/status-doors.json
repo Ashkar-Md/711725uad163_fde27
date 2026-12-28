@@ -1,0 +1,178 @@
+{
+  "description": "Choose the family of the status code. Who has to repair something?",
+  "alt": "A phone on the left and a server on the right. The side that must act is marked with a wrench.",
+  "height": 265,
+  "guess": {
+    "question": "The answer is 500. Who must repair something?",
+    "after": "Look at 404 and 500 one after the other.",
+    "options": [
+      {
+        "text": "The user, who typed something wrong"
+      },
+      {
+        "text": "The people who run the server",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "f",
+      "label": "First digit of the code",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "value": 5,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "phone",
+      "x": 110,
+      "y": 215,
+      "h": 130
+    },
+    {
+      "kind": "object",
+      "name": "server",
+      "x": 530,
+      "y": 215,
+      "h": 150
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 45,
+      "text": "200 OK",
+      "size": 32,
+      "when": "round(f) == 2",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 45,
+      "text": "302 Found",
+      "size": 32,
+      "when": "round(f) == 3",
+      "fill": "blue"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 45,
+      "text": "404 Not Found",
+      "size": 32,
+      "when": "round(f) == 4",
+      "fill": "orange"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 45,
+      "text": "500 Server Error",
+      "size": 32,
+      "when": "round(f) == 5",
+      "fill": "red"
+    },
+    {
+      "kind": "object",
+      "name": "wrench",
+      "x": 200,
+      "y": 215,
+      "h": 70,
+      "when": "round(f) == 4"
+    },
+    {
+      "kind": "object",
+      "name": "wrench",
+      "x": 440,
+      "y": 215,
+      "h": 70,
+      "when": "round(f) == 5"
+    },
+    {
+      "kind": "line",
+      "x1": 270,
+      "y1": 130,
+      "x2": 380,
+      "y2": 130,
+      "stroke": "green",
+      "width": 6,
+      "when": "round(f) == 2"
+    },
+    {
+      "kind": "line",
+      "x1": 270,
+      "y1": 130,
+      "x2": 380,
+      "y2": 130,
+      "stroke": "blue",
+      "width": 6,
+      "when": "round(f) == 3"
+    },
+    {
+      "kind": "object",
+      "name": "bug",
+      "x": 530,
+      "y": 130,
+      "h": 40,
+      "when": "round(f) == 5"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 245,
+      "text": "It worked.",
+      "size": 18,
+      "when": "round(f) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 245,
+      "text": "Go to another address.",
+      "size": 18,
+      "when": "round(f) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 245,
+      "text": "The question has a mistake.",
+      "size": 18,
+      "when": "round(f) == 4"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 245,
+      "text": "The server has a mistake.",
+      "size": 18,
+      "when": "round(f) == 5"
+    }
+  ],
+  "messages": [
+    {
+      "when": "f == 4",
+      "text": "404 means that the address does not exist. 400 means bad data, 401 means not logged in, and 403 means not allowed.",
+      "tone": "warning"
+    },
+    {
+      "when": "f == 5",
+      "text": "Look into the log of the server. The user cannot do anything.",
+      "tone": "danger"
+    },
+    {
+      "when": "f == 3",
+      "text": "The browser goes to the new address by itself."
+    },
+    {
+      "when": "1",
+      "text": "Everything is fine.",
+      "tone": "success"
+    }
+  ]
+}

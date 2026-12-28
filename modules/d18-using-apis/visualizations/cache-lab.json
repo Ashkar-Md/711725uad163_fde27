@@ -1,0 +1,47 @@
+{
+  "description": "600 visitors each hour open a page that needs the weather. How often do you call the weather API?",
+  "inputs": [
+    {
+      "id": "minutes",
+      "label": "Keep the answer for",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "value": 0,
+      "unit": "min"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "calls",
+      "label": "Calls each hour",
+      "formula": "if(minutes == 0, 600, 60 / minutes)",
+      "decimals": 0,
+      "unit": "calls"
+    },
+    {
+      "id": "old",
+      "label": "The answer is at most this old",
+      "formula": "minutes",
+      "decimals": 0,
+      "unit": "min"
+    }
+  ],
+  "messages": [
+    {
+      "when": "minutes == 0",
+      "text": "Each visitor makes a new call. A limit of 60 calls each hour is broken after six minutes.",
+      "tone": "danger"
+    },
+    {
+      "when": "minutes > 30",
+      "text": "Few calls, but the weather may be old.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "Few calls, and the weather is fresh enough.",
+      "tone": "success"
+    }
+  ]
+}

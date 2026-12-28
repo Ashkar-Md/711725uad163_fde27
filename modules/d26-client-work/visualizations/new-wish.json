@@ -1,0 +1,159 @@
+{
+  "description": "In the middle of the project, a new wish arrives.",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Client",
+      "icon": "person",
+      "x": 10,
+      "y": 50
+    },
+    {
+      "id": "y",
+      "label": "You",
+      "icon": "laptop",
+      "x": 45,
+      "y": 50
+    },
+    {
+      "id": "p",
+      "label": "Plan",
+      "icon": "file",
+      "x": 82,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "a",
+      "from": "c",
+      "to": "y"
+    },
+    {
+      "id": "b",
+      "from": "y",
+      "to": "c"
+    },
+    {
+      "id": "d",
+      "from": "y",
+      "to": "p"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "Yes to everything",
+      "steps": [
+        {
+          "caption": "The client asks for a chart.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "a chart"
+            }
+          ],
+          "focus": [
+            "y"
+          ]
+        },
+        {
+          "caption": "You say yes, and tell nobody what it costs.",
+          "flows": [
+            {
+              "link": "d",
+              "label": "+ chart",
+              "tone": "warning"
+            }
+          ],
+          "focus": [
+            "p"
+          ],
+          "nodes": {
+            "p": {
+              "status": "warning"
+            }
+          }
+        },
+        {
+          "caption": "Five wishes later, everything is late, and both sides are angry.",
+          "focus": [
+            "p"
+          ],
+          "nodes": {
+            "p": {
+              "status": "error"
+            },
+            "y": {
+              "status": "error"
+            },
+            "c": {
+              "status": "error"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Show the price",
+      "steps": [
+        {
+          "caption": "The client asks for a chart.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "a chart"
+            }
+          ],
+          "focus": [
+            "y"
+          ]
+        },
+        {
+          "caption": "You answer: two days, and then the export moves to next week.",
+          "flows": [
+            {
+              "link": "b",
+              "label": "2 days"
+            }
+          ],
+          "focus": [
+            "c"
+          ]
+        },
+        {
+          "caption": "The client chooses the chart first.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "chart first",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "y"
+          ]
+        },
+        {
+          "caption": "The plan is changed, and both sides know it.",
+          "flows": [
+            {
+              "link": "d",
+              "label": "new order",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "p"
+          ],
+          "nodes": {
+            "p": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

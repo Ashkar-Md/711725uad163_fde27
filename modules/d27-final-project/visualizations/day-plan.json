@@ -1,0 +1,126 @@
+{
+  "description": "How many hours do you keep free before the demo?",
+  "alt": "A time line from 9 to 17. A green bar shows building, and a yellow bar at the end shows the reserve. A flag marks the demo.",
+  "height": 200,
+  "guess": {
+    "question": "You plan to finish at 16:55, and the demo is at 17:00. What will probably happen?",
+    "after": "Find a plan that also survives a problem of 45 minutes.",
+    "options": [
+      {
+        "text": "The demo starts perfectly"
+      },
+      {
+        "text": "Something small goes wrong, and there is no time to repair it",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "free",
+      "label": "Reserve",
+      "min": 0,
+      "max": 3,
+      "step": 0.25,
+      "value": 0,
+      "unit": "h"
+    }
+  ],
+  "values": [
+    {
+      "id": "b",
+      "formula": "8 - free"
+    },
+    {
+      "id": "f",
+      "formula": "free"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": 40,
+      "y1": 150,
+      "x2": 600,
+      "y2": 150,
+      "stroke": "ink",
+      "width": 3
+    },
+    {
+      "kind": "text",
+      "x": "40 + 140 * k",
+      "y": 175,
+      "text": "{h}:00",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "let": [
+        {
+          "id": "h",
+          "formula": "9 + 2 * k"
+        }
+      ]
+    },
+    {
+      "kind": "rect",
+      "x": 40,
+      "y": 95,
+      "w": "70 * (8 - free)",
+      "h": 44,
+      "fill": "green",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": "40 + 70 * (8 - free)",
+      "y": 95,
+      "w": "70 * free",
+      "h": 44,
+      "fill": "yellow",
+      "round": 6,
+      "when": "free > 0"
+    },
+    {
+      "kind": "object",
+      "name": "flag",
+      "x": 610,
+      "y": 95,
+      "h": 50
+    },
+    {
+      "kind": "text",
+      "x": 200,
+      "y": 117,
+      "text": "discover, build, test",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 45,
+      "text": "{b} hours to build, {f} hours free",
+      "size": 22
+    }
+  ],
+  "messages": [
+    {
+      "when": "free < 0.75",
+      "text": "One small problem is enough to break the demo.",
+      "tone": "danger"
+    },
+    {
+      "when": "free > 2",
+      "text": "Very safe, but you could build a little more.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "This plan survives a surprise.",
+      "tone": "success"
+    }
+  ]
+}

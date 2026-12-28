@@ -1,0 +1,21 @@
+{
+  "question": "Which line is safe?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "db.execute(f\"DELETE FROM t WHERE id = {id}\")",
+      "why": "The f-string glues the input into the command."
+    },
+    {
+      "id": "o2",
+      "text": "db.execute(\"DELETE FROM t WHERE id = ?\", (id,))",
+      "why": "The value travels separately.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "db.execute(\"DELETE FROM t WHERE id = \" + id)",
+      "why": "This is the same mistake with a plus sign."
+    }
+  ]
+}

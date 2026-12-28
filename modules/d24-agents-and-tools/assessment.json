@@ -1,0 +1,46 @@
+{
+  "id": "d24-checkpoint",
+  "title": "Day 24 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d24-q-best-tool",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d24-q-predict-agent",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d24-q-agent-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d24-q-order-agent",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d24-q-fix-approve",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d24-q-budget",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d24-q-tool-bot",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

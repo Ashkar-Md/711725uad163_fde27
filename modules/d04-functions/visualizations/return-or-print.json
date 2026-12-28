@@ -1,0 +1,156 @@
+{
+  "description": "Choose how the function answers. What can the program store?",
+  "alt": "The program on the left, a function on the right. With return, a letter comes back into the box of the program. With print, the text goes to a screen and the box stays empty.",
+  "height": 260,
+  "guess": {
+    "question": "A function only prints its result. What is in the box of the program after total = work(3)?",
+    "after": "Change the slider and watch where the value goes.",
+    "options": [
+      {
+        "text": "The number 750"
+      },
+      {
+        "text": "Nothing, which Python calls None",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "mode",
+      "label": "0 = print, 1 = return",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "text",
+      "x": 110,
+      "y": 30,
+      "text": "Your program",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "laptop",
+      "x": 110,
+      "y": 130,
+      "h": 70
+    },
+    {
+      "kind": "object",
+      "name": "box",
+      "x": 110,
+      "y": 235,
+      "h": 65
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 210,
+      "text": "total",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 235,
+      "text": "750",
+      "size": 22,
+      "when": "round(mode) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 235,
+      "text": "None",
+      "size": 22,
+      "when": "round(mode) == 0",
+      "fill": "red"
+    },
+    {
+      "kind": "rect",
+      "x": 390,
+      "y": 100,
+      "w": 110,
+      "h": 80,
+      "fill": "teal",
+      "round": 12
+    },
+    {
+      "kind": "text",
+      "x": 445,
+      "y": 140,
+      "text": "work(3)",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "object",
+      "name": "television",
+      "x": 575,
+      "y": 235,
+      "h": 70,
+      "when": "round(mode) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 575,
+      "y": 200,
+      "text": "750",
+      "size": 18,
+      "when": "and(round(mode) == 0, pulse > 0.9)"
+    },
+    {
+      "kind": "line",
+      "x1": 385,
+      "y1": 140,
+      "x2": 160,
+      "y2": 200,
+      "stroke": "green",
+      "width": 4,
+      "when": "round(mode) == 1"
+    },
+    {
+      "kind": "line",
+      "x1": 505,
+      "y1": 140,
+      "x2": 560,
+      "y2": 160,
+      "stroke": "orange",
+      "width": 4,
+      "when": "round(mode) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "if(mode == 1, 385 - 225 * go, 505 + 55 * go)",
+      "y": "if(mode == 1, 150 + 60 * go, 150 + 20 * go)",
+      "h": 24,
+      "when": "pulse < 1",
+      "fill": "yellow",
+      "let": [
+        {
+          "id": "go",
+          "formula": "smooth(pulse)"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "when": "mode == 1",
+      "text": "The value comes back, so the program can store it and calculate with it.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "A person can read the value on the screen, but the program gets nothing.",
+      "tone": "warning"
+    }
+  ]
+}

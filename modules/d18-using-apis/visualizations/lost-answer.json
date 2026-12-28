@@ -1,0 +1,219 @@
+{
+  "description": "The payment works, but its answer gets lost.",
+  "nodes": [
+    {
+      "id": "y",
+      "label": "Your program",
+      "icon": "laptop",
+      "x": 14,
+      "y": 50
+    },
+    {
+      "id": "n",
+      "label": "Internet",
+      "icon": "cloud",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "id": "p",
+      "label": "Payment service",
+      "icon": "server",
+      "x": 86,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "a",
+      "from": "y",
+      "to": "n"
+    },
+    {
+      "id": "b",
+      "from": "n",
+      "to": "p"
+    },
+    {
+      "id": "c",
+      "from": "p",
+      "to": "n"
+    },
+    {
+      "id": "e",
+      "from": "n",
+      "to": "y"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "Without a key",
+      "steps": [
+        {
+          "caption": "You send: pay 500.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "pay 500"
+            },
+            {
+              "link": "b",
+              "label": "pay 500"
+            }
+          ],
+          "focus": [
+            "p"
+          ],
+          "nodes": {
+            "p": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The service pays, but the answer gets lost.",
+          "flows": [
+            {
+              "link": "c",
+              "label": "ok",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "n"
+          ],
+          "nodes": {
+            "n": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "caption": "After the timeout, you send it again.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "pay 500"
+            },
+            {
+              "link": "b",
+              "label": "pay 500"
+            }
+          ],
+          "focus": [
+            "p"
+          ]
+        },
+        {
+          "caption": "The client has paid 1000.",
+          "flows": [
+            {
+              "link": "c",
+              "label": "ok"
+            },
+            {
+              "link": "e",
+              "label": "ok"
+            }
+          ],
+          "focus": [
+            "y"
+          ],
+          "nodes": {
+            "p": {
+              "status": "error"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "With an idempotency key",
+      "steps": [
+        {
+          "caption": "You send: pay 500, key A7.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "A7"
+            },
+            {
+              "link": "b",
+              "label": "A7"
+            }
+          ],
+          "focus": [
+            "p"
+          ],
+          "nodes": {
+            "p": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The service pays, but the answer gets lost.",
+          "flows": [
+            {
+              "link": "c",
+              "label": "ok",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "n"
+          ],
+          "nodes": {
+            "n": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "caption": "You send it again with the same key A7.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "A7"
+            },
+            {
+              "link": "b",
+              "label": "A7"
+            }
+          ],
+          "focus": [
+            "p"
+          ]
+        },
+        {
+          "caption": "The service knows A7. It does not pay again, and only repeats the answer.",
+          "flows": [
+            {
+              "link": "c",
+              "label": "ok",
+              "tone": "success"
+            },
+            {
+              "link": "e",
+              "label": "ok",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "y"
+          ],
+          "nodes": {
+            "p": {
+              "status": "ok"
+            },
+            "n": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

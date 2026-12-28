@@ -1,0 +1,92 @@
+{
+  "id": "d25-testing-ai",
+  "title": "Day 25: Test AI before the client does",
+  "description": "Measure how good an AI feature is, compare two versions, and find unsafe answers early.",
+  "order": 25,
+  "estimated_minutes": 210,
+  "xp_reward": 220,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Build a set of test cases from real work",
+    "Measure quality, also for each group of cases",
+    "Compare versions by quality, cost and speed",
+    "Test how the feature reacts to bad input"
+  ],
+  "skills": [
+    "ai",
+    "debugging",
+    "client-work"
+  ],
+  "prerequisites": [
+    "d24-agents-and-tools"
+  ],
+  "levels": [
+    {
+      "activity": "d25-three-examples",
+      "primary_skill": "ai",
+      "practice_rating": 1160,
+      "story": {
+        "title": "The plumber and the lamp",
+        "scenario": "Yesterday, a small change in the prompt went online. Today, the plumber stands in front of three broken lamps, and the electrician has nothing to do.",
+        "context": "Clients ask: \"How good is it?\" With evals, you have an answer with numbers.",
+        "task": "Build a test that finds such a mistake before the users do."
+      }
+    },
+    {
+      "activity": "d25-predict-accuracy",
+      "primary_skill": "ai",
+      "practice_rating": 1260
+    },
+    {
+      "activity": "d25-by-group",
+      "primary_skill": "debugging",
+      "practice_rating": 1360
+    },
+    {
+      "activity": "d25-recall-precision",
+      "primary_skill": "ai",
+      "practice_rating": 1360
+    },
+    {
+      "activity": "d25-step-evals",
+      "primary_skill": "ai",
+      "practice_rating": 1460,
+      "learn": "learn/01-step-evals.md"
+    },
+    {
+      "activity": "d25-fix-flaky",
+      "primary_skill": "debugging",
+      "practice_rating": 1560
+    },
+    {
+      "activity": "d25-slow-users",
+      "primary_skill": "debugging",
+      "practice_rating": 1610
+    },
+    {
+      "activity": "d25-build-eval-set",
+      "primary_skill": "ai",
+      "practice_rating": 1660
+    },
+    {
+      "activity": "d25-report-quality",
+      "primary_skill": "client-work",
+      "practice_rating": 1860
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d25-by-group",
+      "d25-recall-precision",
+      "d25-step-evals",
+      "d25-fix-flaky",
+      "d25-slow-users",
+      "d25-build-eval-set",
+      "d25-report-quality"
+    ]
+  }
+}

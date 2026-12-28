@@ -1,0 +1,91 @@
+{
+  "description": "Set the limit for the alarm. The bars show the errors of each hour.",
+  "alt": "Ten bars with error rates. Two of them are real problems with 9 and 14 percent. The line of the limit moves up and down.",
+  "height": 245,
+  "guess": {
+    "question": "The limit is 1 percent. How many of the ten hours give an alarm?",
+    "after": "Find a limit that catches exactly the two real problems.",
+    "options": [
+      {
+        "text": "Only the 2 real problems"
+      },
+      {
+        "text": "More than the 2 real problems",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "limit",
+      "label": "Alarm above",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "value": 1,
+      "unit": "%",
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "n",
+      "formula": "if(9 > limit, 1, 0) + if(14 > limit, 1, 0) + 2 * if(1 > limit, 1, 0) + if(4 > limit, 1, 0) + if(2 > limit, 1, 0) + if(3 > limit, 2, 0) + if(4 > limit, 1, 0) + if(5 > limit, 1, 0)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "50 + 56 * k",
+      "y": "200 - 10 * h",
+      "w": 40,
+      "h": "10 * h",
+      "fill": "blue",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "let": [
+        {
+          "id": "h",
+          "formula": "if(k == 3, 9, if(k == 7, 14, 1 + (k * 3) % 5))"
+        }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": 35,
+      "y1": "200 - 10 * limit",
+      "x2": 620,
+      "y2": "200 - 10 * limit",
+      "stroke": "red",
+      "width": 4
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 225,
+      "text": "{n} alarms, 2 real problems",
+      "size": 20
+    }
+  ],
+  "messages": [
+    {
+      "when": "n == 2",
+      "text": "Each alarm is a real problem, and each problem gives an alarm.",
+      "tone": "success"
+    },
+    {
+      "when": "n > 2",
+      "text": "Too many alarms. Soon nobody will read them.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "A real problem stays hidden.",
+      "tone": "danger"
+    }
+  ]
+}

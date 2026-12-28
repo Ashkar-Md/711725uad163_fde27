@@ -1,0 +1,153 @@
+{
+  "description": "Choose the object before the dot. Where does self point?",
+  "alt": "Three ticket cards with different hours. An arrow named self points at the chosen card, and the method uses the hours of that card.",
+  "height": 275,
+  "guess": {
+    "question": "c.hours is 50. What does c.is_late() use for self.hours?",
+    "after": "Choose each ticket, and compare the answer of the method.",
+    "options": [
+      {
+        "text": "The hours of the first ticket"
+      },
+      {
+        "text": "50, the hours of c",
+        "correct": true
+      },
+      {
+        "text": "The sum of all hours"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "which",
+      "label": "Object (1 = a, 2 = b, 3 = c)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "40 + 200 * k",
+      "y": 120,
+      "w": 160,
+      "h": 100,
+      "fill": "light",
+      "round": 10,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ],
+      "stroke": "grey",
+      "width": 2
+    },
+    {
+      "kind": "rect",
+      "x": "40 + 200 * (which - 1)",
+      "y": 120,
+      "w": 160,
+      "h": 100,
+      "fill": "yellow",
+      "round": 10
+    },
+    {
+      "kind": "text",
+      "x": 120,
+      "y": 145,
+      "text": "a: Tap",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 145,
+      "text": "b: Fan",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 145,
+      "text": "c: Wi-Fi",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 120,
+      "y": 185,
+      "text": "hours = 5",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 185,
+      "text": "hours = 30",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 185,
+      "text": "hours = 50",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": "120 + 200 * (which - 1)",
+      "y": 75,
+      "text": "self",
+      "size": 24,
+      "fill": "red"
+    },
+    {
+      "kind": "line",
+      "x1": "120 + 200 * (which - 1)",
+      "y1": 90,
+      "x2": "120 + 200 * (which - 1)",
+      "y2": 116,
+      "stroke": "red",
+      "width": 5
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "self.hours >= 48 gives False",
+      "size": 20,
+      "when": "which < 2.5"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "self.hours >= 48 gives True",
+      "size": 20,
+      "when": "which >= 2.5"
+    },
+    {
+      "kind": "object",
+      "name": "clock",
+      "x": "120 + 200 * (which - 1)",
+      "y": 268,
+      "h": 36
+    }
+  ],
+  "messages": [
+    {
+      "when": "which == 3",
+      "text": "The method looks at 50 hours, so the answer is True.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The method is the same for all objects, but self points to another one."
+    }
+  ]
+}

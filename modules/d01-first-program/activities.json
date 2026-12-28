@@ -1,0 +1,585 @@
+[
+  {
+    "id": "d1-setup-check",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Check your computer",
+    "prompt": "A good engineer checks the tools before the work begins. Check that your computer is ready for this course.",
+    "hints": [
+      "Type each command exactly, with the two short lines before the word version.",
+      "If Windows says that a command is not known, close the terminal and open a new one after the installation."
+    ],
+    "explanation": "Every tool answered with a version number, so your computer can find it. Docker is the most difficult one. You need it only from day 20, so you have time to repair it, but you should start early.",
+    "instructions": "1. Open a terminal. On Windows, open **PowerShell** from the Start menu. On Linux, open **Terminal**.\n2. Type `git --version` and press Enter.\n3. Type `python --version` and press Enter. On Linux, type `python3 --version`.\n4. Type `code --version` and press Enter. This checks Visual Studio Code.\n5. Start Docker Desktop. Then type `docker run hello-world` and press Enter.\n6. Copy what you see for each command and paste it here.\n7. If a command fails, paste the error and write what you will do next. The course README explains each installation.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The four answers from the terminal, and a note for each tool that did not work."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The answer of the Git command is there",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The answer of the Python command is there, and the version begins with 3",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The answer of the Visual Studio Code command is there",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "Docker says hello, or there is an error with a clear next step",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d1-order-of-lines",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Read the program",
+    "prompt": "What does this program print? Write each line as it appears on the screen.",
+    "hints": [
+      "Count how many times `print` appears.",
+      "The line `room = 12` stores a value. It does not show anything."
+    ],
+    "explanation": "The program has three `print` instructions, so it shows three lines. The line `room = 12` works silently. A common mistake is to write `room` on the last line, but without quotes Python shows the value and not the name.",
+    "language": "python",
+    "code": "print(\"Ticket 1\")\nroom = 12\nprint(\"Room\")\nprint(room)\n",
+    "expected_output": "Ticket 1\nRoom\n12"
+  },
+  {
+    "id": "d1-print-heading",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Print the first lines",
+    "prompt": "Write a program that prints exactly these two lines:\n\n```text\nSunrise Hostels\nTickets today: 9\n```",
+    "hints": [
+      "You need one `print` for each line.",
+      "The text goes inside quotes, and the quotes go inside the brackets.",
+      "The first line is `print(\"Sunrise …\")`."
+    ],
+    "explanation": "Each `print` makes one line. The computer copies the text exactly, so a missing space or a small letter makes a different result.",
+    "language": "python",
+    "starter_code": "# Write your two print instructions below this line.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints both lines",
+        "expected": {
+          "stdout": "Sunrise Hostels\nTickets today: 9"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-fill-variables",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the program",
+    "prompt": "The program must read the number of rooms, add 2 and print the result. Fill in the gaps.",
+    "hints": [
+      "The first line reads text and turns it into an integer.",
+      "Four words or signs from the lesson fit here: one converts, one reads, one adds and one shows."
+    ],
+    "explanation": "Python works from the inside to the outside. First `input()` reads the text, and then `int()` turns it into a number. Without `int`, the line with `+ 2` would stop with an error.",
+    "template": "rooms = {{convert}}({{read}}())\nrooms = rooms {{sign}} 2\n{{show}}(rooms)",
+    "blanks": [
+      {
+        "id": "convert",
+        "accepted": [
+          "int"
+        ],
+        "case_sensitive": true,
+        "explanation": "`int` turns the text into a number."
+      },
+      {
+        "id": "read",
+        "accepted": [
+          "input"
+        ],
+        "case_sensitive": true,
+        "explanation": "`input` reads one line from the user."
+      },
+      {
+        "id": "sign",
+        "accepted": [
+          "+"
+        ],
+        "case_sensitive": true,
+        "explanation": "`+` adds two numbers."
+      },
+      {
+        "id": "show",
+        "accepted": [
+          "print"
+        ],
+        "case_sensitive": true,
+        "explanation": "`print` shows the value."
+      }
+    ]
+  },
+  {
+    "id": "d1-fix-join",
+    "type": "debugging",
+    "version": 1,
+    "title": "The total is wrong",
+    "prompt": "The office got 4 tickets in the morning and 5 in the evening. The program should read both numbers and print 9. It prints 45. Repair it.",
+    "hints": [
+      "What kind of value does `input()` give?",
+      "`+` joins two strings. It adds two integers.",
+      "Put `int( )` around each `input()`."
+    ],
+    "explanation": "`input()` gives strings, so `+` placed the digits side by side. After `int()`, both values are numbers and `+` adds them. You must convert both values, because Python cannot add a number to a string.",
+    "language": "python",
+    "starter_code": "morning = input()\nevening = input()\nprint(morning + evening)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "4 and 5 give 9",
+        "stdin": "4\n5\n",
+        "expected": {
+          "stdout": "9"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "10 and 20 give 30",
+        "stdin": "10\n20\n",
+        "expected": {
+          "stdout": "30"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-room-cost",
+    "type": "code-editor",
+    "version": 1,
+    "title": "What does the repair cost?",
+    "prompt": "A plumber costs 250 rupees for each hour. Read the number of hours, and print the total cost as a number.\n\nFor the input `3`, the program prints `750`.",
+    "hints": [
+      "First read the hours and turn them into an integer.",
+      "The sign for multiplication is `*`.",
+      "Print `hours * …`."
+    ],
+    "explanation": "The program reads, converts and calculates. The sign `*` multiplies. If you forget `int()`, then `\"3\" * 250` repeats the text 250 times, which is surprising but allowed.",
+    "language": "python",
+    "starter_code": "hours = 0  # Read the hours here.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "3 hours cost 750",
+        "stdin": "3\n",
+        "expected": {
+          "stdout": "750"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "1 hour costs 250",
+        "stdin": "1\n",
+        "expected": {
+          "stdout": "250"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "0 hours cost 0",
+        "stdin": "0\n",
+        "expected": {
+          "stdout": "0"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-step-heading",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 1: Start ClientDesk",
+    "prompt": "This is the first line of your real product. Change `app.py` so that it prints these two lines:\n\n```text\nClientDesk\nTicket 1: Tap is leaking (Lotus)\n```\n\nUse the three variables in an f-string for the second line. Run the program, and you will see your first ticket.",
+    "hints": [
+      "You need two `print` instructions.",
+      "The second one begins with `print(f\"Ticket {number}: …`.",
+      "The brackets around the hostel are normal text, and `{hostel}` stands between them."
+    ],
+    "explanation": "The f-string takes the values from the variables. Next week the values will come from a file, and this line will still work. That is why we do not write the title directly into the sentence.",
+    "learn": "An f-string puts the values of variables into a sentence: `f\"Room {room}\"`.",
+    "project": "clientdesk",
+    "step": 1,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints the heading and the ticket",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Tap is leaking (Lotus)"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The variables still hold the ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert (number, title, hostel) == (1, \"Tap is leaking\", \"Lotus\"), \"Keep the three variables at the top as they are.\"\n"
+      }
+    ],
+    "files": {
+      "app.py": "number = 1\ntitle = \"Tap is leaking\"\nhostel = \"Lotus\"\n\n# Print the heading and the ticket below this line.\n"
+    }
+  },
+  {
+    "id": "d1-fix-quotes",
+    "type": "debugging",
+    "version": 1,
+    "title": "The message does not appear",
+    "prompt": "The program should print `Lotus has 6 tickets`. It prints the curly brackets instead of the values. Repair it.",
+    "hints": [
+      "Look at the letter before the first quote. Is something missing?",
+      "Only an f-string replaces the names in curly brackets."
+    ],
+    "explanation": "Without the letter `f`, the curly brackets are normal text. Python gives no error, because the line is correct Python. Mistakes without an error message are the hardest ones, so always read the output of your program.",
+    "language": "python",
+    "starter_code": "hostel = \"Lotus\"\ntickets = 6\nprint(\"{hostel} has {tickets} tickets\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The sentence shows the values",
+        "expected": {
+          "stdout": "Lotus has 6 tickets"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-daily-report",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: a report for Meera",
+    "prompt": "Meera wants a short report every evening. The program reads three lines:\n\n1. the name of the hostel\n2. the number of new tickets\n3. the number of finished tickets\n\nFor the input `Lotus`, `12` and `9`, it prints:\n\n```text\nReport for Lotus\nNew: 12\nFinished: 9\nStill open: 3\n```",
+    "hints": [
+      "Which of the three values are numbers?",
+      "Read all three values first, and then print four lines.",
+      "The last line needs `new - finished`."
+    ],
+    "explanation": "The name stays a string, and the two counts become integers. You can calculate inside the curly brackets, or store the result in a variable first. Both ways are correct.",
+    "language": "python",
+    "starter_code": "# Read the three values first.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The report for Lotus",
+        "stdin": "Lotus\n12\n9\n",
+        "expected": {
+          "stdout": "Report for Lotus\nNew: 12\nFinished: 9\nStill open: 3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The report for Jasmine",
+        "stdin": "Jasmine\n5\n5\n",
+        "expected": {
+          "stdout": "Report for Jasmine\nNew: 5\nFinished: 5\nStill open: 0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "A larger hostel",
+        "stdin": "Orchid\n140\n95\n",
+        "expected": {
+          "stdout": "Report for Orchid\nNew: 140\nFinished: 95\nStill open: 45"
+        },
+        "compare": "trimmed",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "id": "d1-two-hostels",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Compare two hostels",
+    "prompt": "The program reads the open tickets of Lotus and then of Jasmine. It prints the total and the average.\n\nFor the input `10` and `5`, it prints:\n\n```text\nTotal: 15\nAverage: 7.5\n```",
+    "hints": [
+      "Store the total in a variable, because you need it twice.",
+      "The average of two numbers is their total divided by 2.",
+      "The sign `/` divides."
+    ],
+    "explanation": "The sign `/` divides and always gives a number with a decimal point, so 16 / 2 is `8.0`. A number with a decimal point is called a float. If you write `lotus + jasmine / 2`, Python divides first, and the result is wrong.",
+    "language": "python",
+    "starter_code": "# Read two numbers. Then print the total and the average.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "10 and 5",
+        "stdin": "10\n5\n",
+        "expected": {
+          "stdout": "Total: 15\nAverage: 7.5"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "8 and 8",
+        "stdin": "8\n8\n",
+        "expected": {
+          "stdout": "Total: 16\nAverage: 8.0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "0 and 3",
+        "stdin": "0\n3\n",
+        "expected": {
+          "stdout": "Total: 3\nAverage: 1.5"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-q-fde",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What does an FDE do first?",
+    "prompt": "A school asks you for \"an app for the library\". What is the best first step?",
+    "hints": [
+      "Think about the paper notebook of Sunrise Hostels.",
+      "What must you know before you can build something useful?"
+    ],
+    "explanation": "An FDE finds the real problem first. The words of the client describe one possible solution, but the real need may be different.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask what goes wrong in the library today",
+        "explanation": "This finds the real problem before you spend time on a solution."
+      },
+      {
+        "id": "b",
+        "text": "Install a large database",
+        "explanation": "You do not know yet whether the library needs one."
+      },
+      {
+        "id": "c",
+        "text": "Start to write the program tonight",
+        "explanation": "You do not know the problem yet, so you may build the wrong thing."
+      },
+      {
+        "id": "d",
+        "text": "Choose the colours of the app",
+        "explanation": "The look is useful later, but it does not solve the problem."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d1-q-join",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the library output",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Which values have quotes?",
+      "The sign `+` joins strings and adds integers."
+    ],
+    "explanation": "The first line joins two strings, so it shows 41. The second line adds two integers, so it shows 5.",
+    "language": "python",
+    "code": "books = \"4\"\nmore = \"1\"\ntotal = 4 + 1\nprint(books + more)\nprint(total)\n",
+    "expected_output": "41\n5"
+  },
+  {
+    "id": "d1-q-sentence",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the library sentence",
+    "prompt": "The program must print `The library has 120 books.` Fill in the gaps.",
+    "hints": [
+      "One sign stores a value.",
+      "The other two gaps belong to an f-string."
+    ],
+    "explanation": "The sign `=` stores 120. The letter `f` and the curly brackets put the value into the sentence.",
+    "template": "books {{store}} 120\nprint({{letter}}\"The library has {{open}}books} books.\")",
+    "blanks": [
+      {
+        "id": "store",
+        "accepted": [
+          "="
+        ],
+        "case_sensitive": true,
+        "explanation": "`=` stores the value under the name."
+      },
+      {
+        "id": "letter",
+        "accepted": [
+          "f"
+        ],
+        "case_sensitive": true,
+        "explanation": "The letter `f` makes an f-string."
+      },
+      {
+        "id": "open",
+        "accepted": [
+          "{"
+        ],
+        "case_sensitive": true,
+        "explanation": "The name stands in curly brackets."
+      }
+    ]
+  },
+  {
+    "id": "d1-q-order",
+    "type": "ordering",
+    "version": 1,
+    "title": "Put the program in order",
+    "prompt": "Put the lines in order. The program reads the number of pages, adds 10, and prints the result.",
+    "hints": [
+      "You can only use a name after it has a value.",
+      "The program must convert the text before it calculates."
+    ],
+    "explanation": "Each line needs the value from the line before it. If you add 10 before you convert, Python stops with an error.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "pages = pages + 10"
+      },
+      {
+        "id": "i1",
+        "text": "text = input()"
+      },
+      {
+        "id": "i4",
+        "text": "print(pages)"
+      },
+      {
+        "id": "i2",
+        "text": "pages = int(text)"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4"
+    ],
+    "language": "python"
+  },
+  {
+    "id": "d1-q-fix-fine",
+    "type": "debugging",
+    "version": 1,
+    "title": "The fine is strange",
+    "prompt": "A late book costs 2 rupees for each day. For the input `5`, the program should print `Fine: 10`. It prints `Fine: 55`. Repair it.",
+    "hints": [
+      "What kind of value is in `days`?",
+      "A string times 2 repeats the text."
+    ],
+    "explanation": "`\"5\" * 2` repeats the text and gives 55. With `int()` the program multiplies a number.",
+    "language": "python",
+    "starter_code": "days = input()\nfine = days * 2\nprint(f\"Fine: {fine}\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "5 days cost 10",
+        "stdin": "5\n",
+        "expected": {
+          "stdout": "Fine: 10"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "12 days cost 24",
+        "stdin": "12\n",
+        "expected": {
+          "stdout": "Fine: 24"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-q-seats",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Free seats in the reading room",
+    "prompt": "Read the number of all seats and then the number of used seats. Print one line, such as `Free seats: 14`.",
+    "hints": [
+      "Both values are numbers.",
+      "Subtract the used seats inside the f-string or before it."
+    ],
+    "explanation": "The program converts both values and subtracts them. The order of the two inputs matters, because all seats come first.",
+    "language": "python",
+    "starter_code": "# Read the two numbers.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "40 seats and 26 used",
+        "stdin": "40\n26\n",
+        "expected": {
+          "stdout": "Free seats: 14"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "A full room",
+        "stdin": "12\n12\n",
+        "expected": {
+          "stdout": "Free seats: 0"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d1-q-order-cost",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Order new books",
+    "prompt": "Read the title of a book, its price and the number of copies. Print two lines, such as:\n\n```text\nOrder: Python Basics\nCost: 900\n```\n\nThis is the output for `Python Basics`, `300` and `3`.",
+    "hints": [
+      "The title stays a string.",
+      "The cost is the price times the number of copies."
+    ],
+    "explanation": "Only the values that you calculate with need `int()`. The title is text, so `int()` would stop with an error.",
+    "language": "python",
+    "starter_code": "# Read the title, the price and the copies.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Three copies for 300 each",
+        "stdin": "Python Basics\n300\n3\n",
+        "expected": {
+          "stdout": "Order: Python Basics\nCost: 900"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "One copy",
+        "stdin": "Atlas\n450\n1\n",
+        "expected": {
+          "stdout": "Order: Atlas\nCost: 450"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  }
+]

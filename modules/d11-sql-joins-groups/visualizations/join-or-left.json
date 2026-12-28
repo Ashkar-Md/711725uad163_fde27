@@ -1,0 +1,45 @@
+{
+  "description": "JOIN or LEFT JOIN?",
+  "groups": [
+    {
+      "id": "j",
+      "label": "JOIN"
+    },
+    {
+      "id": "l",
+      "label": "LEFT JOIN"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "All students and their books, also students without a book",
+      "group": "l",
+      "why": "You keep students without a partner."
+    },
+    {
+      "id": "i2",
+      "text": "Only orders with the name of their customer",
+      "group": "j",
+      "why": "Each order has a customer."
+    },
+    {
+      "id": "i3",
+      "text": "Hostels that have no ticket",
+      "group": "l",
+      "why": "Keep all hostels, and look for NULL."
+    },
+    {
+      "id": "i4",
+      "text": "Tickets together with their visits, only visited ones",
+      "group": "j",
+      "why": "Tickets without a visit are not wanted."
+    },
+    {
+      "id": "i5",
+      "text": "The number of tickets for every hostel, also 0",
+      "group": "l",
+      "why": "The hostels with 0 must stay."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "description": "The way of a change to the users.",
+  "nodes": [
+    {
+      "id": "d",
+      "label": "You",
+      "icon": "laptop",
+      "x": 10,
+      "y": 50
+    },
+    {
+      "id": "c",
+      "label": "Checks",
+      "icon": "cpu",
+      "x": 36,
+      "y": 50
+    },
+    {
+      "id": "i",
+      "label": "Image",
+      "icon": "package",
+      "x": 63,
+      "y": 50
+    },
+    {
+      "id": "s",
+      "label": "Server",
+      "icon": "server",
+      "x": 90,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "a",
+      "from": "d",
+      "to": "c"
+    },
+    {
+      "id": "b",
+      "from": "c",
+      "to": "i"
+    },
+    {
+      "id": "e",
+      "from": "i",
+      "to": "s"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "All tests pass",
+      "steps": [
+        {
+          "caption": "You push a small change.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "push"
+            }
+          ],
+          "focus": [
+            "c"
+          ],
+          "nodes": {
+            "c": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "All tests pass, and the image gets the version 1.4.0.",
+          "flows": [
+            {
+              "link": "b",
+              "label": "1.4.0",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "i"
+          ],
+          "nodes": {
+            "c": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "The server starts the new version and asks /health.",
+          "flows": [
+            {
+              "link": "e",
+              "label": "deploy"
+            }
+          ],
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The answer is 200, so the users get the new version.",
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "A test fails",
+      "steps": [
+        {
+          "caption": "You push a change with a mistake.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "push"
+            }
+          ],
+          "focus": [
+            "c"
+          ],
+          "nodes": {
+            "c": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "One test fails. The way ends here.",
+          "focus": [
+            "c"
+          ],
+          "nodes": {
+            "c": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "caption": "The users notice nothing. The old version still runs.",
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

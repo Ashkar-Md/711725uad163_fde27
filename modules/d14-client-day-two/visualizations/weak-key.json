@@ -1,0 +1,170 @@
+{
+  "description": "Choose the match key. Which students are joined?",
+  "alt": "Three students on the left and three on the right. With the name as a key, two different students named Ravi are joined. With the register number, each student finds the right partner.",
+  "height": 260,
+  "guess": {
+    "question": "Two different students have the name Ravi. What happens when you match by name?",
+    "after": "Switch to the register number, and compare the lines.",
+    "options": [
+      {
+        "text": "Nothing, because the computer sees the difference"
+      },
+      {
+        "text": "The computer can join the wrong two",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "key",
+      "label": "Key (0 = name, 1 = register number)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "student",
+      "x": 60,
+      "y": "95 + 80 * k",
+      "h": 68,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "kind": "object",
+      "name": "student",
+      "x": 580,
+      "y": "95 + 80 * k",
+      "h": 68,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": 160,
+      "y": 62,
+      "text": "101 Ravi",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 160,
+      "y": 142,
+      "text": "102 Ravi",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 160,
+      "y": 222,
+      "text": "103 Asha",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 470,
+      "y": 62,
+      "text": "102 Ravi",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 470,
+      "y": 142,
+      "text": "101 Ravi",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 470,
+      "y": 222,
+      "text": "103 Aasha",
+      "size": 18
+    },
+    {
+      "kind": "line",
+      "x1": 215,
+      "y1": 62,
+      "x2": 410,
+      "y2": 62,
+      "stroke": "red",
+      "width": 5,
+      "when": "round(key) == 0"
+    },
+    {
+      "kind": "line",
+      "x1": 215,
+      "y1": 142,
+      "x2": 410,
+      "y2": 142,
+      "stroke": "red",
+      "width": 5,
+      "when": "round(key) == 0"
+    },
+    {
+      "kind": "line",
+      "x1": 215,
+      "y1": 62,
+      "x2": 410,
+      "y2": 142,
+      "stroke": "green",
+      "width": 5,
+      "when": "round(key) == 1"
+    },
+    {
+      "kind": "line",
+      "x1": 215,
+      "y1": 142,
+      "x2": 410,
+      "y2": 62,
+      "stroke": "green",
+      "width": 5,
+      "when": "round(key) == 1"
+    },
+    {
+      "kind": "line",
+      "x1": 215,
+      "y1": 222,
+      "x2": 410,
+      "y2": 222,
+      "stroke": "green",
+      "width": 5,
+      "when": "round(key) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 312,
+      "y": 205,
+      "text": "no partner",
+      "size": 16,
+      "when": "round(key) == 0",
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "key == 1",
+      "text": "All three students found their partner, also with a different spelling.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Two bills go to the wrong Ravi, and Asha is lost.",
+      "tone": "danger"
+    }
+  ]
+}

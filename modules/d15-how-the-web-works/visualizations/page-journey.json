@@ -1,0 +1,186 @@
+{
+  "description": "What happens when you open one page.",
+  "nodes": [
+    {
+      "id": "b",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 12,
+      "y": 50
+    },
+    {
+      "id": "s",
+      "label": "Server",
+      "icon": "server",
+      "x": 52,
+      "y": 50
+    },
+    {
+      "id": "d",
+      "label": "Database",
+      "icon": "database",
+      "x": 90,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "b",
+      "to": "s"
+    },
+    {
+      "id": "res",
+      "from": "s",
+      "to": "b"
+    },
+    {
+      "id": "q",
+      "from": "s",
+      "to": "d"
+    },
+    {
+      "id": "r",
+      "from": "d",
+      "to": "s"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "The page exists",
+      "steps": [
+        {
+          "caption": "The browser asks for the page.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /tickets"
+            }
+          ],
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The server asks the database.",
+          "flows": [
+            {
+              "link": "q",
+              "label": "SELECT"
+            }
+          ],
+          "focus": [
+            "d"
+          ]
+        },
+        {
+          "caption": "The rows come back.",
+          "flows": [
+            {
+              "link": "r",
+              "label": "3 rows"
+            }
+          ],
+          "focus": [
+            "s"
+          ]
+        },
+        {
+          "caption": "The server builds the page and sends it.",
+          "flows": [
+            {
+              "link": "res",
+              "label": "200",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "b"
+          ],
+          "nodes": {
+            "s": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "The page names a style file, so the browser asks again.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /style.css"
+            }
+          ],
+          "focus": [
+            "s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "The database is down",
+      "steps": [
+        {
+          "caption": "The browser asks for the page.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /tickets"
+            }
+          ],
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The database does not answer.",
+          "flows": [
+            {
+              "link": "q",
+              "label": "SELECT",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "d"
+          ],
+          "nodes": {
+            "d": {
+              "status": "offline"
+            }
+          }
+        },
+        {
+          "caption": "The server says honestly that it has a problem.",
+          "flows": [
+            {
+              "link": "res",
+              "label": "500",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "b"
+          ],
+          "nodes": {
+            "s": {
+              "status": "error"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

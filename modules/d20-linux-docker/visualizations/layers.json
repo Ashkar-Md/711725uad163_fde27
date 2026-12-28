@@ -1,0 +1,148 @@
+{
+  "description": "You changed one line of your code. How long does the new build take?",
+  "alt": "A stack of four layers: Python, requirements, packages and code. In the good order, only the code layer is built again. In the bad order, the packages are also installed again.",
+  "height": 240,
+  "guess": {
+    "question": "The code is copied before pip install runs. You change one line of code. What must Docker do again?",
+    "after": "Switch the order, and compare the red layers.",
+    "options": [
+      {
+        "text": "Only the code layer"
+      },
+      {
+        "text": "The code layer and the installation of all packages",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "good",
+      "label": "0 = code first, 1 = packages first",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "t",
+      "formula": "if(good > 0.5, 2, 45)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 180,
+      "w": 340,
+      "h": 42,
+      "fill": "green",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 201,
+      "text": "FROM python:3.12-slim",
+      "size": 17
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 130,
+      "w": 340,
+      "h": 42,
+      "fill": "green",
+      "round": 6,
+      "when": "round(good) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 151,
+      "text": "RUN pip install",
+      "size": 17,
+      "when": "round(good) == 1"
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 80,
+      "w": 340,
+      "h": 42,
+      "fill": "red",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 101,
+      "text": "COPY . .",
+      "size": 17,
+      "when": "round(good) == 1"
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 130,
+      "w": 340,
+      "h": 42,
+      "fill": "red",
+      "round": 6,
+      "when": "round(good) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 151,
+      "text": "COPY . .",
+      "size": 17,
+      "when": "round(good) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 101,
+      "text": "RUN pip install",
+      "size": 17,
+      "when": "round(good) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "clock",
+      "x": 560,
+      "y": 200,
+      "h": 70
+    },
+    {
+      "kind": "text",
+      "x": 560,
+      "y": 95,
+      "text": "{t} s",
+      "size": 26
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "red = built again",
+      "size": 18,
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "good == 1",
+      "text": "Docker uses the finished packages again, and builds only the small layer on top.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Every layer above a change is built again, so all packages are installed again.",
+      "tone": "warning"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "d14-checkpoint",
+  "title": "Day 14 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d14-q-key",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d14-q-compare",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d14-q-actions",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d14-q-order-reconcile",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d14-q-missing-books",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d14-q-moved",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d14-q-library-message",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

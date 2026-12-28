@@ -1,0 +1,97 @@
+{
+  "id": "d19-security",
+  "title": "Day 19: Logins, permissions and attacks",
+  "description": "Protect ClientDesk: safe passwords, sessions, permissions, and the most common attacks.",
+  "order": 19,
+  "estimated_minutes": 210,
+  "xp_reward": 190,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Store passwords so that nobody can read them",
+    "Keep users logged in with a signed cookie",
+    "Check permissions on the server for every request",
+    "Find and repair the most common holes"
+  ],
+  "skills": [
+    "security",
+    "web",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d18-using-apis"
+  ],
+  "levels": [
+    {
+      "activity": "d19-hidden-button",
+      "primary_skill": "security",
+      "practice_rating": 1070,
+      "story": {
+        "title": "Somebody closed forty tickets",
+        "scenario": "This morning, all forty open tickets were closed. The log shows requests without any page. A student found the address and tried it.",
+        "context": "This is not a rare story. Missing permission checks are at the top of the lists of web security problems.",
+        "task": "Add logins, roles and checks to ClientDesk."
+      }
+    },
+    {
+      "activity": "d19-predict-hash",
+      "primary_skill": "security",
+      "practice_rating": 1170
+    },
+    {
+      "activity": "d19-salted-hash",
+      "primary_skill": "security",
+      "practice_rating": 1270
+    },
+    {
+      "activity": "d19-fix-idor",
+      "primary_skill": "debugging",
+      "practice_rating": 1270
+    },
+    {
+      "activity": "d19-attack-cure",
+      "primary_skill": "security",
+      "practice_rating": 1370
+    },
+    {
+      "activity": "d19-fix-login-hint",
+      "primary_skill": "security",
+      "practice_rating": 1470
+    },
+    {
+      "activity": "d19-step-auth",
+      "primary_skill": "security",
+      "practice_rating": 1520,
+      "learn": "learn/01-step-auth.md"
+    },
+    {
+      "activity": "d19-too-many-tries",
+      "primary_skill": "security",
+      "practice_rating": 1570
+    },
+    {
+      "activity": "d19-attack-yourself",
+      "primary_skill": "security",
+      "practice_rating": 1770
+    },
+    {
+      "activity": "d19-explain-roles",
+      "primary_skill": "security",
+      "practice_rating": 1870
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d19-salted-hash",
+      "d19-fix-idor",
+      "d19-fix-login-hint",
+      "d19-step-auth",
+      "d19-too-many-tries",
+      "d19-attack-yourself",
+      "d19-explain-roles"
+    ]
+  }
+}

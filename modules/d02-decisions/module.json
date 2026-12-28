@@ -1,0 +1,97 @@
+{
+  "id": "d02-decisions",
+  "title": "Day 2: Programs that decide",
+  "description": "Teach a program to choose between actions, and to check what people type.",
+  "order": 2,
+  "estimated_minutes": 210,
+  "xp_reward": 105,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Compare two values",
+    "Choose an action with if, elif and else",
+    "Combine tests with and, or and not",
+    "Check input before you use it"
+  ],
+  "skills": [
+    "python-basics",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d01-first-program"
+  ],
+  "levels": [
+    {
+      "activity": "d2-which-first",
+      "primary_skill": "python-basics",
+      "practice_rating": 815,
+      "story": {
+        "title": "Thirty tickets and one plumber",
+        "scenario": "The plumber waits at the door and asks where to go first. Meera has to read 30 tickets to answer.",
+        "context": "Every company has rules like this one. They often exist only in one person's head.",
+        "task": "Turn Meera's rule into a program that decides in one second."
+      }
+    },
+    {
+      "activity": "d2-branches",
+      "primary_skill": "debugging",
+      "practice_rating": 915
+    },
+    {
+      "activity": "d2-gate-program",
+      "primary_skill": "python-basics",
+      "practice_rating": 1015
+    },
+    {
+      "activity": "d2-fill-discount",
+      "primary_skill": "python-basics",
+      "practice_rating": 1015
+    },
+    {
+      "activity": "d2-fix-limit",
+      "primary_skill": "debugging",
+      "practice_rating": 1115
+    },
+    {
+      "activity": "d2-clean-answer",
+      "primary_skill": "python-basics",
+      "practice_rating": 1215
+    },
+    {
+      "activity": "d2-step-priority",
+      "primary_skill": "python-basics",
+      "practice_rating": 1265,
+      "learn": "learn/01-step-priority.md"
+    },
+    {
+      "activity": "d2-fix-or",
+      "primary_skill": "debugging",
+      "practice_rating": 1315
+    },
+    {
+      "activity": "d2-room-check",
+      "primary_skill": "debugging",
+      "practice_rating": 1515,
+      "learn": "learn/02-room-check.md"
+    },
+    {
+      "activity": "d2-repair-cost",
+      "primary_skill": "python-basics",
+      "practice_rating": 1615
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d2-gate-program",
+      "d2-fix-limit",
+      "d2-clean-answer",
+      "d2-step-priority",
+      "d2-fix-or",
+      "d2-room-check",
+      "d2-repair-cost"
+    ]
+  }
+}

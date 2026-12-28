@@ -1,0 +1,92 @@
+{
+  "id": "d17-json-api",
+  "title": "Day 17: Build an API for other programs",
+  "description": "Give other programs clean access to ClientDesk with JSON, clear errors and good documentation.",
+  "order": 17,
+  "estimated_minutes": 210,
+  "xp_reward": 180,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Explain the difference between a page and an API",
+    "Design addresses and methods for a resource",
+    "Return clear errors in one common form",
+    "Write documentation that another team can use"
+  ],
+  "skills": [
+    "web",
+    "integration",
+    "client-work"
+  ],
+  "prerequisites": [
+    "d16-flask-pages"
+  ],
+  "levels": [
+    {
+      "activity": "d17-page-or-api",
+      "primary_skill": "web",
+      "practice_rating": 1040,
+      "story": {
+        "title": "The accounts office calls",
+        "scenario": "The accounts office wants to pay the repairs automatically. Its program must read the finished tickets from ClientDesk.",
+        "context": "Good APIs let companies work together. Payment, maps and messages all come through APIs.",
+        "task": "Build an API that the other team can use without calling you."
+      }
+    },
+    {
+      "activity": "d17-predict-json",
+      "primary_skill": "web",
+      "practice_rating": 1140
+    },
+    {
+      "activity": "d17-choose-method",
+      "primary_skill": "web",
+      "practice_rating": 1240
+    },
+    {
+      "activity": "d17-validate-ticket",
+      "primary_skill": "integration",
+      "practice_rating": 1240,
+      "learn": "learn/01-validate-ticket.md"
+    },
+    {
+      "activity": "d17-fix-crash-500",
+      "primary_skill": "web",
+      "practice_rating": 1340
+    },
+    {
+      "activity": "d17-step-api",
+      "primary_skill": "integration",
+      "practice_rating": 1440,
+      "learn": "learn/02-step-api.md"
+    },
+    {
+      "activity": "d17-paginate",
+      "primary_skill": "web",
+      "practice_rating": 1490
+    },
+    {
+      "activity": "d17-write-api-doc",
+      "primary_skill": "client-work",
+      "practice_rating": 1540
+    },
+    {
+      "activity": "d17-discuss-change",
+      "primary_skill": "client-work",
+      "practice_rating": 1740
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d17-validate-ticket",
+      "d17-fix-crash-500",
+      "d17-step-api",
+      "d17-paginate",
+      "d17-write-api-doc",
+      "d17-discuss-change"
+    ]
+  }
+}

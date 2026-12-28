@@ -1,0 +1,169 @@
+{
+  "description": "Move the index. Which locker opens?",
+  "alt": "A row of five lockers with the names Tap, Wi-Fi, Door, Fan and Light. The chosen locker is yellow.",
+  "height": 275,
+  "guess": {
+    "question": "The list has 5 values. Which index gives the last one?",
+    "after": "Try the negative numbers too. Where does -2 bring you?",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "4",
+        "correct": true
+      },
+      {
+        "text": "0"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "i",
+      "label": "Index",
+      "min": -5,
+      "max": 4,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "place",
+      "formula": "if(i < 0, i + 5, i)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "40 + 114 * k",
+      "y": 90,
+      "w": 104,
+      "h": 120,
+      "fill": "teal",
+      "round": 6,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "kind": "rect",
+      "x": "40 + 114 * k",
+      "y": 90,
+      "w": 104,
+      "h": 120,
+      "fill": "yellow",
+      "round": 6,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "when": "k == place"
+    },
+    {
+      "kind": "text",
+      "x": "92 + 114 * k",
+      "y": 235,
+      "text": "{k}",
+      "size": 20,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": "92 + 114 * k",
+      "y": 258,
+      "text": "{m}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "let": [
+        {
+          "id": "m",
+          "formula": "k - 5"
+        }
+      ],
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 92,
+      "y": 150,
+      "text": "Tap",
+      "size": 20,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "x": 206,
+      "y": 150,
+      "text": "Wi-Fi",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 150,
+      "text": "Door",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 434,
+      "y": 150,
+      "text": "Fan",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 548,
+      "y": 150,
+      "text": "Light",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "key",
+      "x": "92 + 114 * place",
+      "y": 85,
+      "h": 34
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 26,
+      "text": "problems[{i}]",
+      "size": 26
+    }
+  ],
+  "messages": [
+    {
+      "when": "i < 0",
+      "text": "A negative index counts from the end. The red numbers show it."
+    },
+    {
+      "when": "i == 0",
+      "text": "The first value has the index 0.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The index says how many steps you go from the first locker."
+    }
+  ]
+}

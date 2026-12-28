@@ -1,0 +1,46 @@
+{
+  "id": "d7-checkpoint",
+  "title": "Day 7 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d7-q-unknown",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d7-q-sorted",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d7-q-fill-count",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d7-q-order-clean",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d7-q-fix-class",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d7-q-phone",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d7-q-explain",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

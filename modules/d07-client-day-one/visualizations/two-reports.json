@@ -1,0 +1,21 @@
+{
+  "description": "Which report helps Meera?",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Weak",
+      "tone": "danger",
+      "language": "text",
+      "code": "I parsed 214 rows with DictReader.\n9 rows raised ValueError.\nmax(counts) is Lily.",
+      "note": "It describes your work, and it uses words that Meera does not know."
+    },
+    {
+      "id": "v2",
+      "label": "Good",
+      "tone": "success",
+      "language": "text",
+      "code": "Lily has the most problems: 61 of 205 tickets.\nMost of them are about water.\n9 rows had no waiting time, so I left them out.\nI suggest that a plumber visits Lily this week.",
+      "note": "It gives the result, the uncertainty and the next step."
+    }
+  ]
+}

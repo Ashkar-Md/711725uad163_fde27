@@ -1,0 +1,51 @@
+{
+  "description": "The rule says: free delivery from 500 rupees. Which test values are useful?",
+  "groups": [
+    {
+      "id": "g",
+      "label": "Very useful"
+    },
+    {
+      "id": "l",
+      "label": "Less useful"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "500",
+      "group": "g",
+      "why": "This is the limit itself."
+    },
+    {
+      "id": "i2",
+      "text": "499",
+      "group": "g",
+      "why": "This is directly below the limit."
+    },
+    {
+      "id": "i3",
+      "text": "0",
+      "group": "g",
+      "why": "Zero is a special value."
+    },
+    {
+      "id": "i4",
+      "text": "800, when you already test 700",
+      "group": "l",
+      "why": "It takes the same path as 700."
+    },
+    {
+      "id": "i5",
+      "text": "An empty list of orders",
+      "group": "g",
+      "why": "Empty data often causes errors."
+    },
+    {
+      "id": "i6",
+      "text": "250, when you already test 200",
+      "group": "l",
+      "why": "It takes the same path as 200."
+    }
+  ]
+}

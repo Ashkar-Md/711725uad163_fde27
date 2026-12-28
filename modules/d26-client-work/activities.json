@@ -1,0 +1,646 @@
+[
+  {
+    "id": "d26-app-wish",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "\"We need an app\"",
+    "prompt": "The manager of a bus company says: \"We need an app for our drivers.\" What is your best first answer?",
+    "hints": [
+      "Is an app a problem or a solution?",
+      "Which question brings a real story?"
+    ],
+    "explanation": "Perhaps the drivers only need a phone number that somebody answers. The question about last week brings facts, and the client feels that you listen.",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Apps are expensive. Take a website.\"",
+        "explanation": "This is only another solution without a problem."
+      },
+      {
+        "id": "b",
+        "text": "\"Which color should it have?\"",
+        "explanation": "The color is not important yet."
+      },
+      {
+        "id": "c",
+        "text": "\"What happened last week that gave you this idea?\"",
+        "explanation": "Now you will hear the real problem."
+      },
+      {
+        "id": "d",
+        "text": "\"Good, I will begin today.\"",
+        "explanation": "You do not know the problem yet."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d26-interview",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Practise a discovery",
+    "prompt": "Interview another person about a real piece of their work. A parent, a shop owner, a teacher or a clerk is perfect.",
+    "hints": [
+      "\"Tell me about the last time ...\" is a good beginning.",
+      "When you do not understand something, ask \"What do you mean by ...?\" and do not guess."
+    ],
+    "explanation": "Almost everybody has to correct something at the end. This is not a failure, because it is the reason for the last step. The exceptions, such as \"on market days we do it differently\", often decide how a program must work.",
+    "instructions": "1. Prepare six questions. At least four must ask about real events, and none may suggest a solution.\n2. Talk for 15 to 20 minutes. Listen more than you speak, and write down exact words.\n3. Ask to see a real list, form or message that the person uses.\n4. Write a summary with four parts: how the work goes today, what goes wrong, what it costs, and which exceptions exist.\n5. Read the summary to the person. What did you misunderstand?\n\nDo not write down private data of other people.",
+    "deliverable": {
+      "kind": "text",
+      "description": "Your six questions, the summary, and what you had to correct."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "At least four questions ask about real events",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The summary has exact words or numbers from the talk",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "There is at least one exception that you did not expect",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The person corrected or confirmed the summary",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d26-rank-problems",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Which problem comes first?",
+    "prompt": "City Bus named several problems. Write `rank(problems)`. Each problem has `name`, `minutes` (lost each time), `per_week` (how often) and `days` (work for the repair).\n\nThe value is the number of saved hours in one year (50 weeks), divided by the days of work. Return a list of pairs `(name, value)`, the highest value first. Round the value to a whole number. Equal values are ordered by the name.",
+    "hints": [
+      "Minutes times the number per week times 50, divided by 60, gives the hours in one year.",
+      "Sort by the negative value, and then by the name."
+    ],
+    "explanation": "The many short phone calls cost more than the long report, and nobody had noticed it. The number is a help and not the decision, because the client may know other reasons, such as safety.",
+    "language": "python",
+    "starter_code": "def rank(problems):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Three real problems",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = [{\"name\": \"late list\", \"minutes\": 30, \"per_week\": 10, \"days\": 5}, {\"name\": \"phone calls\", \"minutes\": 3, \"per_week\": 400, \"days\": 10}, {\"name\": \"report\", \"minutes\": 120, \"per_week\": 1, \"days\": 2}]\ngot = rank(p)\nassert got == [('phone calls', 100), ('late list', 50), ('report', 50)], \"rank(p) should be [('phone calls', 100), ('late list', 50), ('report', 50)], but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Equal values",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = [{\"name\": \"b\", \"minutes\": 60, \"per_week\": 1, \"days\": 1}, {\"name\": \"a\", \"minutes\": 60, \"per_week\": 1, \"days\": 1}]\ngot = rank(p)\nassert got == [('a', 50), ('b', 50)], \"rank(p) should be [('a', 50), ('b', 50)], but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "rank([]) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = rank([])\nassert got == [], 'rank([]) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d26-write-scope",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Write a scope",
+    "prompt": "City Bus has chosen its first problem: \"Each morning, one person calls 60 drivers to ask who is ill. This takes 90 minutes. Then the plan is typed into a table.\"",
+    "hints": [
+      "A test can be: \"At 6:15, the plan shows all drivers who are ill.\"",
+      "What happens with drivers who have no smartphone?"
+    ],
+    "explanation": "A good small solution is a short message from the driver and a page with the list. Points outside of the scope could be: the holidays, the pay, and a new planning system. A test that both sides can answer with yes or no prevents long discussions at the end.",
+    "instructions": "Write the scope on one page:\n\n1. **The problem** in one or two sentences, with a number.\n2. **The result**: what will be different after the project?\n3. **What we deliver**: three to five points.\n4. **How we check it**: at least three tests that the client can do alone.\n5. **What does not belong to it**: at least three points.\n6. **What we need from you**: people, data, access, and until when.\n7. **Time**: a range, and what it depends on.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The scope on one page."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The problem has a number, such as 90 minutes each morning",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The tests can be answered with yes or no",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "There are at least three points that do not belong to it",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The needs have a person and a date",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The time is a range with a reason",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d26-fix-estimate",
+    "type": "debugging",
+    "version": 1,
+    "title": "The estimate without a reserve",
+    "prompt": "`estimate(tasks)` adds the best cases, so every project is late. Repair it. Each task is a tuple with the name, the best case and the worst case in days.\n\nReturn a dictionary with `low` (the sum of the best cases), `high` (the sum of the worst cases) and `risk` (the name of the task with the largest difference between worst and best). With equal differences, take the first one. Without tasks, return 0, 0 and `None`.",
+    "hints": [
+      "The third value of the tuple is the worst case.",
+      "`max(tasks, key=...)` takes the first one when several are equal."
+    ],
+    "explanation": "The task with the largest range is where you should look first. One hour of research about the old system can make the whole estimate much better.",
+    "language": "python",
+    "starter_code": "def estimate(tasks):\n    return {\"low\": sum(t[1] for t in tasks), \"high\": sum(t[1] for t in tasks), \"risk\": tasks[0][0]}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "estimate([(\"form\", 1, 2), (\"old system\", 2, 9), (\"page\", 1, 3)]) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = estimate([(\"form\", 1, 2), (\"old system\", 2, 9), (\"page\", 1, 3)])\nassert got == {'low': 4, 'high': 14, 'risk': 'old system'}, 'estimate([(\"form\", 1, 2), (\"old system\", 2, 9), (\"page\", 1, 3)]) should be {\\'low\\': 4, \\'high\\': 14, \\'risk\\': \\'old system\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "estimate([(\"a\", 1, 2), (\"b\", 2, 3)]) gives {'low': 3, 'high': 5, 'risk': 'a'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = estimate([(\"a\", 1, 2), (\"b\", 2, 3)])\nassert got == {'low': 3, 'high': 5, 'risk': 'a'}, 'estimate([(\"a\", 1, 2), (\"b\", 2, 3)]) should be {\\'low\\': 3, \\'high\\': 5, \\'risk\\': \\'a\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "estimate([]) gives {'low': 0, 'high': 0, 'risk': None}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = estimate([])\nassert got == {'low': 0, 'high': 0, 'risk': None}, \"estimate([]) should be {'low': 0, 'high': 0, 'risk': None}, but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d26-step-handover",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 26: The handover of ClientDesk",
+    "prompt": "Write the handover for the technician of Sunrise Hostels. The program `add_staff.py` is ready, so read it first. Then complete the file `HANDOVER.md`. Replace every line that begins with `TODO`, and keep all headings. Write at least 12 words in each part.\n\nThe document must name:\n\n- the command `docker run` with the volume `desk-data`\n- the settings `SECRET_KEY` and `DATABASE`, but no real key\n- the command with `add_staff.py`\n- how to make a backup, **and** how to test it\n- the address `/health` and the command `docker logs`\n- at least two things that do not work yet",
+    "hints": [
+      "Imagine the technician at 7 a.m. with a broken page. What do they need first?",
+      "For the backup, name what is copied, when, and how somebody checks it.",
+      "Look at day 19 for things that are still open."
+    ],
+    "explanation": "The part \"What does not work yet\" looks weak, but it builds trust. The technician will find these things anyway, and it is better to hear them from you. A backup that nobody has tested is often broken on the day when you need it.",
+    "learn": "A handover is for a person who has never seen your code.",
+    "project": "clientdesk",
+    "step": 26,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "All parts are there and complete",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import re\ntext = open(\"HANDOVER.md\", encoding=\"utf-8\").read()\nassert \"TODO\" not in text, \"There is still a line with TODO.\"\nparts = {p.split(\"\\n\", 1)[0].strip(): p.split(\"\\n\", 1)[1] if \"\\n\" in p else \"\" for p in re.split(\"(?m)^## \", text)[1:]}\nfor title in [\"What it does\", \"Start\", \"Settings\", \"Add staff\", \"Backup and restore\", \"When something breaks\", \"What does not work yet\"]:\n    assert title in parts, \"The heading \" + title + \" is missing.\"\n    n = len(parts[title].split())\n    assert n >= 12, \"The part \" + title + \" has only \" + str(n) + \" words. Write a little more.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The important facts are named",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = open(\"HANDOVER.md\", encoding=\"utf-8\").read()\nfor word in [\"docker run\", \"desk-data\", \"SECRET_KEY\", \"DATABASE\", \"add_staff.py\", \"/health\", \"docker logs\"]:\n    assert word in text, \"The document should name \" + word\npart = text.split(\"## Backup and restore\")[1].split(\"## \")[0].lower()\nassert \"test\" in part, \"Say how to test the backup. An untested backup is only a hope.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "No real key is in the document",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import re\ntext = open(\"HANDOVER.md\", encoding=\"utf-8\").read()\nassert not re.search(\"[A-Za-z0-9_-]{32,}\", text), \"There is a very long word that looks like a real key. Never write a key into a document.\"\n"
+      }
+    ],
+    "files": {
+      "add_staff.py": "\"\"\"Add a person of the staff: python add_staff.py NAME ROLE\"\"\"\nimport getpass\nimport os\nimport sys\n\nfrom auth import add_user\nfrom config import load_config\nfrom db import connect\n\n\ndef main(args):\n    if len(args) != 2 or args[1] not in (\"worker\", \"manager\"):\n        print(\"Use: python add_staff.py NAME worker (or manager)\")\n        return\n    password = getpass.getpass(\"New password: \")\n    db = connect(load_config(os.environ)[\"DATABASE\"])\n    add_user(db, args[0], password, args[1])\n    print(f\"{args[0]} can log in now as {args[1]}.\")\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n",
+      "HANDOVER.md": "# ClientDesk: handover\n\n## What it does\nTODO: two sentences for a new person.\n\n## Start\nTODO: the command, and what each part means.\n\n## Settings\nTODO: the names and what they do.\n\n## Add staff\nTODO\n\n## Backup and restore\nTODO: how to make a backup, and how to test it.\n\n## When something breaks\nTODO: the first three things to check.\n\n## What does not work yet\nTODO: be honest.\n"
+    }
+  },
+  {
+    "id": "d26-say-no",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Bad news, early",
+    "prompt": "It is Wednesday. You promised City Bus the first version for Friday. Today you find out that the old system has no export, and you need four more days.",
+    "hints": [
+      "What can City Bus still change on Wednesday, but not on Friday?",
+      "Can somebody type the list for the first week?"
+    ],
+    "explanation": "One good way is a smaller version on Friday: the drivers can already send their message, and a person copies the plan by hand for one week. Without tests, the client saves one day now and pays with a wrong plan at 6 in the morning. Friendly and clear works better than a long excuse.",
+    "instructions": "1. When do you tell the client: today, on Friday, or when it is ready? Explain it in one sentence.\n2. Write the message, with at most 100 words. It should contain what happened, what it means, two possible ways, and your recommendation.\n3. The client answers: \"You promised it! Then leave out the tests.\" Write your answer in two or three sentences.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The answer about the time, the message, and your second answer."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The news comes today",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The message has the facts, the effect, two ways and a recommendation",
+        "points": 3
+      },
+      {
+        "id": "r3",
+        "criterion": "One way brings something useful on Friday, such as a smaller version",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The second answer stays friendly, and does not give up the safety of the data",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d26-practise-demo",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: practise your demo",
+    "prompt": "Tomorrow you will show ClientDesk live. Practise it today with another student.",
+    "hints": [
+      "Which three words do you use that Meera does not know?",
+      "When you do not know an answer, say: \"I will find out and write to you tomorrow.\""
+    ],
+    "explanation": "Most first demos are too long and show too many buttons. One complete story is easier to remember than ten functions. Interruptions are good, because they show what the client really cares about.",
+    "instructions": "1. Write a script for five minutes:\n   - the problem, with one real story (30 seconds)\n   - the way of one ticket, from the student to the finished repair (3 minutes)\n   - one honest limit (30 seconds)\n   - the question for a decision (30 seconds)\n2. Prepare realistic data, such as eight tickets from four hostels.\n3. Make a plan for the case that something fails, for example screenshots.\n4. Show it to another student who plays Meera. This person interrupts you two times with questions.\n5. Write down what the student understood, and what was unclear. Then change two things.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The script, the feedback, and your two changes."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The script begins with a problem of the client, and not with technology",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The demo shows one complete story",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "There is a plan for a failure",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The feedback says what the other person understood",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "Two real changes were made",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d26-mixed-week",
+    "type": "multi-select",
+    "version": 1,
+    "title": "Mix it: what would a good FDE do?",
+    "prompt": "City Bus is unhappy: \"The new page is slow, and nobody uses it.\" Choose all good first steps.",
+    "hints": [
+      "Three steps bring facts.",
+      "The other three are answers before the question."
+    ],
+    "explanation": "First collect facts from people and from the log. Perhaps the page is fast, but the drivers stand in a garage without a network. Then a larger server would change nothing.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Explain to the client that the page is fast on your computer",
+        "explanation": "This does not help anybody."
+      },
+      {
+        "id": "b",
+        "text": "Watch two drivers while they use the page",
+        "explanation": "You see the real problem."
+      },
+      {
+        "id": "c",
+        "text": "Build the page again with another framework",
+        "explanation": "This costs weeks and may change nothing."
+      },
+      {
+        "id": "d",
+        "text": "Buy a larger server at once",
+        "explanation": "You do not know the reason yet."
+      },
+      {
+        "id": "e",
+        "text": "Look into the log for the times of the answers",
+        "explanation": "Then you know whether it is really slow."
+      },
+      {
+        "id": "f",
+        "text": "Ask when it was slow, and for whom",
+        "explanation": "This makes the search smaller."
+      }
+    ],
+    "correct_options": [
+      "b",
+      "e",
+      "f"
+    ],
+    "partial_credit": true
+  },
+  {
+    "id": "d26-q-scope-wish",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "One more wish",
+    "prompt": "A client asks for a new function in the middle of the project. What do you answer?",
+    "hints": [
+      "Who should decide what is more important?",
+      "Which facts does this person need?"
+    ],
+    "explanation": "New wishes often come from real learning. Show the price, and let the client choose.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, and hope that the client forgets it",
+        "explanation": "The wish comes back at the end."
+      },
+      {
+        "id": "b",
+        "text": "\"Yes, no problem.\"",
+        "explanation": "It costs time, and the client should know this."
+      },
+      {
+        "id": "c",
+        "text": "\"Yes, this takes two days. What should we move for it?\"",
+        "explanation": "The client can decide with facts."
+      },
+      {
+        "id": "d",
+        "text": "\"No, this was not agreed.\"",
+        "explanation": "This closes the talk, and the wish may be important."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d26-q-client-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "Put them in the order of a project.",
+      "One of them happens at the end."
+    ],
+    "explanation": "The four words describe the way of a project from the first talk to the last day.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Discovery"
+      },
+      {
+        "id": "l2",
+        "text": "Scope"
+      },
+      {
+        "id": "l3",
+        "text": "Estimate"
+      },
+      {
+        "id": "l4",
+        "text": "Handover"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Find out how the work really goes"
+      },
+      {
+        "id": "r4",
+        "text": "Others can run it without you"
+      },
+      {
+        "id": "r2",
+        "text": "What belongs to the project, and what does not"
+      },
+      {
+        "id": "r3",
+        "text": "A range for the time"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d26-q-predict-range",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the plan",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Add the second values, and then the third values.",
+      "Which task has the largest difference?"
+    ],
+    "explanation": "The sums are 5 and 10. The import has a difference of 4 days, so it is the largest risk.",
+    "language": "python",
+    "code": "tasks = [(\"talk\", 1, 1), (\"import\", 2, 6), (\"page\", 2, 3)]\nlow = sum(a for name, a, b in tasks)\nhigh = sum(b for name, a, b in tasks)\nprint(f\"{low} to {high} days\")\nprint(max(tasks, key=lambda t: t[2] - t[1])[0])\n",
+    "expected_output": "5 to 10 days\nimport"
+  },
+  {
+    "id": "d26-q-order-project",
+    "type": "ordering",
+    "version": 1,
+    "title": "From the first talk to the end",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Show something before everything is ready.",
+      "Start with a few users, and not with all."
+    ],
+    "explanation": "Each step gives you a chance to notice a mistake while it is still cheap.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "Go live with one group of users"
+      },
+      {
+        "id": "i1",
+        "text": "Watch the work, and ask about real cases"
+      },
+      {
+        "id": "i5",
+        "text": "Let another person run the program with the handover"
+      },
+      {
+        "id": "i2",
+        "text": "Agree on a scope with clear tests"
+      },
+      {
+        "id": "i3",
+        "text": "Show a first small version"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d26-q-status",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The report for Friday",
+    "prompt": "Write `status(tasks)`. Each task has `name`, `done` (`True` or `False`) and `blocked` (a text or `None`). Return a text with these lines:\n\n- `Done: 2 of 4`\n- `Next: NAME`, the first task that is not done and not blocked. If there is none, write `Next: nothing`.\n- For each blocked task that is not done: `Needs help: NAME (reason)`",
+    "hints": [
+      "Make a list of the open tasks first.",
+      "A finished task needs no help, even when an old note is there."
+    ],
+    "explanation": "A short report with the same form every week builds trust. The line \"Needs help\" is the most useful one, because the client can do something about it.",
+    "language": "python",
+    "starter_code": "def status(tasks):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A normal week",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tasks = [{\"name\": \"form\", \"done\": True, \"blocked\": None}, {\"name\": \"import\", \"done\": False, \"blocked\": \"no password for the old system\"}, {\"name\": \"page\", \"done\": False, \"blocked\": None}]\ngot = status(tasks)\nassert got == 'Done: 1 of 3\\nNext: page\\nNeeds help: import (no password for the old system)', \"status(tasks) should be 'Done: 1 of 3\\\\nNext: page\\\\nNeeds help: import (no password for the old system)', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Everything is done",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tasks = [{\"name\": \"form\", \"done\": True, \"blocked\": \"old note\"}]\ngot = status(tasks)\nassert got == 'Done: 1 of 1\\nNext: nothing', \"status(tasks) should be 'Done: 1 of 1\\\\nNext: nothing', but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d26-q-scope-clinic",
+    "type": "practical-task",
+    "version": 1,
+    "title": "A scope for a clinic",
+    "prompt": "A small clinic says: \"Patients wait too long, because nobody finds the paper files. On Mondays it is the worst. We want an AI.\"",
+    "hints": [
+      "What happens between the arrival of a patient and the moment when the file is found?",
+      "Would numbers on the files already help?"
+    ],
+    "explanation": "Perhaps a numbered shelf and a small search page already solve the problem. A good FDE is not afraid to say that no AI is needed. A test could be: \"The file of a known patient is on the desk within two minutes.\"",
+    "instructions": "1. Write four questions that you ask before you plan anything.\n2. Suggest the smallest useful first step. Does it need AI?\n3. Write three tests for this step that the clinic can answer with yes or no.\n4. Name three things that do not belong to the first step.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The four questions, the first step, the tests and the limits."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The questions ask about real events and numbers, such as last Monday",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The first step is small and solves the problem of the lost files",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The three tests are clear",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "Three limits are named, and it is explained why AI is or is not needed",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d26-q-bad-handover",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Repair a handover",
+    "prompt": "The former engineer left only this text: \"Start it as always. The password is on the note in the kitchen. If it hangs, restart it. The backup runs somewhere at night I think.\"",
+    "hints": [
+      "Who can read a note in the kitchen?",
+      "A file with the name backup is not a proof."
+    ],
+    "explanation": "Change the password today, and put the new one into a safe store for passwords. For the backup, find the newest file, start a second copy of the program with it, and compare the last entries. Only a restored backup is a backup.",
+    "instructions": "1. List at least five questions that this text does not answer.\n2. Which sentence is a danger, and what do you do about it today?\n3. How do you find out whether the backup works? Write the steps.\n4. Write a better version of the part \"If it hangs\", with at most 60 words.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The questions, the danger, the steps for the backup, and the better text."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "At least five missing facts are named",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The password is changed and moved to a safe place",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The backup is really restored on another computer, and somebody looks at the data",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The new text has clear steps in order",
+        "points": 1
+      }
+    ]
+  }
+]

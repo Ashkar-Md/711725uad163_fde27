@@ -1,0 +1,629 @@
+[
+  {
+    "id": "d18-no-timeout",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "The page hangs",
+    "prompt": "Your home page shows the weather from a foreign API. Today your whole site hangs. The weather API does not answer. What is the best design?",
+    "hints": [
+      "What is the most important thing on your page?",
+      "What should a user see after 2 seconds?"
+    ],
+    "explanation": "Decide for each foreign service what happens without it. The tickets are the heart of the page, and the weather is only nice to have.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Wait at most 2 seconds, and then show the page without the weather",
+        "explanation": "The main thing still works."
+      },
+      {
+        "id": "b",
+        "text": "Ask the API 100 times at the same moment",
+        "explanation": "This makes the problem worse for everybody."
+      },
+      {
+        "id": "c",
+        "text": "Remove all foreign services",
+        "explanation": "You would have to build maps, payments and messages yourself."
+      },
+      {
+        "id": "d",
+        "text": "Wait until the weather comes, because the page needs it",
+        "explanation": "Then your page is only as good as the weather service."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d18-predict-retry",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the waits",
+    "prompt": "What does this program print?",
+    "hints": [
+      "After the first 503, the program waits 1 second.",
+      "After the second 503, it waits 2 seconds."
+    ],
+    "explanation": "The program waits 1 and then 2 seconds, so the total is 3. The next wait would be 4 seconds, but it is not needed.",
+    "language": "python",
+    "code": "answers = [503, 503, 200]\nwait = 1\ntotal = 0\nfor code in answers:\n    if code == 200:\n        print(\"done after\", total)\n        break\n    total = total + wait\n    wait = wait * 2\nprint(wait)\n",
+    "expected_output": "done after 3\n4"
+  },
+  {
+    "id": "d18-should-retry",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Can it pass?",
+    "prompt": "Write two functions:\n\n- `can_retry(status)` returns `True` for 429 and for all codes from 500 to 599. It also returns `True` for `None`, which means that no answer came. Otherwise it returns `False`.\n- `wait_time(attempt, retry_after=None)` returns the seconds to wait. After attempt 1 it is 1, then 2, 4, 8 and so on, but never more than 30. If `retry_after` is given, return this number.",
+    "hints": [
+      "Check for `None` first, because `None` cannot be compared with numbers.",
+      "`2 ** 3` gives 8.",
+      "`min(30, x)` never gives more than 30."
+    ],
+    "explanation": "The rule stands in two small functions, so you can test it without any network. The order in `can_retry` matters, because Python stops at the first true part.",
+    "language": "python",
+    "starter_code": "def can_retry(status):\n    pass\n\ndef wait_time(attempt, retry_after=None):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "[can_retry(s) for s in [503, 500, 429, None]] gives [True, True, True, True]",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = [can_retry(s) for s in [503, 500, 429, None]]\nassert got == [True, True, True, True], '[can_retry(s) for s in [503, 500, 429, None]] should be [True, True, True, True], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "[can_retry(s) for s in [200, 400, 401, 404]] gives [False, False, False, False]",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = [can_retry(s) for s in [200, 400, 401, 404]]\nassert got == [False, False, False, False], '[can_retry(s) for s in [200, 400, 401, 404]] should be [False, False, False, False], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "[wait_time(n) for n in [1, 2, 3, 4]] gives [1, 2, 4, 8]",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = [wait_time(n) for n in [1, 2, 3, 4]]\nassert got == [1, 2, 4, 8], '[wait_time(n) for n in [1, 2, 3, 4]] should be [1, 2, 4, 8], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "wait_time(10) gives 30",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = wait_time(10)\nassert got == 30, 'wait_time(10) should be 30, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "wait_time(1, 45) gives 45",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = wait_time(1, 45)\nassert got == 45, 'wait_time(1, 45) should be 45, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-fix-hidden-key",
+    "type": "debugging",
+    "version": 1,
+    "title": "The key in the code",
+    "prompt": "The API key stands in the code, and it is also printed. Repair `headers(env)`: it should read the key from the dictionary `env` under the name `SMS_KEY`. If the key is missing or empty, it raises a `RuntimeError` with the text `SMS_KEY is not set`. Nothing should be printed.",
+    "hints": [
+      "`env.get(\"SMS_KEY\")` gives `None` when the key is missing.",
+      "An empty text also counts as false."
+    ],
+    "explanation": "In a real program, you give `os.environ` to this function. If a real key was ever in Git, it is not enough to delete the line, because the history still has it. You must make a new key and switch the old one off.",
+    "language": "python",
+    "starter_code": "def headers(env):\n    key = \"sk-live-8842-secret\"\n    print(\"Using the key\", key)\n    return {\"Authorization\": \"Bearer \" + key}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The key comes from the environment",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import contextlib, io\nout = io.StringIO()\nwith contextlib.redirect_stdout(out):\n    got = headers({\"SMS_KEY\": \"test-1\"})\nassert got == {\"Authorization\": \"Bearer test-1\"}, \"The headers were \" + repr(got)\nassert out.getvalue() == \"\", \"Never print a key.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A missing key gives a clear error",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    headers({})\n    message = None\nexcept RuntimeError as err:\n    message = str(err)\nassert message == \"SMS_KEY is not set\", \"The message was \" + repr(message)\n"
+      },
+      {
+        "id": "t3",
+        "name": "An empty key gives the same error",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    headers({\"SMS_KEY\": \"\"})\n    message = None\nexcept RuntimeError as err:\n    message = str(err)\nassert message == \"SMS_KEY is not set\", \"The message was \" + repr(message)\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-weather-cache",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Ask once, use it often",
+    "prompt": "Write the class `Cache`. `Cache(load, seconds)` gets a function `load(key)` and a time in seconds.\n\n`get(key, now)` returns the value for the key. If there is a saved value that is younger than `seconds`, it returns this value. Otherwise it calls `load(key)`, saves the value with the time `now`, and returns it.",
+    "hints": [
+      "Save a pair with the value and the time.",
+      "The value is fresh when `now - time < self.seconds`."
+    ],
+    "explanation": "The time comes from outside, so the test does not need to wait a minute. The question of how old a value may be is a question for the client: one minute is fine for the weather, but not for the money in an account.",
+    "language": "python",
+    "starter_code": "class Cache:\n    def __init__(self, load, seconds):\n        self.load = load\n        self.seconds = seconds\n        self.saved = {}\n\n    def get(self, key, now):\n        return self.load(key)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A fresh value is used again",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "calls = []\ndef load(key):\n    calls.append(key)\n    return f\"{key} {len(calls)}\"\nc = Cache(load, 60)\ngot = [c.get(\"Chennai\", 0), c.get(\"Chennai\", 59)]\nassert got == [\"Chennai 1\", \"Chennai 1\"], \"The values were \" + repr(got)\nassert len(calls) == 1, \"load should run one time, but it ran \" + str(len(calls)) + \" times.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "An old value is loaded again",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "calls = []\ndef load(key):\n    calls.append(key)\n    return len(calls)\nc = Cache(load, 60)\ngot = [c.get(\"a\", 0), c.get(\"a\", 60), c.get(\"a\", 100), c.get(\"b\", 100)]\nassert got == [1, 2, 2, 3], \"The values were \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-step-notify",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 18: Messages for urgent tickets",
+    "prompt": "ClientDesk sends a message for urgent tickets. The function `send(message, key)` of the message service returns a status code, or it raises a `TimeoutError`. Complete the new file `notify.py`:\n\n1. `send_with_retry(send, message, key, tries=3, sleep=time.sleep)` calls `send(message, key)`. For a code from 200 to 299, it returns `True`. After a `TimeoutError`, 429 or a 5xx code, it waits and tries again: `sleep(1)`, `sleep(2)`, and so on, always doubled. For every other code, it returns `False` at once. After the last try, it does not wait any more and returns `False`.\n2. `sign(secret, body)` returns the signature of a text: the HMAC with SHA-256 as a hex text.\n3. `is_true(secret, body, signature)` returns `True` when the signature is right. Use `hmac.compare_digest`.",
+    "hints": [
+      "Use `for attempt in range(1, tries + 1)`, and turn a `TimeoutError` into `status = None`.",
+      "First handle success, then the codes that cannot pass. Everything else waits and goes on.",
+      "`hmac.new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()` makes the signature."
+    ],
+    "explanation": "The functions `send` and `sleep` come from outside. In the test they are small fakes, and in the real program they are the real service and the real clock. `compare_digest` always needs the same time, so an attacker cannot learn the signature from the speed of your answer.",
+    "learn": "The service and the waiting come from outside, so the tests need no network and no time.",
+    "project": "clientdesk",
+    "step": 18,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "It tries again after problems that can pass",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "class Fake:\n    \"\"\"Plays the part of a foreign service.\"\"\"\n    def __init__(self, *answers):\n        self.answers = list(answers)\n        self.calls = 0\n\n    def __call__(self, *args):\n        self.calls += 1\n        answer = self.answers.pop(0)\n        if isinstance(answer, Exception):\n            raise answer\n        return answer\n\nfrom notify import send_with_retry\nwaits = []\nsend = Fake(503, TimeoutError(), 202)\nassert send_with_retry(send, \"Water\", \"T7\", sleep=waits.append) is True, \"The third try worked, so the answer should be True.\"\nassert send.calls == 3, \"It should try three times, but it tried \" + str(send.calls) + \" times.\"\nassert waits == [1, 2], \"The waits should be 1 and 2 seconds, but they were \" + repr(waits)\n"
+      },
+      {
+        "id": "t2",
+        "name": "It stops when the problem cannot pass",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "class Fake:\n    \"\"\"Plays the part of a foreign service.\"\"\"\n    def __init__(self, *answers):\n        self.answers = list(answers)\n        self.calls = 0\n\n    def __call__(self, *args):\n        self.calls += 1\n        answer = self.answers.pop(0)\n        if isinstance(answer, Exception):\n            raise answer\n        return answer\n\nfrom notify import send_with_retry\nwaits = []\nsend = Fake(401, 200)\nassert send_with_retry(send, \"Water\", \"T7\", sleep=waits.append) is False, \"A wrong key should give False.\"\nassert send.calls == 1 and waits == [], \"After 401, do not try again and do not wait.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "It gives up after the last try",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "class Fake:\n    \"\"\"Plays the part of a foreign service.\"\"\"\n    def __init__(self, *answers):\n        self.answers = list(answers)\n        self.calls = 0\n\n    def __call__(self, *args):\n        self.calls += 1\n        answer = self.answers.pop(0)\n        if isinstance(answer, Exception):\n            raise answer\n        return answer\n\nfrom notify import send_with_retry\nwaits = []\nsend = Fake(500, 429, 503, 500, 200)\nassert send_with_retry(send, \"Water\", \"T7\", tries=4, sleep=waits.append) is False, \"Four tries failed, so the answer should be False.\"\nassert waits == [1, 2, 4], \"Do not wait after the last try. The waits were \" + repr(waits)\n"
+      },
+      {
+        "id": "t4",
+        "name": "The signature fits only the true message",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from notify import sign, is_true\ns = sign(\"secret\", \"paid 500\")\nassert s == \"2155eaf4c8830eb8a6ec6fed3cbbc64241556ee8150ad4718567727457071233\", \"The signature was \" + repr(s)\nassert is_true(\"secret\", \"paid 500\", s) is True, \"The right signature should be accepted.\"\nassert is_true(\"secret\", \"paid 900\", s) is False, \"A changed message must be refused.\"\nassert is_true(\"other\", \"paid 500\", s) is False, \"Another secret must be refused.\"\n"
+      }
+    ],
+    "files": {
+      "notify.py": "import hashlib\nimport hmac\nimport time\n\n\ndef send_with_retry(send, message, key, tries=3, sleep=time.sleep):\n    # The same key goes with each try, so the service sends the message only once.\n    return send(message, key) == 200\n\n\ndef sign(secret, body):\n    pass\n\n\ndef is_true(secret, body, signature):\n    pass\n"
+    }
+  },
+  {
+    "id": "d18-fix-double-webhook",
+    "type": "debugging",
+    "version": 1,
+    "title": "The same message twice",
+    "prompt": "The payment service sends each webhook until it gets the code 200. Sometimes our answer gets lost, and the same event comes again. Then `handle` books the payment twice. Repair it: an event with a known `id` changes nothing, but it still gets 200.",
+    "hints": [
+      "Which value tells you that it is the same event? It is not the amount.",
+      "Look into the set first, and add the ID when it is new."
+    ],
+    "explanation": "If you answer with an error, the service sends the event again and again. In a real program, the set is a table with a UNIQUE column, and both changes are in one transaction.",
+    "language": "python",
+    "starter_code": "def handle(event, state):\n    \"\"\"state has \"total\" and the set \"seen\".\"\"\"\n    state[\"total\"] += event[\"amount\"]\n    return 200\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The same event counts once",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "state = {\"total\": 0, \"seen\": set()}\nevent = {\"id\": \"e1\", \"amount\": 500}\ncodes = [handle(event, state), handle(event, state)]\nassert codes == [200, 200], \"Both answers should be 200, but they were \" + repr(codes)\nassert state[\"total\"] == 500, \"The total is \" + str(state[\"total\"]) + \", but it should be 500.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Different events both count",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "state = {\"total\": 0, \"seen\": set()}\nhandle({\"id\": \"e1\", \"amount\": 500}, state)\nhandle({\"id\": \"e2\", \"amount\": 500}, state)\nassert state[\"total\"] == 1000, \"Two different events with the same amount both count.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-webhook-route",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: receive a webhook",
+    "prompt": "Write the route `POST /hooks/sms`. The service sends JSON such as `{\"id\": \"e1\", \"status\": \"failed\"}`, and the signature is in the header `X-Signature`. The functions `sign` and the lists are ready.\n\n1. If the signature is missing or wrong, answer 401.\n2. If the event is already in `SEEN`, answer 200 and change nothing.\n3. If the status is `failed`, append the ID to `FAILED`.\n4. Add the ID to `SEEN` and answer 200.\n\n`request.get_data(as_text=True)` gives the body as the text that was signed.",
+    "hints": [
+      "Check the signature before you read the JSON.",
+      "`request.headers.get(\"X-Signature\", \"\")` gives an empty text when the header is missing.",
+      "Sign the text of the body exactly as it came."
+    ],
+    "explanation": "The order is important: first the signature, then the content. You must sign the original text, because a new `json.dumps` could change the spaces, and then the signature would not fit.",
+    "language": "python",
+    "starter_code": "import hashlib, hmac, json\nfrom flask import Flask, request\n\napp = Flask(__name__)\nSECRET = \"shared-secret\"\nSEEN = set()\nFAILED = []\n\ndef sign(body):\n    return hmac.new(SECRET.encode(), body.encode(), hashlib.sha256).hexdigest()\n\n@app.post(\"/hooks/sms\")\ndef sms():\n    return \"ok\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A signed event is saved once",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nbody = '{\"id\": \"e1\", \"status\": \"failed\"}'\nfor n in range(2):\n    r = c.post(\"/hooks/sms\", data=body, headers={\"X-Signature\": sign(body)})\n    assert r.status_code == 200, \"A signed event gave \" + str(r.status_code)\nassert FAILED == [\"e1\"], \"FAILED is \" + repr(FAILED)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Other events are not failures",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nbody = '{\"id\": \"e2\", \"status\": \"delivered\"}'\nc.post(\"/hooks/sms\", data=body, headers={\"X-Signature\": sign(body)})\nassert FAILED == [] and SEEN == {\"e2\"}, \"FAILED is \" + repr(FAILED) + \" and SEEN is \" + repr(SEEN)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A wrong or missing signature is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nbody = '{\"id\": \"e3\", \"status\": \"failed\"}'\nfor headers in [{}, {\"X-Signature\": \"abc\"}, {\"X-Signature\": sign(body + \" \")}]:\n    r = c.post(\"/hooks/sms\", data=body, headers=headers)\n    assert r.status_code == 401, \"A wrong signature gave \" + str(r.status_code)\nassert FAILED == [] and SEEN == set(), \"A refused event must not change anything.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-plan-integration",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: plan a connection",
+    "prompt": "Meera wants to collect the rent with an online payment service. Read the facts, and write a plan before you write code.",
+    "hints": [
+      "The student can close the browser directly after paying.",
+      "The webhook can come late, twice or never.",
+      "Compare your list and the list of the service once a day, as you did on day 14."
+    ],
+    "explanation": "The page that the student sees after paying is not a proof, because anybody can open it. Only the signed webhook or a direct question to the service counts. A daily comparison finds the rest. Plans like this one are a large part of FDE work.",
+    "instructions": "The documentation of the service says:\n\n> \"The limit is 100 requests per minute. Payments accept the header Idempotency-Key. After each payment, we send a signed webhook. If we do not get 200, we send it again for 3 days. There is a test key and a live key.\"\n\n1. Draw the way of one payment, from the student to the paid bill.\n2. List four things that can go wrong, and say what your program does in each case.\n3. How do you make sure that nobody pays twice?\n4. Where do the test key and the live key live, and who may see them?\n5. How do you test everything without real money?\n6. What does the student see while the payment is not yet confirmed?",
+    "deliverable": {
+      "kind": "text",
+      "description": "The drawing and the answers to the five questions."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The bill is marked as paid only after the signed webhook, or after asking the service",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Four different failures have a clear reaction",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The idempotency key and the event ID protect from double payments",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "Both keys are outside of the code, and tests use the test key",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The student sees an honest message, such as \"We are checking your payment\"",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d18-q-timeout-pay",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "No answer after a payment",
+    "prompt": "Your program sent a payment and got a timeout. What do you do?",
+    "hints": [
+      "Can you know whether the first payment worked?",
+      "What makes a second try safe?"
+    ],
+    "explanation": "A timeout says only that no answer came. With the same key, a second try is safe in both cases.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send it again as a new payment",
+        "explanation": "The client may pay twice."
+      },
+      {
+        "id": "b",
+        "text": "Tell the client that the payment failed",
+        "explanation": "You do not know this."
+      },
+      {
+        "id": "c",
+        "text": "Send it again with the same idempotency key",
+        "explanation": "The service does the work only once."
+      },
+      {
+        "id": "d",
+        "text": "Do nothing and forget it",
+        "explanation": "Then nobody knows what happened."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d18-q-predict-seen",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the total",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The event `a` comes two times.",
+      "The event `c` has the same amount as `a`, but another ID."
+    ],
+    "explanation": "The second `a` is skipped, and `c` counts. The total is 250, and there are 3 different events.",
+    "language": "python",
+    "code": "events = [(\"a\", 100), (\"b\", 50), (\"a\", 100), (\"c\", 100)]\nseen = set()\ntotal = 0\nfor id, amount in events:\n    if id in seen:\n        continue\n    seen.add(id)\n    total += amount\nprint(total)\nprint(len(seen))\n",
+    "expected_output": "250\n3"
+  },
+  {
+    "id": "d18-q-api-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "In one case, the direction of the request is different.",
+      "One of them saves requests."
+    ],
+    "explanation": "These four words are in the documentation of almost every API.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Timeout"
+      },
+      {
+        "id": "l2",
+        "text": "Rate limit"
+      },
+      {
+        "id": "l3",
+        "text": "Webhook"
+      },
+      {
+        "id": "l4",
+        "text": "Cache"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "The other side sends a request to you"
+      },
+      {
+        "id": "r4",
+        "text": "A saved answer that you use again"
+      },
+      {
+        "id": "r2",
+        "text": "The number of requests that you may send"
+      },
+      {
+        "id": "r1",
+        "text": "The longest time that you wait"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d18-q-order-hook",
+    "type": "ordering",
+    "version": 1,
+    "title": "Receive a webhook",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Do not trust the content before the check.",
+      "The answer 200 says that you have saved the event."
+    ],
+    "explanation": "If you answer 200 before you save, and then the server stops, the event is lost forever.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Check the signature"
+      },
+      {
+        "id": "i1",
+        "text": "Read the body as text"
+      },
+      {
+        "id": "i4",
+        "text": "Do the work and save the ID"
+      },
+      {
+        "id": "i5",
+        "text": "Answer 200"
+      },
+      {
+        "id": "i3",
+        "text": "Check whether you know the event ID"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d18-q-fix-forever",
+    "type": "debugging",
+    "version": 1,
+    "title": "The program never gives up",
+    "prompt": "`load(get)` asks a service again and again. When the service is offline, it never stops. Repair it: after 4 tries without the code 200, it returns `None`. The function `get()` returns a pair with the code and the text.",
+    "hints": [
+      "Which loop has a fixed number of rounds?",
+      "Return `None` after the loop."
+    ],
+    "explanation": "A loop that waits for another computer always needs an end. Then the program can say honestly that the service is offline.",
+    "language": "python",
+    "starter_code": "def load(get):\n    while True:\n        code, text = get()\n        if code == 200:\n            return text\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "It works at the third try",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "answers = [(503, \"\"), (503, \"\"), (200, \"sunny\")]\nassert load(lambda: answers.pop(0)) == \"sunny\", \"The third answer was good.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "It gives up after four tries",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "calls = []\ndef get():\n    calls.append(1)\n    if len(calls) > 10:\n        raise RuntimeError(\"The program does not stop.\")\n    return 503, \"\"\nassert load(get) is None, \"After four tries, return None.\"\nassert len(calls) == 4, \"It should try four times, but it tried \" + str(len(calls)) + \" times.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-q-rate",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Stay under the limit",
+    "prompt": "Write the class `Limiter`. `Limiter(limit, seconds)` allows at most `limit` calls in each period of `seconds`. `allow(now)` returns `True` and remembers the call, or it returns `False`. A call is too old to count when `now - time >= seconds`.",
+    "hints": [
+      "First remove all times that are too old.",
+      "Save the time only when the call is allowed."
+    ],
+    "explanation": "The list always holds only the calls of the last period. The same idea protects your own server from too many requests.",
+    "language": "python",
+    "starter_code": "class Limiter:\n    def __init__(self, limit, seconds):\n        self.limit = limit\n        self.seconds = seconds\n        self.times = []\n\n    def allow(self, now):\n        return True\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two calls in ten seconds",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "x = Limiter(2, 10)\ngot = [x.allow(t) for t in [0, 1, 2, 9, 10, 11, 12]]\nassert got == [True, True, False, False, True, True, False], \"The answers were \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A refused call does not count",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "x = Limiter(1, 5)\ngot = [x.allow(t) for t in [0, 4, 5]]\nassert got == [True, False, True], \"The answers were \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d18-q-safe-read",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read a foreign answer carefully",
+    "prompt": "A weather service sends a JSON text. Write `temperature(text)`. It returns the number under `main` and `temp`, such as `31.5` for `{\"main\": {\"temp\": 31.5}}`. If the text is not JSON, or if a part is missing, or if the value is not a number, it returns `None`.",
+    "hints": [
+      "`json.loads` raises a `ValueError` for a text that is not JSON.",
+      "A missing key raises a `KeyError`, and a list raises a `TypeError`."
+    ],
+    "explanation": "Foreign data is always from outside, even when it comes from a famous company. Busy services often send an HTML page instead of JSON.",
+    "language": "python",
+    "starter_code": "import json\n\ndef temperature(text):\n    return json.loads(text)[\"main\"][\"temp\"]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "temperature('{\"main\": {\"temp\": 31.5}}') gives 31.5",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = temperature('{\"main\": {\"temp\": 31.5}}')\nassert got == 31.5, 'temperature(\\'{\"main\": {\"temp\": 31.5}}\\') should be 31.5, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "temperature('{\"main\": {}}') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = temperature('{\"main\": {}}')\nassert got == None, 'temperature(\\'{\"main\": {}}\\') should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "temperature('<html>busy</html>') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = temperature('<html>busy</html>')\nassert got == None, \"temperature('<html>busy</html>') should be None, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "temperature('{\"main\": {\"temp\": \"hot\"}}') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = temperature('{\"main\": {\"temp\": \"hot\"}}')\nassert got == None, 'temperature(\\'{\"main\": {\"temp\": \"hot\"}}\\') should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "temperature('[]') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = temperature('[]')\nassert got == None, \"temperature('[]') should be None, but it gave \" + repr(got)\n"
+      }
+    ]
+  }
+]

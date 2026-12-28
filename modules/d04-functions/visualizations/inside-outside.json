@@ -1,0 +1,45 @@
+{
+  "description": "Is the sentence about return or about print?",
+  "groups": [
+    {
+      "id": "r",
+      "label": "return"
+    },
+    {
+      "id": "p",
+      "label": "print"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "It gives the value to the program.",
+      "group": "r",
+      "why": "The program can store the value."
+    },
+    {
+      "id": "i2",
+      "text": "It shows the value to a person.",
+      "group": "p",
+      "why": "The value goes to the screen."
+    },
+    {
+      "id": "i3",
+      "text": "It ends the function at once.",
+      "group": "r",
+      "why": "No line after return runs."
+    },
+    {
+      "id": "i4",
+      "text": "A function can do it many times in one call.",
+      "group": "p",
+      "why": "Each print shows another line."
+    },
+    {
+      "id": "i5",
+      "text": "You need it to add two results.",
+      "group": "r",
+      "why": "Only returned values can be added."
+    }
+  ]
+}

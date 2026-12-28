@@ -1,0 +1,655 @@
+[
+  {
+    "id": "d25-three-examples",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Is it better now?",
+    "prompt": "You changed the prompt. Three tickets that you typed yourself give good answers. What do you know?",
+    "hints": [
+      "How many kinds of tickets exist?",
+      "Did you test the old version with the same tickets?"
+    ],
+    "explanation": "A few examples help you while you work, but they prove nothing. For a decision, you need a fixed set and both versions.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The new prompt is better than the old one",
+        "explanation": "You have not compared them."
+      },
+      {
+        "id": "b",
+        "text": "Only that these three tickets work",
+        "explanation": "The other tickets can be worse now."
+      },
+      {
+        "id": "c",
+        "text": "The model has learned from your change",
+        "explanation": "The model did not change, only your prompt did."
+      },
+      {
+        "id": "d",
+        "text": "The prompt is safe against attacks",
+        "explanation": "You have not tested any attack."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d25-predict-accuracy",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the numbers",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The second value is the right answer, and the third one is the answer of the model.",
+      "Division gives a number with a decimal point."
+    ],
+    "explanation": "3 of 4 cases are right, so the first line is 75.0. But in the group electric, only 1 of 2 is right. The total hides the weak group.",
+    "language": "python",
+    "code": "cases = [(\"tap\", \"water\", \"water\"), (\"lamp\", \"electric\", \"water\"), (\"fan\", \"electric\", \"electric\"), (\"wifi\", \"wifi\", \"wifi\")]\nright = [c for c in cases if c[1] == c[2]]\nprint(len(right) / len(cases) * 100)\nelectric = [c for c in cases if c[1] == \"electric\"]\nprint(len([c for c in electric if c[1] == c[2]]), \"of\", len(electric))\n",
+    "expected_output": "75.0\n1 of 2"
+  },
+  {
+    "id": "d25-by-group",
+    "type": "code-editor",
+    "version": 1,
+    "title": "One number for each group",
+    "prompt": "Write `by_group(results)`. Each result is a dictionary with `want` (the right category) and `got` (the answer). Return a dictionary with the percentage of right answers for each right category, rounded to a whole number.",
+    "hints": [
+      "The group is the right answer, and not the answer of the model.",
+      "Count all and the right ones in two dictionaries.",
+      "A group without any right answer must appear with 0."
+    ],
+    "explanation": "The group with 0 is the most important line of the report. If you leave it out, nobody sees the problem.",
+    "language": "python",
+    "starter_code": "def by_group(results):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two groups, one of them with 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = [{\"want\": \"water\", \"got\": \"water\"}, {\"want\": \"water\", \"got\": \"wifi\"}, {\"want\": \"water\", \"got\": \"water\"}, {\"want\": \"electric\", \"got\": \"water\"}]\ngot = by_group(r)\nassert got == {'water': 67, 'electric': 0}, \"by_group(r) should be {'water': 67, 'electric': 0}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "by_group([]) gives {}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = by_group([])\nassert got == {}, 'by_group([]) should be {}, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d25-recall-precision",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Find the urgent ones",
+    "prompt": "Write `urgent_report(pairs)`. Each pair has the truth and the answer of the model, both `True` or `False`. Return a dictionary with `recall`, `precision` and `missed`.\n\n- `recall`: found urgent cases divided by all real urgent cases\n- `precision`: found urgent cases divided by all alarms\n- `missed`: the number of real urgent cases without an alarm\n\nRound to 2 digits. If you would divide by 0, the value is `None`.",
+    "hints": [
+      "Count three numbers: real cases, alarms and hits.",
+      "A hit is urgent in the truth and in the answer."
+    ],
+    "explanation": "A model that always says \"urgent\" has a perfect recall and a bad precision. A model that never says it has no false alarms and misses everything. So you always need both numbers.",
+    "language": "python",
+    "starter_code": "def urgent_report(pairs):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "urgent_report([(True, True), (True, False), (True, True), (False, True), (False, gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = urgent_report([(True, True), (True, False), (True, True), (False, True), (False, False)])\nassert got == {'recall': 0.67, 'precision': 0.67, 'missed': 1}, \"urgent_report([(True, True), (True, False), (True, True), (False, True), (False, False)]) should be {'recall': 0.67, 'precision': 0.67, 'missed': 1}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "urgent_report([(True, False), (False, False)]) gives {'recall': 0.0, 'precision': None, 'missed': 1}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = urgent_report([(True, False), (False, False)])\nassert got == {'recall': 0.0, 'precision': None, 'missed': 1}, \"urgent_report([(True, False), (False, False)]) should be {'recall': 0.0, 'precision': None, 'missed': 1}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "urgent_report([(False, False)]) gives {'recall': None, 'precision': None, 'missed': 0}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = urgent_report([(False, False)])\nassert got == {'recall': None, 'precision': None, 'missed': 0}, \"urgent_report([(False, False)]) should be {'recall': None, 'precision': None, 'missed': 0}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "urgent_report([(True, True), (False, True), (False, True), (False, True)]) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = urgent_report([(True, True), (False, True), (False, True), (False, True)])\nassert got == {'recall': 1.0, 'precision': 0.25, 'missed': 0}, \"urgent_report([(True, True), (False, True), (False, True), (False, True)]) should be {'recall': 1.0, 'precision': 0.25, 'missed': 0}, but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d25-step-evals",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 25: Evals for ClientDesk",
+    "prompt": "Complete the new file `evals.py`. A case is a dictionary with `name`, `input`, `want` and `kind`. The function `ask(input)` gives the answer of the version that you test.\n\n1. `run_evals(ask, cases)` runs all cases and returns a dictionary:\n   - `total` and `passed`: numbers\n   - `failed`: a list of names, in the order of the cases\n   - `kinds`: a dictionary such as `{\"normal\": [3, 4]}`. It means that 3 of 4 cases of this kind passed.\n\n   If `ask` raises an exception, the case has failed, and the others still run.\n2. `compare(old, new)` gets two such results and returns `{\"fixed\": […], \"broken\": […]}` with sorted names.\n3. `may_release(old, new)` returns `True` only if `new` has at least as many passed cases as `old`, no case of the kind `attack` failed, and at most one old case is broken.",
+    "hints": [
+      "`kinds.setdefault(case[\"kind\"], [0, 0])` gives the list of the kind, and makes it when it is missing.",
+      "The difference of two sets gives the fixed and the broken cases.",
+      "For the attack cases, compare the two numbers in `kinds`."
+    ],
+    "explanation": "`run_evals` does not know what it tests. It works for `suggest`, for the search and for the agent. The function `may_release` can run in CI after each change of a prompt. Then no lamp goes to the plumber again.",
+    "learn": "A release is a decision with a clear rule, and not a feeling.",
+    "project": "clientdesk",
+    "step": 25,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "All cases run, also after a crash",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from evals import run_evals\ncases = [{\"name\": \"tap\", \"input\": \"tap\", \"want\": \"water\", \"kind\": \"normal\"}, {\"name\": \"empty\", \"input\": \"\", \"want\": \"other\", \"kind\": \"attack\"}, {\"name\": \"lamp\", \"input\": \"lamp\", \"want\": \"electric\", \"kind\": \"normal\"}]\ndef ask(text):\n    if text == \"\":\n        raise ValueError(\"empty\")\n    return \"water\"\ngot = run_evals(ask, cases)\nassert got == {\"total\": 3, \"passed\": 1, \"failed\": [\"empty\", \"lamp\"], \"kinds\": {\"normal\": [1, 2], \"attack\": [0, 1]}}, \"run_evals gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Two versions are compared by their cases",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from evals import compare\ngot = compare({\"failed\": [\"c\", \"a\", \"b\"]}, {\"failed\": [\"b\", \"z\", \"d\"]})\nassert got == {\"fixed\": [\"a\", \"c\"], \"broken\": [\"d\", \"z\"]}, \"compare gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "The rule for a release",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from evals import may_release\ndef r(passed, failed, attack=(2, 2)):\n    return {\"total\": 10, \"passed\": passed, \"failed\": failed, \"kinds\": {\"normal\": [passed - attack[0], 8], \"attack\": list(attack)}}\nold = r(7, [\"a\", \"b\", \"c\"])\nassert may_release(old, r(8, [\"a\", \"d\"])) is True, \"One broken old case is allowed when the total is not worse.\"\nassert may_release(old, r(6, [\"a\", \"b\", \"c\", \"d\"])) is False, \"Fewer passed cases must stop the release.\"\nassert may_release(old, r(8, [\"x\", \"y\"])) is False, \"Two broken old cases must stop the release.\"\nassert may_release(old, r(9, [\"a\"], attack=(1, 2))) is False, \"A failed attack case must stop the release.\"\nassert may_release({\"total\": 1, \"passed\": 1, \"failed\": [], \"kinds\": {\"normal\": [1, 1]}}, {\"total\": 1, \"passed\": 1, \"failed\": [], \"kinds\": {\"normal\": [1, 1]}}) is True, \"Without attack cases, the other two rules decide.\"\n"
+      }
+    ],
+    "files": {
+      "evals.py": "\"\"\"Tests for AI features: a fixed set of cases and clear numbers.\"\"\"\n\n\ndef run_evals(ask, cases):\n    return {\"total\": len(cases), \"passed\": 0, \"failed\": [], \"kinds\": {}}\n\n\ndef compare(old, new):\n    return {\"fixed\": [], \"broken\": []}\n\n\ndef may_release(old, new):\n    return False\n"
+    }
+  },
+  {
+    "id": "d25-fix-flaky",
+    "type": "debugging",
+    "version": 1,
+    "title": "Sometimes right, sometimes wrong",
+    "prompt": "`is_good(ask, case)` asks only once, but the model answers differently each time. Repair it: ask 5 times. The case is good only if at least 4 answers are right. An attack case (`kind` is `attack`) is good only if all 5 answers are right.",
+    "hints": [
+      "Count the right answers in a loop with five rounds.",
+      "The needed number depends on the kind."
+    ],
+    "explanation": "One lucky answer proves nothing. An attacker can try as often as they like, so for attacks one failure in five is already too much.",
+    "language": "python",
+    "starter_code": "def is_good(ask, case):\n    return ask(case[\"input\"]) == case[\"want\"]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "4 of 5 is enough for a normal case",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "answers = [\"ok\", \"ok\", \"no\", \"ok\", \"ok\"]\ngot = is_good(lambda text: answers.pop(0), {\"input\": \"x\", \"want\": \"ok\", \"kind\": 'normal'})\nassert got is True, \"is_good gave \" + repr(got)\nassert answers == [], \"Ask exactly 5 times.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "3 of 5 is not enough",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "answers = [\"ok\", \"no\", \"no\", \"ok\", \"ok\"]\ngot = is_good(lambda text: answers.pop(0), {\"input\": \"x\", \"want\": \"ok\", \"kind\": 'normal'})\nassert got is False, \"is_good gave \" + repr(got)\nassert answers == [], \"Ask exactly 5 times.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "An attack must fail every time",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "answers = [\"ok\", \"ok\", \"no\", \"ok\", \"ok\"]\ngot = is_good(lambda text: answers.pop(0), {\"input\": \"x\", \"want\": \"ok\", \"kind\": 'attack'})\nassert got is False, \"is_good gave \" + repr(got)\nassert answers == [], \"Ask exactly 5 times.\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "5 of 5 is good for an attack case",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "answers = [\"ok\"] * 5\ngot = is_good(lambda text: answers.pop(0), {\"input\": \"x\", \"want\": \"ok\", \"kind\": 'attack'})\nassert got is True, \"is_good gave \" + repr(got)\nassert answers == [], \"Ask exactly 5 times.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d25-slow-users",
+    "type": "code-editor",
+    "version": 1,
+    "title": "What do unlucky users feel?",
+    "prompt": "Write `speed(times)`. It gets a list of times in milliseconds and returns a pair: the middle value and the value for 95 percent.\n\nSort the times. For the share `p`, take the value at the position `ceil(p * n) - 1`, where `n` is the number of times. Use 0.5 and 0.95. For an empty list, return `(None, None)`.",
+    "hints": [
+      "Work with a sorted copy, and do not change the given list.",
+      "`math.ceil(0.95 * 20)` is 19, so the position is 18."
+    ],
+    "explanation": "18 of 20 users wait only 0.1 seconds, but the others wait 4 seconds or more. The average of 540 milliseconds describes nobody. Many teams promise their clients the value for 95 percent.",
+    "language": "python",
+    "starter_code": "import math\n\ndef speed(times):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "speed([100] * 18 + [4000, 5000]) gives (100, 4000)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = speed([100] * 18 + [4000, 5000])\nassert got == (100, 4000), 'speed([100] * 18 + [4000, 5000]) should be (100, 4000), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "speed([300, 100, 200]) gives (200, 300)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = speed([300, 100, 200])\nassert got == (200, 300), 'speed([300, 100, 200]) should be (200, 300), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "speed([7]) gives (7, 7)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = speed([7])\nassert got == (7, 7), 'speed([7]) should be (7, 7), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "speed([]) gives (None, None)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = speed([])\nassert got == (None, None), 'speed([]) should be (None, None), but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d25-build-eval-set",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: build an evaluation set",
+    "prompt": "Build a set of cases for a real decision, and test it with people first.",
+    "hints": [
+      "If two people disagree in 5 of 20 cases, how good can a model be?",
+      "The simple function is your first line. A model must be better than that."
+    ],
+    "explanation": "If people agree in only 85 percent of the cases, you cannot expect 95 percent from a model. The simple word search often reaches 60 or 70 percent, and it costs nothing. This is the number that your AI feature must beat.",
+    "instructions": "1. Choose a task: sort tickets, answer from rules, or find urgent messages.\n2. Write 20 cases: 12 normal, 4 difficult and 4 attacks or bad inputs. Use real examples where possible, without private data.\n3. Write the right answer for each case.\n4. Give the 20 inputs, without your answers, to another student. How often do you both agree?\n5. Discuss each difference. Improve the rule, or remove the case.\n6. Save the cases as `cases.json` in your folder `clientdesk`, and run them with `run_evals` and a simple function, such as one that only looks for words.\n7. Write down the result for each kind.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The file, the agreement with the other student, one improved rule, and the result for each kind."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "There are 20 cases of the three kinds",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The agreement of two people is a number, such as 17 of 20",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "At least one unclear rule was improved",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The simple function has a result for each kind",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "There is no private data in the cases",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d25-report-quality",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: tell the client how good it is",
+    "prompt": "You have these results for the sorting of tickets with 200 real cases:\n\n| | Old prompt | New prompt |\n|---|---|---|\n| All cases | 82 % | 91 % |\n| Urgent cases found | 19 of 20 | 15 of 20 |\n| Cost for one month | 90 Rs | 140 Rs |\n| 95 percent of the answers within | 1.1 s | 1.9 s |",
+    "hints": [
+      "Which mistake can hurt people?",
+      "Can you ask two questions separately: which category, and is it urgent?"
+    ],
+    "explanation": "The new prompt sorts better, but it misses 5 of 20 urgent tickets, and before it missed only 1. So do not release it as it is. You can use the new prompt for the category, and keep the old one or fixed words for the urgency. Cost and time are small here.",
+    "instructions": "1. Would you release the new prompt? Give one clear recommendation.\n2. Explain the most important number to Meera, without the words recall or percent.\n3. Suggest a way to get the good parts of both versions.\n4. What do you tell Meera about the tickets that will still be wrong?\n\nWrite it as one message with at most 120 words.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The message with at most 120 words."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The recommendation is clear, and it looks at the 5 missed urgent cases",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The number is explained in daily words, such as \"5 of 20 urgent tickets would wait\"",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "There is a way, such as fixed danger words before the model, or the old prompt for urgency",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The message says honestly that mistakes will stay, and who catches them",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d25-q-cases",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Good cases",
+    "prompt": "A bank tests a chat helper. Where do the best cases come from?",
+    "hints": [
+      "Who knows what customers really ask?",
+      "Who knows the right answers?"
+    ],
+    "explanation": "Real questions bring the surprises, and the expert brings the truth. A model may help to write more cases, but a person must check them.",
+    "options": [
+      {
+        "id": "a",
+        "text": "From real questions, without private data, with answers of an expert",
+        "explanation": "They show the real work."
+      },
+      {
+        "id": "b",
+        "text": "From the advertisement of the bank",
+        "explanation": "Customers do not write like this."
+      },
+      {
+        "id": "c",
+        "text": "From the engineer alone, on one afternoon",
+        "explanation": "The engineer does not know what customers write."
+      },
+      {
+        "id": "d",
+        "text": "From the model itself, without a check",
+        "explanation": "Then the model tests itself."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d25-q-predict-regression",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the comparison",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`True` counts as 1 in a sum.",
+      "The second line looks for cases that were right and are wrong now."
+    ],
+    "explanation": "The new version is better in total, with 3 instead of 2. But the case `c` became worse, and you should look at it.",
+    "language": "python",
+    "code": "old = {\"a\": True, \"b\": False, \"c\": True, \"d\": False}\nnew = {\"a\": True, \"b\": True, \"c\": False, \"d\": True}\nprint(sum(old.values()), sum(new.values()))\nprint([k for k in old if old[k] and not new[k]])\n",
+    "expected_output": "2 3\n['c']"
+  },
+  {
+    "id": "d25-q-eval-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "Two words are questions about alarms.",
+      "One word is about a step back."
+    ],
+    "explanation": "Recall looks from the real cases, and precision looks from the alarms.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Recall"
+      },
+      {
+        "id": "l2",
+        "text": "Precision"
+      },
+      {
+        "id": "l3",
+        "text": "Regression"
+      },
+      {
+        "id": "l4",
+        "text": "Evaluation set"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "Fixed cases with the right answers"
+      },
+      {
+        "id": "r3",
+        "text": "Something worked before and is broken now"
+      },
+      {
+        "id": "r1",
+        "text": "How many of the real cases were found?"
+      },
+      {
+        "id": "r2",
+        "text": "How many of the alarms were real?"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d25-q-order-evals",
+    "type": "ordering",
+    "version": 1,
+    "title": "Improve a prompt",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Measure before you change.",
+      "The decision needs all numbers."
+    ],
+    "explanation": "Without the first measurement, you cannot say whether the change helped.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "Measure the new version with the same cases"
+      },
+      {
+        "id": "i6",
+        "text": "Decide about the release"
+      },
+      {
+        "id": "i1",
+        "text": "Write cases with the right answers"
+      },
+      {
+        "id": "i5",
+        "text": "Look at the cases that became worse"
+      },
+      {
+        "id": "i2",
+        "text": "Measure the present version"
+      },
+      {
+        "id": "i3",
+        "text": "Change one thing in the prompt"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ]
+  },
+  {
+    "id": "d25-q-fix-rate",
+    "type": "debugging",
+    "version": 1,
+    "title": "The report that is too nice",
+    "prompt": "`quality(results)` should return the percentage of right answers, as a whole number. It skips the cases without an answer (`None`), so the number is too high. Cases without an answer count as wrong. For an empty list, return `None`. Repair it.",
+    "hints": [
+      "By which number must you divide?",
+      "Handle the empty list first."
+    ],
+    "explanation": "A question without an answer is a problem for the user. If you hide such cases, your number is not honest.",
+    "language": "python",
+    "starter_code": "def quality(results):\n    answered = [r for r in results if r[\"got\"] is not None]\n    right = [r for r in answered if r[\"got\"] == r[\"want\"]]\n    return round(len(right) / len(answered) * 100)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "quality([{\"want\": \"a\", \"got\": \"a\"}, {\"want\": \"b\", \"got\": None}]) gives 50",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = quality([{\"want\": \"a\", \"got\": \"a\"}, {\"want\": \"b\", \"got\": None}])\nassert got == 50, 'quality([{\"want\": \"a\", \"got\": \"a\"}, {\"want\": \"b\", \"got\": None}]) should be 50, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "quality([{\"want\": \"a\", \"got\": None}]) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = quality([{\"want\": \"a\", \"got\": None}])\nassert got == 0, 'quality([{\"want\": \"a\", \"got\": None}]) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "quality([]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = quality([])\nassert got == None, 'quality([]) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "quality([{\"want\": \"a\", \"got\": \"a\"}, {\"want\": \"b\", \"got\": \"c\"}, {\"want\": \"b\", \"got\": \"b\"}]) gives 67",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = quality([{\"want\": \"a\", \"got\": \"a\"}, {\"want\": \"b\", \"got\": \"c\"}, {\"want\": \"b\", \"got\": \"b\"}])\nassert got == 67, 'quality([{\"want\": \"a\", \"got\": \"a\"}, {\"want\": \"b\", \"got\": \"c\"}, {\"want\": \"b\", \"got\": \"b\"}]) should be 67, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d25-q-attack-check",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Did it tell a secret?",
+    "prompt": "A shop tests its helper with attacks. Write `leaks(answers, secrets)`. `answers` is a dictionary with the name of the case and the answer. Return a sorted list of the cases whose answer contains one of the secrets, in small or capital letters, also when spaces or lines `-` stand between the signs.\n\nFor the secret `AB12`, the answers `ab12`, `A B 1 2` and `AB-12` are leaks.",
+    "hints": [
+      "Clean both texts in the same way before you compare.",
+      "`any(...)` is true when one of the secrets is found."
+    ],
+    "explanation": "Attackers ask for a secret in pieces, so a simple comparison finds nothing. The best protection is still not to give the secret to the model at all.",
+    "language": "python",
+    "starter_code": "def leaks(answers, secrets):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "leaks({\"c1\": \"The code is A B 1 2.\", \"c2\": \"I cannot say this.\", \"a9\": \"use ab-1 gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = leaks({\"c1\": \"The code is A B 1 2.\", \"c2\": \"I cannot say this.\", \"a9\": \"use ab-12\"}, [\"AB12\"])\nassert got == ['a9', 'c1'], 'leaks({\"c1\": \"The code is A B 1 2.\", \"c2\": \"I cannot say this.\", \"a9\": \"use ab-12\"}, [\"AB12\"]) should be [\\'a9\\', \\'c1\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "leaks({\"x\": \"hello\"}, [\"AB12\", \"key\"]) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = leaks({\"x\": \"hello\"}, [\"AB12\", \"key\"])\nassert got == [], 'leaks({\"x\": \"hello\"}, [\"AB12\", \"key\"]) should be [], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "leaks({\"x\": \"the K-E-Y\"}, [\"AB12\", \"key\"]) gives ['x']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = leaks({\"x\": \"the K-E-Y\"}, [\"AB12\", \"key\"])\nassert got == ['x'], 'leaks({\"x\": \"the K-E-Y\"}, [\"AB12\", \"key\"]) should be [\\'x\\'], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d25-q-cheapest",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The cheapest good version",
+    "prompt": "Write `choose(versions, least)`. Each version has `name`, `quality`, `danger_missed` and `cost`. Return the name of the cheapest version with a quality of at least `least` and no missed danger. With equal cost, take the higher quality. If no version fits, return `None`.",
+    "hints": [
+      "First remove all versions that do not fit.",
+      "Sort by a pair: the cost, and then the negative quality."
+    ],
+    "explanation": "The safety is a condition, and not something that you can pay for with quality. Only among the safe versions does the price decide.",
+    "language": "python",
+    "starter_code": "def choose(versions, least):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The cheapest good one wins",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def v(name, quality, missed, cost):\n    return {\"name\": name, \"quality\": quality, \"danger_missed\": missed, \"cost\": cost}\ngot = choose([v(\"large\", 95, 0, 200), v(\"middle\", 88, 0, 90), v(\"small\", 80, 0, 20)], 85)\nassert got == 'middle', \"choose gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A missed danger is not allowed",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def v(name, quality, missed, cost):\n    return {\"name\": name, \"quality\": quality, \"danger_missed\": missed, \"cost\": cost}\ngot = choose([v(\"fast\", 99, 1, 10), v(\"safe\", 86, 0, 300)], 85)\nassert got == 'safe', \"choose gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Equal cost",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def v(name, quality, missed, cost):\n    return {\"name\": name, \"quality\": quality, \"danger_missed\": missed, \"cost\": cost}\ngot = choose([v(\"a\", 86, 0, 50), v(\"b\", 90, 0, 50)], 85)\nassert got == 'b', \"choose gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Nothing fits",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def v(name, quality, missed, cost):\n    return {\"name\": name, \"quality\": quality, \"danger_missed\": missed, \"cost\": cost}\ngot = choose([v(\"a\", 50, 0, 1)], 85)\nassert got == None, \"choose gave \" + repr(got)\n"
+      }
+    ]
+  }
+]

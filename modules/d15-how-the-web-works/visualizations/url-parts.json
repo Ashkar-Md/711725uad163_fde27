@@ -1,0 +1,26 @@
+{
+  "description": "Choose a part of https://desk.example.com/tickets?status=open",
+  "layout": "cards",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "https",
+      "detail": "The protocol. The letter s means that nobody on the way can read the message."
+    },
+    {
+      "id": "p2",
+      "label": "desk.example.com",
+      "detail": "The name of the server. The network turns it into a number, the IP address."
+    },
+    {
+      "id": "p3",
+      "label": "/tickets",
+      "detail": "The path. It says which thing you want."
+    },
+    {
+      "id": "p4",
+      "label": "?status=open",
+      "detail": "The query string. It gives details, such as a filter."
+    }
+  ]
+}

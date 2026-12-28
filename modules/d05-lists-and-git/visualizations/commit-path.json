@@ -1,0 +1,126 @@
+{
+  "description": "How a file becomes part of a commit.",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "Your folder",
+      "icon": "folder",
+      "x": 14,
+      "y": 50
+    },
+    {
+      "id": "stage",
+      "label": "Chosen files",
+      "icon": "file",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "id": "repo",
+      "label": "Git history",
+      "icon": "repository",
+      "x": 86,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "add",
+      "from": "you",
+      "to": "stage"
+    },
+    {
+      "id": "save",
+      "from": "stage",
+      "to": "repo"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "With git add",
+      "steps": [
+        {
+          "caption": "You change app.py in your folder.",
+          "focus": [
+            "you"
+          ],
+          "nodes": {
+            "you": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "git add app.py chooses the file.",
+          "flows": [
+            {
+              "link": "add",
+              "label": "app.py"
+            }
+          ],
+          "focus": [
+            "stage"
+          ]
+        },
+        {
+          "caption": "git commit -m \"Add tickets\" saves it with a message.",
+          "flows": [
+            {
+              "link": "save",
+              "label": "app.py",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "repo"
+          ],
+          "nodes": {
+            "repo": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Forgotten git add",
+      "steps": [
+        {
+          "caption": "You change app.py, but you do not add it.",
+          "focus": [
+            "you"
+          ],
+          "nodes": {
+            "you": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "git commit says that there is nothing to commit.",
+          "focus": [
+            "repo"
+          ],
+          "nodes": {
+            "repo": {
+              "status": "warning"
+            }
+          }
+        },
+        {
+          "caption": "Your change is still only in your folder. git status shows it.",
+          "focus": [
+            "you"
+          ],
+          "nodes": {
+            "you": {
+              "status": "warning"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

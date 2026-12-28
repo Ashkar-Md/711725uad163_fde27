@@ -1,0 +1,185 @@
+{
+  "description": "The way of a form.",
+  "nodes": [
+    {
+      "id": "b",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 14,
+      "y": 50
+    },
+    {
+      "id": "f",
+      "label": "Flask",
+      "icon": "server",
+      "x": 54,
+      "y": 50
+    },
+    {
+      "id": "d",
+      "label": "Database",
+      "icon": "database",
+      "x": 90,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "b",
+      "to": "f"
+    },
+    {
+      "id": "res",
+      "from": "f",
+      "to": "b"
+    },
+    {
+      "id": "sv",
+      "from": "f",
+      "to": "d"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "With a redirect",
+      "steps": [
+        {
+          "caption": "The student sends the form.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST /tickets/new"
+            }
+          ],
+          "focus": [
+            "f"
+          ],
+          "nodes": {
+            "f": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "Flask saves the ticket.",
+          "flows": [
+            {
+              "link": "sv",
+              "label": "INSERT"
+            }
+          ],
+          "focus": [
+            "d"
+          ],
+          "nodes": {
+            "d": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "Flask sends the browser to the list.",
+          "flows": [
+            {
+              "link": "res",
+              "label": "302 to /",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "b"
+          ]
+        },
+        {
+          "caption": "The browser loads the list. F5 loads only the list again.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /"
+            }
+          ],
+          "focus": [
+            "f"
+          ],
+          "nodes": {
+            "f": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Without a redirect",
+      "steps": [
+        {
+          "caption": "The student sends the form.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST /tickets/new"
+            }
+          ],
+          "focus": [
+            "f"
+          ],
+          "nodes": {
+            "f": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "Flask saves the ticket and shows a page.",
+          "flows": [
+            {
+              "link": "sv",
+              "label": "INSERT"
+            },
+            {
+              "link": "res",
+              "label": "200"
+            }
+          ],
+          "focus": [
+            "d"
+          ]
+        },
+        {
+          "caption": "The student presses F5, and the browser sends the form again.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST again",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "f"
+          ]
+        },
+        {
+          "caption": "Now the ticket is there twice.",
+          "flows": [
+            {
+              "link": "sv",
+              "label": "INSERT",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "d"
+          ],
+          "nodes": {
+            "d": {
+              "status": "error"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

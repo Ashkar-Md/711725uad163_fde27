@@ -1,0 +1,148 @@
+{
+  "description": "Change the phone number of Lotus in some of the copied rows.",
+  "alt": "Six ticket rows with a phone each. Changed rows are green, and old rows are red. Below them, one single hostel row needs only one change.",
+  "height": 275,
+  "guess": {
+    "question": "Lotus has 6 tickets, and you update 4 rows. How many different phone numbers does Lotus have now?",
+    "after": "Move the slider until all rows agree. With a hostel table, how many changes would you need?",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2",
+        "correct": true
+      },
+      {
+        "text": "6"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "done",
+      "label": "Rows changed",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "value": 4,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "22 + 100 * k",
+      "y": 60,
+      "w": 92,
+      "h": 110,
+      "fill": "light",
+      "round": 8,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "kind": "object",
+      "name": "phone",
+      "x": "68 + 100 * k",
+      "y": 145,
+      "h": 62,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k >= done",
+      "fill": "red"
+    },
+    {
+      "kind": "object",
+      "name": "phone",
+      "x": "68 + 100 * k",
+      "y": 145,
+      "h": 62,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k < done",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": "68 + 100 * k",
+      "y": 160,
+      "text": "ticket {id}",
+      "size": 14,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "let": [
+        {
+          "id": "id",
+          "formula": "k + 1"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 32,
+      "text": "One wide table: {done} of 6 rows changed",
+      "size": 20
+    },
+    {
+      "kind": "rect",
+      "x": 200,
+      "y": 200,
+      "w": 240,
+      "h": 62,
+      "fill": "sand",
+      "round": 8
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 240,
+      "y": 255,
+      "h": 46
+    },
+    {
+      "kind": "object",
+      "name": "phone",
+      "x": 400,
+      "y": 255,
+      "h": 48,
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 232,
+      "text": "hostels: 1 row",
+      "size": 16
+    }
+  ],
+  "messages": [
+    {
+      "when": "or(round(done) == 0, round(done) == 6)",
+      "text": "All rows agree. But you had to touch six rows for one fact.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Now the table holds two numbers for one hostel. Which one is right?",
+      "tone": "danger"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "description": "Put the hours into the machine. It always uses the same rule.",
+  "alt": "A clock on the left goes into a machine, and coins come out on the right. More hours give more coins.",
+  "height": 250,
+  "guess": {
+    "question": "The machine makes 250 rupees from 1 hour. What does it make from 3 hours?",
+    "after": "Try 0 hours. Does the machine still give an answer?",
+    "options": [
+      {
+        "text": "253 rupees"
+      },
+      {
+        "text": "750 rupees",
+        "correct": true
+      },
+      {
+        "text": "2503 rupees"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "hours",
+      "label": "Hours of work",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "value": 1,
+      "unit": "h",
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "cost",
+      "formula": "hours * 250"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "clock",
+      "x": 90,
+      "y": 200,
+      "h": 80
+    },
+    {
+      "kind": "text",
+      "x": 90,
+      "y": 225,
+      "text": "hours = {hours}",
+      "size": 18
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 160,
+      "x2": 215,
+      "y2": 160,
+      "stroke": "grey",
+      "width": 5
+    },
+    {
+      "kind": "circle",
+      "x": "145 + 70 * pulse",
+      "y": 160,
+      "r": 8,
+      "fill": "orange",
+      "when": "pulse < 1"
+    },
+    {
+      "kind": "rect",
+      "x": 220,
+      "y": 90,
+      "w": 190,
+      "h": 130,
+      "fill": "teal",
+      "round": 14
+    },
+    {
+      "kind": "object",
+      "name": "gears",
+      "x": 315,
+      "y": 175,
+      "h": 70
+    },
+    {
+      "kind": "text",
+      "x": 315,
+      "y": 112,
+      "text": "hours * 250",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "line",
+      "x1": 415,
+      "y1": 160,
+      "x2": 470,
+      "y2": 160,
+      "stroke": "grey",
+      "width": 5
+    },
+    {
+      "kind": "object",
+      "name": "coin",
+      "x": "495 + 32 * (k % 4)",
+      "y": "215 - 34 * floor(k / 4)",
+      "h": 28,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 12
+        }
+      ],
+      "when": "k < hours * 2"
+    },
+    {
+      "kind": "text",
+      "x": 545,
+      "y": 60,
+      "text": "{cost} Rs",
+      "size": 26
+    },
+    {
+      "kind": "text",
+      "x": 315,
+      "y": 45,
+      "text": "repair_cost({hours})",
+      "size": 22
+    }
+  ],
+  "messages": [
+    {
+      "when": "hours == 0",
+      "text": "Zero hours give 0 rupees. This is also an answer."
+    },
+    {
+      "when": "1",
+      "text": "Each coin is 125 rupees. The rule inside stays the same."
+    }
+  ]
+}

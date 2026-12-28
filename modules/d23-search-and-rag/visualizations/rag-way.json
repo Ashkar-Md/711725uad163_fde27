@@ -1,0 +1,169 @@
+{
+  "description": "The way of a question.",
+  "nodes": [
+    {
+      "id": "q",
+      "label": "Question",
+      "icon": "person",
+      "x": 9,
+      "y": 50
+    },
+    {
+      "id": "s",
+      "label": "Search",
+      "icon": "database",
+      "x": 36,
+      "y": 50
+    },
+    {
+      "id": "m",
+      "label": "Model",
+      "icon": "cpu",
+      "x": 64,
+      "y": 50
+    },
+    {
+      "id": "a",
+      "label": "Answer",
+      "icon": "file",
+      "x": 92,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "a1",
+      "from": "q",
+      "to": "s"
+    },
+    {
+      "id": "a2",
+      "from": "s",
+      "to": "m"
+    },
+    {
+      "id": "a3",
+      "from": "m",
+      "to": "a"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "Found",
+      "steps": [
+        {
+          "caption": "The question goes to the search.",
+          "flows": [
+            {
+              "link": "a1",
+              "label": "gate?"
+            }
+          ],
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The search sends the best passages.",
+          "flows": [
+            {
+              "link": "a2",
+              "label": "page 12",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "m"
+          ],
+          "nodes": {
+            "s": {
+              "status": "ok"
+            },
+            "m": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The model answers from page 12 and names it.",
+          "flows": [
+            {
+              "link": "a3",
+              "label": "22:00 [1]",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "a"
+          ],
+          "nodes": {
+            "m": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Nothing fits",
+      "steps": [
+        {
+          "caption": "A student asks about the weather.",
+          "flows": [
+            {
+              "link": "a1",
+              "label": "rain?"
+            }
+          ],
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "No passage has a good score.",
+          "focus": [
+            "s"
+          ],
+          "nodes": {
+            "s": {
+              "status": "idle"
+            }
+          }
+        },
+        {
+          "caption": "The program answers without the model: I did not find this.",
+          "flows": [
+            {
+              "link": "a2",
+              "label": "nothing"
+            },
+            {
+              "link": "a3",
+              "label": "not found"
+            }
+          ],
+          "focus": [
+            "a"
+          ],
+          "nodes": {
+            "m": {
+              "status": "idle"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

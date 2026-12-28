@@ -1,0 +1,618 @@
+[
+  {
+    "id": "d11-why-two-tables",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why two tables?",
+    "prompt": "Why does the table `tickets` have only `hostel_id`, and not the name, the city and the beds of the hostel?",
+    "hints": [
+      "What must you change when Lotus gets 20 new beds?",
+      "Imagine 5000 tickets of Lotus."
+    ],
+    "explanation": "If the beds stood in every ticket, you would have to change thousands of rows, and some would be forgotten. One fact belongs in one place.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Numbers are always faster to read than names",
+        "explanation": "This is not the main reason."
+      },
+      {
+        "id": "b",
+        "text": "Each fact stands in one place, so a change is made only once",
+        "explanation": "A new number of beds changes one row, and not hundreds."
+      },
+      {
+        "id": "c",
+        "text": "A table can have at most six columns",
+        "explanation": "Tables can have many more columns."
+      },
+      {
+        "id": "d",
+        "text": "The names of the hostels are secret",
+        "explanation": "Everybody may know them."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d11-predict-left",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the counts",
+    "prompt": "Lotus has 3 tickets, Jasmine has 1, Lily has 3 and Orchid has none. What does the query return? Write lines such as `Name|2`.",
+    "hints": [
+      "LEFT JOIN keeps all hostels.",
+      "The order is from A to Z.",
+      "`COUNT(t.id)` does not count NULL."
+    ],
+    "explanation": "All four hostels stay. For Orchid, `t.id` is NULL, so `COUNT(t.id)` gives 0. With `COUNT(*)`, Orchid would wrongly get 1, because its row exists.",
+    "language": "sql",
+    "dataset": "hostels",
+    "code": "SELECT h.name, COUNT(t.id) FROM hostels h LEFT JOIN tickets t ON t.hostel_id = h.id GROUP BY h.id ORDER BY h.name\n",
+    "expected_output": "Jasmine|1\nLily|3\nLotus|3\nOrchid|0"
+  },
+  {
+    "id": "d11-first-join",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Tickets with their hostel",
+    "prompt": "The tables are:\n\n- `hostels` with `id`, `name`, `city` and `beds`\n- `tickets` with `id`, `title`, `hostel_id`, `category`, `hours` and `status`\n- `visits` with `id`, `ticket_id`, `worker` and `cost`\n\nShow the `title` of each ticket and the `name` of its hostel. A ticket without a hostel should not appear.",
+    "hints": [
+      "Which two columns must be equal?",
+      "`JOIN hostels h ON h.id = t.hostel_id`"
+    ],
+    "explanation": "The join matches `hostel_id` with the `id` of the hostel. The ticket \"Loud music\" has no hostel, so the normal join drops it.",
+    "dataset": "hostels",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "title",
+        "name"
+      ],
+      "rows": [
+        [
+          "Tap is leaking",
+          "Lotus"
+        ],
+        [
+          "No Wi-Fi in the hall",
+          "Jasmine"
+        ],
+        [
+          "Broken chair",
+          "Lotus"
+        ],
+        [
+          "No hot water",
+          "Lily"
+        ],
+        [
+          "Wi-Fi is slow",
+          "Lotus"
+        ],
+        [
+          "Water on the floor",
+          "Lily"
+        ],
+        [
+          "Light is broken",
+          "Lily"
+        ]
+      ]
+    },
+    "order_matters": false
+  },
+  {
+    "id": "d11-fill-group",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the group query",
+    "prompt": "The query should show how much each worker earned. Fill in the gaps.",
+    "hints": [
+      "You want to add, and not to count.",
+      "The second gap has two words."
+    ],
+    "explanation": "The database first makes a group for each worker, and then it adds the costs of each group.",
+    "template": "SELECT worker, {{add}}(cost) AS total\nFROM visits\n{{group}} worker",
+    "blanks": [
+      {
+        "id": "add",
+        "accepted": [
+          "SUM",
+          "sum"
+        ],
+        "case_sensitive": true,
+        "explanation": "`SUM` adds the values of a group."
+      },
+      {
+        "id": "group",
+        "accepted": [
+          "GROUP BY",
+          "group by"
+        ],
+        "case_sensitive": true,
+        "explanation": "It makes one group for each worker."
+      }
+    ]
+  },
+  {
+    "id": "d11-fix-missing-on",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Too many rows",
+    "prompt": "The tables are:\n\n- `hostels` with `id`, `name`, `city` and `beds`\n- `tickets` with `id`, `title`, `hostel_id`, `category`, `hours` and `status`\n- `visits` with `id`, `ticket_id`, `worker` and `cost`\n\nThe query should show each visit with the `title` of its ticket and the `cost`. It shows 48 rows, but there are only 6 visits. Repair it.",
+    "hints": [
+      "6 visits times 8 tickets is 48. What is missing?",
+      "Every join needs an `ON` that says which rows belong together."
+    ],
+    "explanation": "Without `ON`, the database joins every visit with every ticket. Always compare the number of result rows with the number that you expect.",
+    "dataset": "hostels",
+    "starter_code": "SELECT t.title, v.cost\nFROM visits v\nJOIN tickets t\n",
+    "expected": {
+      "columns": [
+        "title",
+        "cost"
+      ],
+      "rows": [
+        [
+          "Tap is leaking",
+          250
+        ],
+        [
+          "Tap is leaking",
+          400
+        ],
+        [
+          "No hot water",
+          500
+        ],
+        [
+          "Wi-Fi is slow",
+          300
+        ],
+        [
+          "Water on the floor",
+          250
+        ],
+        [
+          "Water on the floor",
+          100
+        ]
+      ]
+    },
+    "order_matters": false
+  },
+  {
+    "id": "d11-affected-beds",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Water problems by city",
+    "prompt": "The tables are:\n\n- `hostels` with `id`, `name`, `city` and `beds`\n- `tickets` with `id`, `title`, `hostel_id`, `category`, `hours` and `status`\n- `visits` with `id`, `ticket_id`, `worker` and `cost`\n\nShow for each `city` the number of open water tickets in a column with the name `n`. Only cities with at least one such ticket should appear.",
+    "hints": [
+      "Join the tables first, because the city is in `hostels`.",
+      "Filter the category and the status with `WHERE`.",
+      "Then make one group for each city."
+    ],
+    "explanation": "The steps are: join, filter, group and count. The filter stands in `WHERE`, because it looks at single tickets and not at groups.",
+    "dataset": "hostels",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "city",
+        "n"
+      ],
+      "rows": [
+        [
+          "Chennai",
+          1
+        ],
+        [
+          "Madurai",
+          2
+        ]
+      ]
+    },
+    "order_matters": false
+  },
+  {
+    "id": "d11-step-by-hostel",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 11: Numbers for every hostel",
+    "prompt": "The owner wants one table with **all** hostels. Add two queries to `queries.py`. There are now two tables: `hostels` with `id` and `name`, and `tickets` with `id`, `hostel_id`, `hours` and `status`.\n\n1. `TICKETS_PER_HOSTEL` shows the `name` of every hostel and the number of its **open** tickets. Hostels without open tickets show 0. The largest number comes first, and equal numbers are ordered by the name.\n2. `BUSY_HOSTELS` shows the `name` of all hostels with two or more open tickets, ordered by the name.",
+    "hints": [
+      "Start from `hostels`, because every hostel must stay.",
+      "Write `LEFT JOIN tickets t ON t.hostel_id = h.id AND t.status = 'open'`.",
+      "Use `COUNT(t.id)`, and use `HAVING` for the second query."
+    ],
+    "explanation": "If you write `WHERE t.status = 'open'` in the first query, the hostels without open tickets disappear again, because their status is NULL. The test in `ON` only decides which tickets match.",
+    "learn": "A test on the right table of a `LEFT JOIN` belongs into `ON`, and not into `WHERE`.",
+    "project": "clientdesk",
+    "step": 11,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Every hostel appears with its open tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, queries\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE hostels (id INTEGER, name TEXT)\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER, hostel_id INTEGER, hours INTEGER, status TEXT)\")\ndb.executemany(\"INSERT INTO hostels VALUES (?, ?)\", [(1, \"Lotus\"), (2, \"Lily\"), (3, \"Orchid\"), (4, \"Jasmine\")])\ndb.executemany(\"INSERT INTO tickets VALUES (?, ?, ?, ?)\", [(1, 1, 5, \"open\"), (2, 2, 6, \"open\"), (3, 2, 7, \"open\"), (4, 4, 8, \"done\"), (5, 4, 9, \"open\")])\ngot = db.execute(queries.TICKETS_PER_HOSTEL).fetchall()\nassert got == [(\"Lily\", 2), (\"Jasmine\", 1), (\"Lotus\", 1), (\"Orchid\", 0)], \"TICKETS_PER_HOSTEL gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "BUSY_HOSTELS shows hostels with two or more",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, queries\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE hostels (id INTEGER, name TEXT)\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER, hostel_id INTEGER, hours INTEGER, status TEXT)\")\ndb.executemany(\"INSERT INTO hostels VALUES (?, ?)\", [(1, \"Lotus\"), (2, \"Lily\"), (3, \"Orchid\"), (4, \"Jasmine\")])\ndb.executemany(\"INSERT INTO tickets VALUES (?, ?, ?, ?)\", [(1, 1, 5, \"open\"), (2, 2, 6, \"open\"), (3, 2, 7, \"open\"), (4, 4, 8, \"done\"), (5, 4, 9, \"open\")])\ngot = db.execute(queries.BUSY_HOSTELS).fetchall()\nassert got == [(\"Lily\",)], \"BUSY_HOSTELS gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d11-fix-double-sum",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The hours are too high",
+    "prompt": "The tables are:\n\n- `hostels` with `id`, `name`, `city` and `beds`\n- `tickets` with `id`, `title`, `hostel_id`, `category`, `hours` and `status`\n- `visits` with `id`, `ticket_id`, `worker` and `cost`\n\nThe query should show the sum of the `hours` of all tickets that had at least one visit, in a column `total`. The right answer is 172, but the query gives 272. Repair it.",
+    "hints": [
+      "Which tickets have two visits? They appear twice.",
+      "You do not need any column from `visits`. You only want to know whether a visit exists.",
+      "Write `WHERE id IN (SELECT ticket_id FROM visits)`."
+    ],
+    "explanation": "The tickets 1 and 6 have two visits each, so their hours counted twice. A query inside brackets is called a subquery. Here it gives the list of visited tickets, and each ticket stays one row.",
+    "dataset": "hostels",
+    "starter_code": "SELECT SUM(t.hours) AS total\nFROM tickets t\nJOIN visits v ON v.ticket_id = t.id\n",
+    "expected": {
+      "columns": [
+        "total"
+      ],
+      "rows": [
+        [
+          172
+        ]
+      ]
+    },
+    "order_matters": false
+  },
+  {
+    "id": "d11-lab-cost-report",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The lab: what did each hostel cost?",
+    "prompt": "The tables are:\n\n- `hostels` with `id`, `name`, `city` and `beds`\n- `tickets` with `id`, `title`, `hostel_id`, `category`, `hours` and `status`\n- `visits` with `id`, `ticket_id`, `worker` and `cost`\n\nThe owner wants to see where the money goes. Show for every hostel:\n\n- `name`\n- `visits`: the number of visits\n- `cost`: the sum of the costs, and 0 when there was no visit\n\nAll four hostels must appear. The highest cost comes first, and equal costs are ordered by the name.\n\n`COALESCE(SUM(v.cost), 0)` gives 0 when the sum is NULL.",
+    "hints": [
+      "You need three tables: hostels, tickets and visits.",
+      "Both joins must be `LEFT JOIN`. Otherwise hostels disappear in the second step.",
+      "Count `v.id`, and not the star."
+    ],
+    "explanation": "The way goes from the hostel to its tickets, and from there to the visits. Each visit appears once, so the sum is right. The second join must also be a LEFT JOIN, because a normal join would drop the rows with NULL.",
+    "dataset": "hostels",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "name",
+        "visits",
+        "cost"
+      ],
+      "rows": [
+        [
+          "Lotus",
+          3,
+          950
+        ],
+        [
+          "Lily",
+          3,
+          850
+        ],
+        [
+          "Jasmine",
+          0,
+          0
+        ],
+        [
+          "Orchid",
+          0,
+          0
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d11-lab-no-visit",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Mix it: forgotten tickets",
+    "prompt": "The tables are:\n\n- `hostels` with `id`, `name`, `city` and `beds`\n- `tickets` with `id`, `title`, `hostel_id`, `category`, `hours` and `status`\n- `visits` with `id`, `ticket_id`, `worker` and `cost`\n\nWhich open tickets did nobody visit? Show the `id` and the `title`, ordered by `id`. A ticket without a hostel also counts.",
+    "hints": [
+      "Keep all tickets with a LEFT JOIN to `visits`.",
+      "A ticket without a visit has NULL in `v.id`."
+    ],
+    "explanation": "LEFT JOIN together with `IS NULL` finds rows without a partner. You can also use `NOT IN` with a subquery. This question is very useful, because it finds the work that everybody forgot.",
+    "dataset": "hostels",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "id",
+        "title"
+      ],
+      "rows": [
+        [
+          2,
+          "No Wi-Fi in the hall"
+        ],
+        [
+          8,
+          "Loud music"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d11-q-left",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Which join?",
+    "prompt": "A shop wants a list of **all** customers with the number of their orders. Some customers have never ordered. What do you need?",
+    "hints": [
+      "Which rows must never disappear?",
+      "The left table keeps all its rows."
+    ],
+    "explanation": "The table whose rows must all stay goes to the left side.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`JOIN`, because both tables are needed",
+        "explanation": "This drops customers without orders."
+      },
+      {
+        "id": "b",
+        "text": "`LEFT JOIN` from orders to customers",
+        "explanation": "This keeps all orders, and not all customers."
+      },
+      {
+        "id": "c",
+        "text": "Only the table orders",
+        "explanation": "Customers without orders are not in this table."
+      },
+      {
+        "id": "d",
+        "text": "`LEFT JOIN` from customers to orders",
+        "explanation": "It keeps customers without orders."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d11-q-predict-sum",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the shop report",
+    "prompt": "Asha ordered for 300, 200 and 100 rupees. Ravi ordered for 150, and Meena for 90. What does the query return? Write lines such as `Name|10`.",
+    "hints": [
+      "Work out the sum for each customer.",
+      "`HAVING` removes groups."
+    ],
+    "explanation": "The sums are 600, 150 and 90. The group of Meena is removed, and the names are ordered from A to Z.",
+    "language": "sql",
+    "dataset": "shop",
+    "code": "SELECT c.name, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 100 ORDER BY c.name\n",
+    "expected_output": "Asha|600\nRavi|150"
+  },
+  {
+    "id": "d11-q-functions",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each part do?",
+    "hints": [
+      "Two of them filter, but at different times.",
+      "One of them belongs to a join."
+    ],
+    "explanation": "WHERE works before the grouping, and HAVING works after it.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "COUNT(*)"
+      },
+      {
+        "id": "l2",
+        "text": "HAVING"
+      },
+      {
+        "id": "l3",
+        "text": "WHERE"
+      },
+      {
+        "id": "l4",
+        "text": "ON"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "It filters single rows."
+      },
+      {
+        "id": "r4",
+        "text": "It says which rows belong together."
+      },
+      {
+        "id": "r1",
+        "text": "It counts the rows of a group."
+      },
+      {
+        "id": "r2",
+        "text": "It filters groups."
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d11-q-order-group",
+    "type": "ordering",
+    "version": 1,
+    "title": "Build the group query",
+    "prompt": "Put the lines in order.",
+    "hints": [
+      "The join stands directly after the first table.",
+      "Filter before you group."
+    ],
+    "explanation": "The fixed order is SELECT, FROM, JOIN, WHERE, GROUP BY and ORDER BY.",
+    "items": [
+      {
+        "id": "i6",
+        "text": "ORDER BY n DESC"
+      },
+      {
+        "id": "i3",
+        "text": "JOIN customers c ON c.id = o.customer_id"
+      },
+      {
+        "id": "i4",
+        "text": "WHERE o.amount >= 100"
+      },
+      {
+        "id": "i1",
+        "text": "SELECT c.town, COUNT(*) AS n"
+      },
+      {
+        "id": "i2",
+        "text": "FROM orders o"
+      },
+      {
+        "id": "i5",
+        "text": "GROUP BY c.town"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "language": "sql"
+  },
+  {
+    "id": "d11-q-fix-zero",
+    "type": "sql-query",
+    "version": 1,
+    "title": "John is missing",
+    "prompt": "The tables are `customers` with `id`, `name` and `town`, and `orders` with `id`, `customer_id`, `item` and `amount`.\n\nThe query should show the `name` of every customer and the number of their orders as `n`, ordered by `name`. John has no order and should have 0. Repair the query.",
+    "hints": [
+      "Which join keeps customers without orders?",
+      "Count `o.id`, because a star would count John's empty row."
+    ],
+    "explanation": "You need two changes: LEFT JOIN keeps John, and `COUNT(o.id)` gives him 0 and not 1.",
+    "dataset": "shop",
+    "starter_code": "SELECT c.name, COUNT(*) AS n\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id\nORDER BY c.name\n",
+    "expected": {
+      "columns": [
+        "name",
+        "n"
+      ],
+      "rows": [
+        [
+          "Asha",
+          3
+        ],
+        [
+          "John",
+          0
+        ],
+        [
+          "Meena",
+          1
+        ],
+        [
+          "Ravi",
+          1
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d11-q-town-sales",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Sales by town",
+    "prompt": "The tables are `customers` with `id`, `name` and `town`, and `orders` with `id`, `customer_id`, `item` and `amount`.\n\nShow for each `town` the sum of all amounts as `total`. The largest sum comes first.",
+    "hints": [
+      "The town is in `customers`, and the amount is in `orders`.",
+      "Group by the town."
+    ],
+    "explanation": "Join first, then add up each town. Each order has exactly one customer, so nothing counts twice.",
+    "dataset": "shop",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "town",
+        "total"
+      ],
+      "rows": [
+        [
+          "Salem",
+          690
+        ],
+        [
+          "Erode",
+          150
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d11-q-popular",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Popular items",
+    "prompt": "The tables are `customers` with `id`, `name` and `town`, and `orders` with `id`, `customer_id`, `item` and `amount`.\n\nShow each `item` that was ordered at least two times, with the number of orders as `n`, ordered by `item`.",
+    "hints": [
+      "You need only one table.",
+      "Filter the groups with `HAVING`."
+    ],
+    "explanation": "The number belongs to a group, so the test must be in HAVING. In WHERE, the groups do not exist yet.",
+    "dataset": "shop",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "item",
+        "n"
+      ],
+      "rows": [
+        [
+          "rice",
+          2
+        ],
+        [
+          "tea",
+          2
+        ]
+      ]
+    },
+    "order_matters": true
+  }
+]

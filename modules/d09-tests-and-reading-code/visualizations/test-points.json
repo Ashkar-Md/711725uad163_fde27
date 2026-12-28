@@ -1,0 +1,153 @@
+{
+  "description": "The program uses > instead of >=. Move the test and find the mistake.",
+  "alt": "A number line from 40 to 56 with a red limit at 48. A flask marks the tested value. The upper bar is the wish of the client and the lower bar is the program.",
+  "height": 245,
+  "guess": {
+    "question": "Which value shows the difference between > 48 and >= 48?",
+    "after": "Try all the values. How many of them find the mistake?",
+    "options": [
+      {
+        "text": "47"
+      },
+      {
+        "text": "48",
+        "correct": true
+      },
+      {
+        "text": "56"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "x",
+      "label": "Tested hours",
+      "min": 40,
+      "max": 56,
+      "step": 1,
+      "value": 53,
+      "unit": "h",
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "text",
+      "x": 80,
+      "y": 60,
+      "text": "Client: from 48",
+      "size": 16
+    },
+    {
+      "kind": "rect",
+      "x": "40 + 35 * 8",
+      "y": 78,
+      "w": 296,
+      "h": 26,
+      "fill": "green",
+      "round": 4
+    },
+    {
+      "kind": "rect",
+      "x": 40,
+      "y": 78,
+      "w": 280,
+      "h": 26,
+      "fill": "light"
+    },
+    {
+      "kind": "text",
+      "x": 100,
+      "y": 134,
+      "text": "Program: above 48",
+      "size": 16
+    },
+    {
+      "kind": "rect",
+      "x": "40 + 35 * 9",
+      "y": 152,
+      "w": 261,
+      "h": 26,
+      "fill": "green",
+      "round": 4
+    },
+    {
+      "kind": "rect",
+      "x": 40,
+      "y": 152,
+      "w": 315,
+      "h": 26,
+      "fill": "light"
+    },
+    {
+      "kind": "line",
+      "x1": "40 + 35 * k",
+      "y1": 200,
+      "x2": "40 + 35 * k",
+      "y2": 208,
+      "stroke": "ink",
+      "width": 2,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": 40,
+      "y1": 200,
+      "x2": 616,
+      "y2": 200,
+      "stroke": "ink",
+      "width": 3
+    },
+    {
+      "kind": "text",
+      "x": "40 + 35 * k * 4",
+      "y": 226,
+      "text": "{v}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "let": [
+        {
+          "id": "v",
+          "formula": "40 + 4 * k"
+        }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": "57 + 35 * (x - 40)",
+      "y1": 46,
+      "x2": "57 + 35 * (x - 40)",
+      "y2": 198,
+      "stroke": "red",
+      "width": 4
+    },
+    {
+      "kind": "object",
+      "name": "flask",
+      "x": "57 + 35 * (x - 40)",
+      "y": 44,
+      "h": 36
+    }
+  ],
+  "messages": [
+    {
+      "when": "round(x) == 48",
+      "text": "The client wants High, but the program says Medium. This test finds the mistake!",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Both bars have the same colour here, so this test finds nothing."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "question": "Which question do you send to Farah first?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "\"Which AI model do you want?\"",
+      "why": "Farah has a problem with meals, and not with models."
+    },
+    {
+      "id": "o2",
+      "text": "\"Can you show me yesterday: which schools had too few meals, and what did the file and the drivers say?\"",
+      "why": "One real day shows the problem and the data.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "\"Can we do it next week?\"",
+      "why": "Look at the problem first. Perhaps a small part is possible today."
+    }
+  ]
+}

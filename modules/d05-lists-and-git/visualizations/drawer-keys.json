@@ -1,0 +1,148 @@
+{
+  "description": "Choose a key. The dictionary opens the right drawer.",
+  "alt": "A cabinet with four drawers named title, hostel, hours and room. A key opens one drawer and shows its value. The drawer room does not exist.",
+  "height": 290,
+  "guess": {
+    "question": "The dictionary has no key \"room\". What does ticket[\"room\"] do?",
+    "after": "Open all four drawers. The last one is missing on purpose.",
+    "options": [
+      {
+        "text": "It gives an empty string"
+      },
+      {
+        "text": "It gives 0"
+      },
+      {
+        "text": "It stops with a KeyError",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "k1",
+      "label": "Key number",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 200,
+      "y": 40,
+      "w": 200,
+      "h": 210,
+      "fill": "brown",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": "212 + 0 * k",
+      "y": "52 + 64 * k",
+      "w": 176,
+      "h": 54,
+      "fill": "sand",
+      "round": 4,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "kind": "rect",
+      "x": "212 + 30",
+      "y": "52 + 64 * (k1 - 1)",
+      "w": 176,
+      "h": 54,
+      "fill": "yellow",
+      "round": 4,
+      "when": "k1 < 4"
+    },
+    {
+      "kind": "text",
+      "x": "300 + if(k1 == 1, 30, 0)",
+      "y": 79,
+      "text": "title",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": "300 + if(k1 == 2, 30, 0)",
+      "y": 143,
+      "text": "hostel",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": "300 + if(k1 == 3, 30, 0)",
+      "y": 207,
+      "text": "hours",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "key",
+      "x": 110,
+      "y": "110 + 50 * (k1 - 1)",
+      "h": 60
+    },
+    {
+      "kind": "text",
+      "x": 110,
+      "y": "130 + 50 * (k1 - 1)",
+      "text": "\"room\"",
+      "size": 18,
+      "when": "round(k1) == 4"
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 79,
+      "text": "\"Tap is leaking\"",
+      "size": 20,
+      "when": "round(k1) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 143,
+      "text": "\"Lotus\"",
+      "size": 20,
+      "when": "round(k1) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 207,
+      "text": "30",
+      "size": 24,
+      "when": "round(k1) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 143,
+      "text": "KeyError!",
+      "size": 26,
+      "when": "round(k1) == 4",
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "k1 == 4",
+      "text": "No drawer has this name. Use ticket.get(\"room\", \"unknown\") when a key may be missing.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "The key leads to the value. The order of the drawers does not matter."
+    }
+  ]
+}

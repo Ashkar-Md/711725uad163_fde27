@@ -1,0 +1,21 @@
+{
+  "question": "Which change breaks the program of the accounts office?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "A new field \"floor\" is added",
+      "why": "Old programs ignore a field that they do not know."
+    },
+    {
+      "id": "o2",
+      "text": "The field \"title\" is renamed to \"name\"",
+      "why": "Their program looks for title and finds nothing.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "The answer comes faster",
+      "why": "Nobody complains about this."
+    }
+  ]
+}

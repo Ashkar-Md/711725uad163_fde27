@@ -1,0 +1,206 @@
+{
+  "description": "The sentence is: \"The tap in the bathroom is ...\". Change the temperature.",
+  "alt": "Four bars for the next words: leaking, broken, closed and singing. At a low temperature, the first bar is almost full. At a high temperature, all bars become similar.",
+  "height": 240,
+  "guess": {
+    "question": "The temperature is very low. What does the model write?",
+    "after": "Raise the temperature. When does the strange word get a real chance?",
+    "options": [
+      {
+        "text": "A different word each time"
+      },
+      {
+        "text": "Nearly always the most likely word",
+        "correct": true
+      },
+      {
+        "text": "The word that is true"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "t",
+      "label": "Temperature",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "value": 1
+    }
+  ],
+  "values": [
+    {
+      "id": "total",
+      "formula": "exp(4 / t) + exp(3 / t) + exp(2 / t) + 1"
+    },
+    {
+      "id": "p0",
+      "formula": "round(100 * exp(4 / t) / (exp(4 / t) + exp(3 / t) + exp(2 / t) + 1))"
+    },
+    {
+      "id": "p1",
+      "formula": "round(100 * exp(3 / t) / (exp(4 / t) + exp(3 / t) + exp(2 / t) + 1))"
+    },
+    {
+      "id": "p2",
+      "formula": "round(100 * exp(2 / t) / (exp(4 / t) + exp(3 / t) + exp(2 / t) + 1))"
+    },
+    {
+      "id": "p3",
+      "formula": "round(100 * exp(0 / t) / (exp(4 / t) + exp(3 / t) + exp(2 / t) + 1))"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "The tap in the bathroom is ...",
+      "size": 22
+    },
+    {
+      "kind": "text",
+      "x": 80,
+      "y": 78,
+      "text": "leaking",
+      "size": 20
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 62,
+      "w": 400,
+      "h": 32,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 62,
+      "w": "400 * exp(4 / t) / total",
+      "h": 32,
+      "fill": "green",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 595,
+      "y": 78,
+      "text": "{p0} %",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 80,
+      "y": 122,
+      "text": "broken",
+      "size": 20
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 106,
+      "w": 400,
+      "h": 32,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 106,
+      "w": "400 * exp(3 / t) / total",
+      "h": 32,
+      "fill": "blue",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 595,
+      "y": 122,
+      "text": "{p1} %",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 80,
+      "y": 166,
+      "text": "closed",
+      "size": 20
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 150,
+      "w": 400,
+      "h": 32,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 150,
+      "w": "400 * exp(2 / t) / total",
+      "h": 32,
+      "fill": "orange",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 595,
+      "y": 166,
+      "text": "{p2} %",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 80,
+      "y": 210,
+      "text": "singing",
+      "size": 20
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 194,
+      "w": 400,
+      "h": 32,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 194,
+      "w": "400 * exp(0 / t) / total",
+      "h": 32,
+      "fill": "pink",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 595,
+      "y": 210,
+      "text": "{p3} %",
+      "size": 18
+    }
+  ],
+  "messages": [
+    {
+      "when": "t < 0.5",
+      "text": "Almost no surprise. This is good for sorting tickets.",
+      "tone": "success"
+    },
+    {
+      "when": "t > 1.5",
+      "text": "Even a singing tap is possible now. This may be nice for a story.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The likely words win most of the time, but not always."
+    }
+  ]
+}

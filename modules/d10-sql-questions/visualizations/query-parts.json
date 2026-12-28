@@ -1,0 +1,36 @@
+{
+  "description": "Choose a part of the query to see its job.",
+  "layout": "flow",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "SELECT title, hours",
+      "detail": "It chooses the columns that you want to see. A star * means all columns.",
+      "code": "SELECT title, hours"
+    },
+    {
+      "id": "p2",
+      "label": "FROM tickets",
+      "detail": "It names the table.",
+      "code": "FROM tickets"
+    },
+    {
+      "id": "p3",
+      "label": "WHERE status = 'open'",
+      "detail": "It keeps only the rows for which the test is true.",
+      "code": "WHERE status = 'open'"
+    },
+    {
+      "id": "p4",
+      "label": "ORDER BY hours DESC",
+      "detail": "It puts the rows in order. DESC means from large to small.",
+      "code": "ORDER BY hours DESC"
+    },
+    {
+      "id": "p5",
+      "label": "LIMIT 3",
+      "detail": "It takes only the first three rows of the ordered result.",
+      "code": "LIMIT 3"
+    }
+  ]
+}

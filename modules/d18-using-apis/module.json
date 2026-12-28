@@ -1,0 +1,92 @@
+{
+  "id": "d18-using-apis",
+  "title": "Day 18: Use the APIs of others",
+  "description": "Call foreign services safely: keys, time limits, retries, rate limits and webhooks.",
+  "order": 18,
+  "estimated_minutes": 210,
+  "xp_reward": 185,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Call an API and read its answer carefully",
+    "Set time limits and try again in the right cases",
+    "Respect rate limits",
+    "Receive webhooks and check who sent them"
+  ],
+  "skills": [
+    "integration",
+    "security",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d17-json-api"
+  ],
+  "levels": [
+    {
+      "activity": "d18-no-timeout",
+      "primary_skill": "integration",
+      "practice_rating": 1055,
+      "story": {
+        "title": "Water at midnight",
+        "scenario": "A pipe broke at midnight, and nobody saw the ticket until the morning. Now urgent tickets should send a text message at once.",
+        "context": "Payment, maps, messages and AI all come from foreign APIs. Connecting them well is daily work for an FDE.",
+        "task": "Connect ClientDesk to a message service, and make it safe against its failures."
+      }
+    },
+    {
+      "activity": "d18-predict-retry",
+      "primary_skill": "integration",
+      "practice_rating": 1155
+    },
+    {
+      "activity": "d18-should-retry",
+      "primary_skill": "integration",
+      "practice_rating": 1255
+    },
+    {
+      "activity": "d18-fix-hidden-key",
+      "primary_skill": "security",
+      "practice_rating": 1255
+    },
+    {
+      "activity": "d18-weather-cache",
+      "primary_skill": "integration",
+      "practice_rating": 1355
+    },
+    {
+      "activity": "d18-step-notify",
+      "primary_skill": "integration",
+      "practice_rating": 1455,
+      "learn": "learn/01-step-notify.md"
+    },
+    {
+      "activity": "d18-fix-double-webhook",
+      "primary_skill": "debugging",
+      "practice_rating": 1505
+    },
+    {
+      "activity": "d18-webhook-route",
+      "primary_skill": "security",
+      "practice_rating": 1555
+    },
+    {
+      "activity": "d18-plan-integration",
+      "primary_skill": "integration",
+      "practice_rating": 1755
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d18-should-retry",
+      "d18-fix-hidden-key",
+      "d18-weather-cache",
+      "d18-step-notify",
+      "d18-fix-double-webhook",
+      "d18-webhook-route",
+      "d18-plan-integration"
+    ]
+  }
+}

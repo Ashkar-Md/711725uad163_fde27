@@ -1,0 +1,46 @@
+{
+  "id": "d22-checkpoint",
+  "title": "Day 22 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d22-q-invented",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d22-q-predict-parse",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d22-q-ai-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d22-q-order-ai",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d22-q-fix-prompt",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d22-q-order-from-text",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d22-q-clinic-ai",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

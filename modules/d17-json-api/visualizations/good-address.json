@@ -1,0 +1,51 @@
+{
+  "description": "Is this a good REST address?",
+  "groups": [
+    {
+      "id": "g",
+      "label": "Good"
+    },
+    {
+      "id": "b",
+      "label": "Better not"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "GET /api/tickets/7",
+      "group": "g",
+      "why": "It names one thing."
+    },
+    {
+      "id": "i2",
+      "text": "POST /api/createTicket",
+      "group": "b",
+      "why": "The verb is already in the method."
+    },
+    {
+      "id": "i3",
+      "text": "GET /api/tickets?status=open",
+      "group": "g",
+      "why": "The filter is in the query string."
+    },
+    {
+      "id": "i4",
+      "text": "GET /api/tickets/7/delete",
+      "group": "b",
+      "why": "GET must never change anything."
+    },
+    {
+      "id": "i5",
+      "text": "PATCH /api/tickets/7",
+      "group": "g",
+      "why": "It changes a part of one ticket."
+    },
+    {
+      "id": "i6",
+      "text": "GET /api/hostels/2/tickets",
+      "group": "g",
+      "why": "It names the tickets of one hostel."
+    }
+  ]
+}

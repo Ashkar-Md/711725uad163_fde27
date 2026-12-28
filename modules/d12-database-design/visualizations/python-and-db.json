@@ -1,0 +1,135 @@
+{
+  "description": "How Python changes the database.",
+  "nodes": [
+    {
+      "id": "py",
+      "label": "Python",
+      "icon": "laptop",
+      "x": 14,
+      "y": 50
+    },
+    {
+      "id": "work",
+      "label": "Transaction",
+      "icon": "memory",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "id": "db",
+      "label": "Database file",
+      "icon": "database",
+      "x": 86,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "ex",
+      "from": "py",
+      "to": "work"
+    },
+    {
+      "id": "co",
+      "from": "work",
+      "to": "db"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "With commit",
+      "steps": [
+        {
+          "caption": "execute sends the INSERT.",
+          "flows": [
+            {
+              "link": "ex",
+              "label": "INSERT"
+            }
+          ],
+          "focus": [
+            "work"
+          ],
+          "nodes": {
+            "work": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "Only this connection can see the new row.",
+          "focus": [
+            "work"
+          ]
+        },
+        {
+          "caption": "commit writes it into the file.",
+          "flows": [
+            {
+              "link": "co",
+              "label": "commit",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "db"
+          ],
+          "nodes": {
+            "db": {
+              "status": "ok"
+            },
+            "work": {
+              "status": "idle"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Without commit",
+      "steps": [
+        {
+          "caption": "execute sends the INSERT.",
+          "flows": [
+            {
+              "link": "ex",
+              "label": "INSERT"
+            }
+          ],
+          "focus": [
+            "work"
+          ],
+          "nodes": {
+            "work": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The program ends without commit.",
+          "focus": [
+            "py"
+          ],
+          "nodes": {
+            "py": {
+              "status": "offline"
+            }
+          }
+        },
+        {
+          "caption": "The new row is gone. The file did not change.",
+          "focus": [
+            "db"
+          ],
+          "nodes": {
+            "work": {
+              "status": "error"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

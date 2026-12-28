@@ -1,0 +1,170 @@
+{
+  "description": "The way of a ticket through the model.",
+  "nodes": [
+    {
+      "id": "t",
+      "label": "Ticket",
+      "icon": "file",
+      "x": 10,
+      "y": 50
+    },
+    {
+      "id": "m",
+      "label": "Model",
+      "icon": "cpu",
+      "x": 38,
+      "y": 50
+    },
+    {
+      "id": "c",
+      "label": "Your check",
+      "icon": "lock",
+      "x": 66,
+      "y": 50
+    },
+    {
+      "id": "d",
+      "label": "Database",
+      "icon": "database",
+      "x": 92,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "a",
+      "from": "t",
+      "to": "m"
+    },
+    {
+      "id": "b",
+      "from": "m",
+      "to": "c"
+    },
+    {
+      "id": "e",
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "id": "r",
+      "from": "c",
+      "to": "m"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "A good answer",
+      "steps": [
+        {
+          "caption": "The ticket goes to the model inside of a prompt.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "prompt"
+            }
+          ],
+          "focus": [
+            "m"
+          ],
+          "nodes": {
+            "m": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The model answers with JSON.",
+          "flows": [
+            {
+              "link": "b",
+              "label": "water"
+            }
+          ],
+          "focus": [
+            "c"
+          ],
+          "nodes": {
+            "m": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "The category is in the list, so it is saved.",
+          "flows": [
+            {
+              "link": "e",
+              "label": "water",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "d"
+          ],
+          "nodes": {
+            "c": {
+              "status": "ok"
+            },
+            "d": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "A bad answer",
+      "steps": [
+        {
+          "caption": "The model answers with an unknown category.",
+          "flows": [
+            {
+              "link": "b",
+              "label": "plumbing",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "c"
+          ],
+          "nodes": {
+            "c": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "caption": "Your code tells the model what is wrong, and asks one more time.",
+          "flows": [
+            {
+              "link": "r",
+              "label": "not allowed"
+            }
+          ],
+          "focus": [
+            "m"
+          ],
+          "nodes": {
+            "m": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "If it is still wrong, a person gets the ticket.",
+          "focus": [
+            "c"
+          ],
+          "nodes": {
+            "c": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

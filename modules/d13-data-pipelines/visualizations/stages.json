@@ -1,0 +1,30 @@
+{
+  "description": "Choose a stage to see its rule.",
+  "layout": "flow",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "Extract",
+      "detail": "Read the file exactly as it is. Keep a copy of the original.",
+      "code": "rows = list(csv.DictReader(f))"
+    },
+    {
+      "id": "p2",
+      "label": "Transform",
+      "detail": "Clean and check one row at a time. No file and no database here.",
+      "code": "ticket, reason = clean_row(row)"
+    },
+    {
+      "id": "p3",
+      "label": "Load",
+      "detail": "Write all good rows in one transaction.",
+      "code": "with db: db.execute(UPSERT, ticket)"
+    },
+    {
+      "id": "p4",
+      "label": "Report",
+      "detail": "Say how many rows were read, loaded and put aside.",
+      "code": "{'read': 10, 'loaded': 7, 'bad': 3}"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "d04-functions",
+  "title": "Day 4: Small parts you can use again",
+  "description": "Give a name to a piece of work, and use it as often as you like.",
+  "order": 4,
+  "estimated_minutes": 210,
+  "xp_reward": 115,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Write a function with parameters",
+    "Return a result instead of printing it",
+    "Explain where a variable lives",
+    "Build a larger program from small functions"
+  ],
+  "skills": [
+    "python-basics",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d03-loops"
+  ],
+  "levels": [
+    {
+      "activity": "d4-why-function",
+      "primary_skill": "python-basics",
+      "practice_rating": 845,
+      "story": {
+        "title": "Meera changes the rule",
+        "scenario": "Meera calls: from tomorrow, a ticket is urgent after 36 hours. You remember that you copied the old rule into five programs.",
+        "context": "Clients change their rules often. A program that expects this is worth much more.",
+        "task": "Put each rule into one function, so that you change it only once."
+      }
+    },
+    {
+      "activity": "d4-call-order",
+      "primary_skill": "python-basics",
+      "practice_rating": 945
+    },
+    {
+      "activity": "d4-first-function",
+      "primary_skill": "python-basics",
+      "practice_rating": 1045
+    },
+    {
+      "activity": "d4-fill-function",
+      "primary_skill": "python-basics",
+      "practice_rating": 1045
+    },
+    {
+      "activity": "d4-fix-none",
+      "primary_skill": "debugging",
+      "practice_rating": 1145
+    },
+    {
+      "activity": "d4-priority-function",
+      "primary_skill": "python-basics",
+      "practice_rating": 1245
+    },
+    {
+      "activity": "d4-step-functions",
+      "primary_skill": "python-basics",
+      "practice_rating": 1295,
+      "learn": "learn/01-step-functions.md"
+    },
+    {
+      "activity": "d4-fix-early-return",
+      "primary_skill": "debugging",
+      "practice_rating": 1345
+    },
+    {
+      "activity": "d4-bill-function",
+      "primary_skill": "python-basics",
+      "practice_rating": 1545
+    },
+    {
+      "activity": "d4-shift-summary",
+      "primary_skill": "debugging",
+      "practice_rating": 1645
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d4-first-function",
+      "d4-fix-none",
+      "d4-priority-function",
+      "d4-step-functions",
+      "d4-fix-early-return",
+      "d4-bill-function",
+      "d4-shift-summary"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Two ways to say the same thing.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Blame",
+      "tone": "danger",
+      "output": "The accounts office forgot 38 students.",
+      "note": "The office will now defend itself, and nobody looks at the reason."
+    },
+    {
+      "id": "v2",
+      "label": "Reason",
+      "tone": "success",
+      "output": "38 students moved in after the 20th. Accounts gets the list only on the 1st, so they are not there yet.",
+      "note": "Everybody can see what to change."
+    }
+  ]
+}

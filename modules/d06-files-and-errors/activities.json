@@ -1,0 +1,607 @@
+[
+  {
+    "id": "d6-why-file",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Where did the tickets go?",
+    "prompt": "You type 20 tickets into a running program. The program keeps them in a list. Then you close the program. What happens?",
+    "hints": [
+      "What happens to a variable when the program ends?",
+      "Think about the picture with the disk."
+    ],
+    "explanation": "Variables live in the memory, and the memory is empty after the end. To keep data, the program must write it to a file.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The list is still there when you start the program again",
+        "explanation": "The memory of a program is empty at the next start."
+      },
+      {
+        "id": "b",
+        "text": "Git has a copy of the list",
+        "explanation": "Git keeps files, and not the memory of a running program."
+      },
+      {
+        "id": "c",
+        "text": "Python saves every list in a file by itself",
+        "explanation": "Python saves nothing unless you tell it to."
+      },
+      {
+        "id": "d",
+        "text": "The tickets are lost, because a list lives only in the memory",
+        "explanation": "Only a file or a database keeps them."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d6-loads-type",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Text or data?",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`json.loads` turns the text into a dictionary.",
+      "JSON keeps numbers as numbers."
+    ],
+    "explanation": "After `loads`, `ticket` is a normal dictionary. The hours are an integer, so 30 + 1 is 31. With CSV, the value would be the string `\"30\"`.",
+    "language": "python",
+    "code": "import json\ntext = '{\"title\": \"Tap\", \"hours\": 30}'\nticket = json.loads(text)\nprint(ticket[\"title\"])\nprint(ticket[\"hours\"] + 1)\n",
+    "expected_output": "Tap\n31"
+  },
+  {
+    "id": "d6-count-lines",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Count the lines of a file",
+    "prompt": "Write `count_lines(path)`. It opens the file and returns how many lines have some text. Lines that are empty or have only spaces do not count.",
+    "hints": [
+      "Open the file with `with open(path) as f:`.",
+      "Clean each line with `strip()`, and compare it with an empty string."
+    ],
+    "explanation": "`strip()` also removes the sign for a new line. Without it, an empty line would still contain that sign and would count.",
+    "language": "python",
+    "starter_code": "def count_lines(path):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two of four lines have text",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "with open(\"a.txt\", \"w\") as f:\n    f.write(\"Tap\\n\\n   \\nFan\\n\")\ngot = count_lines(\"a.txt\")\nassert got == 2, \"The file has 2 lines with text, but count_lines gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "An empty file gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "with open(\"b.txt\", \"w\") as f:\n    f.write(\"\")\nassert count_lines(\"b.txt\") == 0, \"An empty file has 0 lines.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d6-fill-csv",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the CSV reader",
+    "prompt": "The program adds the hours of all rows. Fill in the gaps.",
+    "hints": [
+      "The first word makes the part `csv` available.",
+      "The last gap turns a string into a number."
+    ],
+    "explanation": "CSV knows only text, so `int` is necessary. If you forget it, Python stops with a TypeError, because it cannot add text to a number.",
+    "template": "{{bring}} csv\n\ntotal = 0\n{{keep}} open(\"tickets.csv\") as f:\n    for row in csv.{{reader}}(f):\n        total += {{change}}(row[\"hours\"])",
+    "blanks": [
+      {
+        "id": "bring",
+        "accepted": [
+          "import"
+        ],
+        "case_sensitive": true,
+        "explanation": "`import` brings in a part of Python."
+      },
+      {
+        "id": "keep",
+        "accepted": [
+          "with"
+        ],
+        "case_sensitive": true,
+        "explanation": "`with` closes the file at the end."
+      },
+      {
+        "id": "reader",
+        "accepted": [
+          "DictReader"
+        ],
+        "case_sensitive": true,
+        "explanation": "It gives a dictionary for each row."
+      },
+      {
+        "id": "change",
+        "accepted": [
+          "int"
+        ],
+        "case_sensitive": true,
+        "explanation": "Values from a CSV file are strings."
+      }
+    ]
+  },
+  {
+    "id": "d6-fix-traceback",
+    "type": "debugging",
+    "version": 1,
+    "title": "Read the traceback",
+    "prompt": "The program should print `Total: 35`. It stops with an error. Run it, read the last line of the error, and repair the program.",
+    "hints": [
+      "The first error is a KeyError. Compare the key with the data.",
+      "After this repair, a second error appears. What kind of value is `\"30\"`?"
+    ],
+    "explanation": "There were two mistakes, and the first one hid the second. This is normal. Repair one error, run the program again, and read the new message.",
+    "language": "python",
+    "starter_code": "rows = [{\"hours\": \"30\"}, {\"hours\": \"5\"}]\ntotal = 0\nfor row in rows:\n    total += row[\"hour\"]\nprint(f\"Total: {total}\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The total is 35",
+        "expected": {
+          "stdout": "Total: 35"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d6-safe-hours",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A safe conversion",
+    "prompt": "Write `to_hours(text)`. It returns the text as an integer. If the text is not a number, such as `n/a` or an empty text, it returns `None`.",
+    "hints": [
+      "Put the conversion inside `try`.",
+      "Name the error that `int(\"n/a\")` causes."
+    ],
+    "explanation": "`int` accepts spaces around a number, so ` 7 ` works. For other text it raises a ValueError, and the function answers with `None`. `None` means that we do not know the value, and this is more honest than 0.",
+    "language": "python",
+    "starter_code": "def to_hours(text):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "to_hours(\"30\") gives 30",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"30\")\nassert got == 30, 'to_hours(\"30\") should be 30, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "to_hours(\"n/a\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"n/a\")\nassert got == None, 'to_hours(\"n/a\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "to_hours(\"\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"\")\nassert got == None, 'to_hours(\"\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "to_hours(\" 7 \") gives 7",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\" 7 \")\nassert got == 7, 'to_hours(\" 7 \") should be 7, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d6-step-storage",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 6: Load and save tickets",
+    "prompt": "ClientDesk gets its own file for data work. Write two functions in the new file `storage.py`:\n\n1. `load_tickets(path)` reads a CSV file with the columns `id`, `title`, `hostel`, `hours` and `status`. It returns a list of dictionaries. The values of `id` and `hours` must be integers.\n2. `save_tickets(path, tickets)` writes the list as JSON into the file `path`.\n\nThe file `tickets.csv` is already in your project. In `app.py`, delete the list `TICKETS`. Write `from storage import load_tickets` in the first line, and use `load_tickets(\"tickets.csv\")` in the loop. You will see the tickets from the file.",
+    "hints": [
+      "Each row from `csv.DictReader` is a dictionary. You can replace a value: `row[\"id\"] = int(row[\"id\"])`.",
+      "For saving, open the file with `\"w\"`, and use `json.dump(tickets, f)`.",
+      "The import in `app.py` uses the file name without `.py`."
+    ],
+    "explanation": "`storage.py` knows files, and `app.py` knows tickets. When the data moves to a database next week, only the storage part changes. `json.dump` writes into a file, and `json.dumps` with an `s` gives a string.",
+    "learn": "`json.dump(data, f)` writes data directly into an open file.",
+    "project": "clientdesk",
+    "step": 6,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "load_tickets reads every row and makes integers",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import storage\nwith open(\"x.csv\", \"w\") as f:\n    f.write(\"id,title,hostel,hours,status\\n4,Fan is loud,Lily,12,open\\n5,Door,Lotus,60,done\\n\")\ngot = storage.load_tickets(\"x.csv\")\nassert len(got) == 2, \"The file has 2 rows, but load_tickets gave \" + str(len(got))\nassert got[0][\"title\"] == \"Fan is loud\", \"The first title is wrong: \" + repr(got[0])\nassert got[0][\"id\"] == 4 and got[1][\"hours\"] == 60, \"id and hours must be integers: \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "save_tickets writes JSON",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import json, storage\ndata = [{\"id\": 1, \"title\": \"Tap\", \"hours\": 3}]\nstorage.save_tickets(\"out.json\", data)\nwith open(\"out.json\") as f:\n    assert json.load(f) == data, \"The JSON file should hold the same tickets.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "app.py uses the file",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import storage\nassert \"load_tickets\" in globals(), \"Import load_tickets from storage in app.py.\"\nassert \"TICKETS\" not in globals(), \"Delete the old list TICKETS from app.py.\"\n"
+      }
+    ],
+    "files": {
+      "storage.py": "import csv\nimport json\n\n\ndef load_tickets(path):\n    tickets = []\n    # Read each row, turn id and hours into integers, and append the row.\n    return tickets\n\n\ndef save_tickets(path, tickets):\n    pass\n",
+      "tickets.csv": "id,title,hostel,hours,status\n1,Tap is leaking,Lotus,30,open\n2,No Wi-Fi,Jasmine,52,open\n3,Broken chair,Lotus,5,done\n"
+    }
+  },
+  {
+    "id": "d6-run-a-script",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Read a file on your own computer",
+    "prompt": "Run your project in the terminal, break it on purpose, and read the traceback.",
+    "hints": [
+      "The last line of the traceback starts with the name of the error.",
+      "Look for the last line with the word `File`. It shows where the program stopped.",
+      "`git add .` chooses all changed files in the folder."
+    ],
+    "explanation": "You made the errors yourself, so you know the cause. This is the best way to learn what each message means. Next time, you will recognise both errors in seconds.",
+    "instructions": "1. Copy `app.py`, `storage.py` and `tickets.csv` from the project into your folder `clientdesk`.\n2. Run `python app.py` in the terminal. Check that you see the open tickets.\n3. Rename the file `tickets.csv` to `old.csv`, and run the program again.\n4. Read the traceback from bottom to top. Write down the name of the error, the file and the line number.\n5. Give the file its old name back. Now write `n/a` in the hours of one row, and run the program again.\n6. Write down the second error in the same way.\n7. Put the number back, check that the program works, and commit your files with Git.",
+    "deliverable": {
+      "kind": "text",
+      "description": "Both errors with their names, files and line numbers, and the line of your commit from `git log --oneline`."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The first error is FileNotFoundError with a file and a line",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The second error is ValueError with a file and a line",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "You explain in your own words what each error means",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The commit is in the log",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d6-fix-hidden-error",
+    "type": "debugging",
+    "version": 1,
+    "title": "The program hides its own mistake",
+    "prompt": "`sum_hours(rows)` should add the good values and skip values that are not numbers. It always returns 0, and it shows no error. Repair it.",
+    "hints": [
+      "What does `except:` without a name catch?",
+      "Write `except ValueError:` and run the program again. Now you will see the real mistake."
+    ],
+    "explanation": "The bare `except:` also caught the KeyError from the wrong key, so nobody saw it. Always name the error that you expect. An unexpected error should be loud.",
+    "language": "python",
+    "starter_code": "def sum_hours(rows):\n    total = 0\n    for row in rows:\n        try:\n            total += int(row[\"hour\"])\n        except:\n            pass\n    return total\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "sum_hours([{\"hours\": \"30\"}, {\"hours\": \"n/a\"}, {\"hours\": \"5\"}]) gives 35",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = sum_hours([{\"hours\": \"30\"}, {\"hours\": \"n/a\"}, {\"hours\": \"5\"}])\nassert got == 35, 'sum_hours([{\"hours\": \"30\"}, {\"hours\": \"n/a\"}, {\"hours\": \"5\"}]) should be 35, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A missing column is not hidden",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    sum_hours([{\"title\": \"Tap\"}])\n    hidden = True\nexcept KeyError:\n    hidden = False\nassert not hidden, \"A row without the key hours should still raise a KeyError. Name only ValueError after except.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d6-import-report",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: load what is good, report what is bad",
+    "prompt": "Write `check_rows(rows)`. Each row is a dictionary of strings with the keys `id`, `title` and `hours`. Return a dictionary with two lists:\n\n- `good`: the rows with a title that is not empty and with hours that are a number. In these rows, `hours` is an integer.\n- `bad`: the `id` of every other row.",
+    "hints": [
+      "Convert the hours inside `try` first.",
+      "The word `continue` goes directly to the next round of the loop.",
+      "After a good conversion, check the title. Then append to one of the two lists."
+    ],
+    "explanation": "The function never loses a row, because each one lands in exactly one list. You can now tell the client which rows need a repair. `continue` stops the current round, so a bad row is not counted twice.",
+    "language": "python",
+    "starter_code": "def check_rows(rows):\n    result = {\"good\": [], \"bad\": []}\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "One good row and two bad rows",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"id\": \"1\", \"title\": \"Tap\", \"hours\": \"30\"}, {\"id\": \"2\", \"title\": \"Fan\", \"hours\": \"n/a\"}, {\"id\": \"3\", \"title\": \" \", \"hours\": \"5\"}]\ngot = check_rows(rows)\nassert got == {'good': [{'id': '1', 'title': 'Tap', 'hours': 30}], 'bad': ['2', '3']}, \"check_rows(rows) should be {'good': [{'id': '1', 'title': 'Tap', 'hours': 30}], 'bad': ['2', '3']}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "check_rows([]) gives {'good': [], 'bad': []}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_rows([])\nassert got == {'good': [], 'bad': []}, \"check_rows([]) should be {'good': [], 'bad': []}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A row with two mistakes appears once in bad",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_rows([{\"id\": \"9\", \"title\": \"\", \"hours\": \"x\"}])[\"bad\"]\nassert got == ['9'], 'check_rows([{\"id\": \"9\", \"title\": \"\", \"hours\": \"x\"}])[\"bad\"] should be [\\'9\\'], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d6-q-with",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why do we write with?",
+    "prompt": "What does the word `with` do in `with open(\"menu.txt\") as f:`?",
+    "hints": [
+      "What must happen with every open file?",
+      "Think about an error in the middle of the work."
+    ],
+    "explanation": "An open file can lose data or block other programs. `with` always closes it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It makes a copy of the file",
+        "explanation": "No copy is made."
+      },
+      {
+        "id": "b",
+        "text": "It makes the file faster",
+        "explanation": "The speed does not change."
+      },
+      {
+        "id": "c",
+        "text": "It checks whether the text is correct",
+        "explanation": "It does not look at the content."
+      },
+      {
+        "id": "d",
+        "text": "It closes the file at the end, even after an error",
+        "explanation": "This is its job."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d6-q-try",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the menu",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Which text is not a number?",
+      "The loop goes on after the error."
+    ],
+    "explanation": "The word `free` causes a ValueError, so the program prints `no price` and goes on. The sum is 65.",
+    "language": "python",
+    "code": "prices = [\"40\", \"free\", \"25\"]\ntotal = 0\nfor p in prices:\n    try:\n        total += int(p)\n    except ValueError:\n        print(\"no price\")\nprint(total)\n",
+    "expected_output": "no price\n65"
+  },
+  {
+    "id": "d6-q-errors",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the error and the cause",
+    "prompt": "Which cause belongs to which error?",
+    "hints": [
+      "The names of the errors already say much.",
+      "Which one is about a dictionary?"
+    ],
+    "explanation": "The name of the error tells you what kind of problem you have. Learn these four, because they cover most of your first errors.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "FileNotFoundError"
+      },
+      {
+        "id": "l2",
+        "text": "KeyError"
+      },
+      {
+        "id": "l3",
+        "text": "ValueError"
+      },
+      {
+        "id": "l4",
+        "text": "NameError"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "The dictionary does not have this key."
+      },
+      {
+        "id": "r3",
+        "text": "int() got the text abc."
+      },
+      {
+        "id": "r1",
+        "text": "The name of the file is wrong."
+      },
+      {
+        "id": "r4",
+        "text": "The program uses a variable that was never made."
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d6-q-order-debug",
+    "type": "ordering",
+    "version": 1,
+    "title": "Repair an error calmly",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Reading comes before changing.",
+      "Change one thing at a time, and then test it."
+    ],
+    "explanation": "One change at a time tells you what helped. If you change five things, you do not know which one was right.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "Change one thing"
+      },
+      {
+        "id": "i2",
+        "text": "Open the file at the line that it names"
+      },
+      {
+        "id": "i5",
+        "text": "Run the program again"
+      },
+      {
+        "id": "i1",
+        "text": "Read the last line of the traceback"
+      },
+      {
+        "id": "i3",
+        "text": "Form one idea about the cause"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d6-q-fix-write",
+    "type": "debugging",
+    "version": 1,
+    "title": "Only the last dish is saved",
+    "prompt": "The function should write every dish on its own line. The file has only the last dish. Repair it.",
+    "hints": [
+      "What does `\"w\"` do with the old content?",
+      "Open the file once, before the loop."
+    ],
+    "explanation": "`\"w\"` empties the file each time it is opened. Open it once and write inside the loop.",
+    "language": "python",
+    "starter_code": "def save_menu(path, dishes):\n    for dish in dishes:\n        with open(path, \"w\") as f:\n            f.write(dish + \"\\n\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "All three dishes are in the file",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "save_menu(\"m.txt\", [\"Dosa\", \"Idli\", \"Vada\"])\nwith open(\"m.txt\") as f:\n    got = f.read().split()\nassert got == [\"Dosa\", \"Idli\", \"Vada\"], \"The file has \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d6-q-menu-total",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Add the prices of a CSV file",
+    "prompt": "Write `menu_total(path)`. The CSV file has the columns `dish` and `price`. Return the sum of all prices as an integer.",
+    "hints": [
+      "Use `csv.DictReader`.",
+      "The price is a string until you convert it."
+    ],
+    "explanation": "The reader takes the first line as the names of the columns. Each price needs `int`.",
+    "language": "python",
+    "starter_code": "import csv\n\ndef menu_total(path):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two dishes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "with open(\"p.csv\", \"w\") as f:\n    f.write(\"dish,price\\nDosa,40\\nTea,10\\n\")\nassert menu_total(\"p.csv\") == 50, \"40 and 10 give 50, but it gave \" + repr(menu_total(\"p.csv\"))\n"
+      },
+      {
+        "id": "t2",
+        "name": "A file with only the column names",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "with open(\"e.csv\", \"w\") as f:\n    f.write(\"dish,price\\n\")\nassert menu_total(\"e.csv\") == 0, \"Without rows, the total is 0.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d6-q-settings",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read settings with a second choice",
+    "prompt": "Write `read_settings(path)`. It returns the dictionary from a JSON file. If the file does not exist, it returns `{\"language\": \"en\"}`.",
+    "hints": [
+      "Use `try` around the opening of the file.",
+      "Catch only the error for a missing file."
+    ],
+    "explanation": "A missing settings file is normal at the first start, so the program uses a sensible value.",
+    "language": "python",
+    "starter_code": "import json\n\ndef read_settings(path):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "An existing file",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "with open(\"s.json\", \"w\") as f:\n    f.write('{\"language\": \"ta\"}')\nassert read_settings(\"s.json\") == {\"language\": \"ta\"}, \"It should return the content of the file.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "read_settings(\"missing.json\") gives {'language': 'en'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_settings(\"missing.json\")\nassert got == {'language': 'en'}, 'read_settings(\"missing.json\") should be {\\'language\\': \\'en\\'}, but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "description": "The prices here are only examples. How much does one month cost?",
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Tickets each day",
+      "min": 50,
+      "max": 2000,
+      "step": 50,
+      "value": 400
+    },
+    {
+      "id": "inp",
+      "label": "Tokens in one prompt",
+      "min": 100,
+      "max": 4000,
+      "step": 100,
+      "value": 600
+    },
+    {
+      "id": "out",
+      "label": "Tokens in one answer",
+      "min": 10,
+      "max": 500,
+      "step": 10,
+      "value": 40
+    }
+  ],
+  "outputs": [
+    {
+      "id": "cost",
+      "label": "Cost for 30 days",
+      "formula": "n * 30 * (inp * 80 + out * 400) / 1000000",
+      "decimals": 0,
+      "unit": "Rs"
+    },
+    {
+      "id": "one",
+      "label": "Cost for one ticket",
+      "formula": "(inp * 80 + out * 400) / 1000000",
+      "decimals": 3,
+      "unit": "Rs"
+    }
+  ],
+  "messages": [
+    {
+      "when": "inp > 2000",
+      "text": "The prompt is long. Do you need all of it for each ticket?",
+      "tone": "warning"
+    },
+    {
+      "when": "out > 300",
+      "text": "Answers cost more than questions. Ask for a short form.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "This is a small and clear request.",
+      "tone": "success"
+    }
+  ]
+}

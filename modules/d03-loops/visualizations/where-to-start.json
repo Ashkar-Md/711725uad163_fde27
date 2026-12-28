@@ -1,0 +1,21 @@
+{
+  "question": "Where does the line total = 0 belong?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Before the loop",
+      "why": "The total starts once and then grows.",
+      "correct": true
+    },
+    {
+      "id": "o2",
+      "text": "Inside the loop",
+      "why": "Then every round would delete the old total."
+    },
+    {
+      "id": "o3",
+      "text": "After the loop",
+      "why": "Then the final result would be deleted."
+    }
+  ]
+}

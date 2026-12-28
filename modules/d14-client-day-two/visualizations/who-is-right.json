@@ -1,0 +1,55 @@
+{
+  "description": "Which office should be the source of truth?",
+  "groups": [
+    {
+      "id": "h",
+      "label": "Hostel office"
+    },
+    {
+      "id": "a",
+      "label": "Accounts office"
+    },
+    {
+      "id": "c",
+      "label": "Ask the client first"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The room of a student",
+      "group": "h",
+      "why": "The hostel office gives out the rooms."
+    },
+    {
+      "id": "i2",
+      "text": "The amount that was paid",
+      "group": "a",
+      "why": "The accounts office gets the money."
+    },
+    {
+      "id": "i3",
+      "text": "The date of moving in",
+      "group": "h",
+      "why": "The hostel office sees the student arrive."
+    },
+    {
+      "id": "i4",
+      "text": "The phone number of a student",
+      "group": "c",
+      "why": "Both offices collect it, so somebody must decide."
+    },
+    {
+      "id": "i5",
+      "text": "The monthly price of a room",
+      "group": "c",
+      "why": "It can be a decision of the owner."
+    },
+    {
+      "id": "i6",
+      "text": "The number of the receipt",
+      "group": "a",
+      "why": "Accounts prints the receipts."
+    }
+  ]
+}

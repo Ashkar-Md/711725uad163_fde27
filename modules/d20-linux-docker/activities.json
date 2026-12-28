@@ -1,0 +1,702 @@
+[
+  {
+    "id": "d20-why-container",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why a container?",
+    "prompt": "What is the main advantage of a container for an FDE?",
+    "hints": [
+      "Think of the technician and the program that does not start.",
+      "What travels inside of the package?"
+    ],
+    "explanation": "The package that you tested is exactly the package that runs at the client. This removes a whole family of problems.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nobody can attack the program any more",
+        "explanation": "A container does not repair holes in your code."
+      },
+      {
+        "id": "b",
+        "text": "The program runs with the same Python and the same packages on every computer",
+        "explanation": "You test the same package that the client gets."
+      },
+      {
+        "id": "c",
+        "text": "The program becomes faster",
+        "explanation": "The speed stays about the same."
+      },
+      {
+        "id": "d",
+        "text": "The program needs no database any more",
+        "explanation": "It needs its data as before."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d20-linux-questions",
+    "type": "matching",
+    "version": 1,
+    "title": "The right command",
+    "prompt": "Which command answers the question?",
+    "hints": [
+      "The sign `|` gives the output to the next command.",
+      "`-f` waits for new lines."
+    ],
+    "explanation": "Small commands, joined with a pipe, answer almost every question on a server. A full disk is a very common reason when a server suddenly stops.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Which lines of the log contain ERROR?"
+      },
+      {
+        "id": "l2",
+        "text": "How many such lines are there?"
+      },
+      {
+        "id": "l3",
+        "text": "What happens in the log right now?"
+      },
+      {
+        "id": "l4",
+        "text": "Is the disk full?"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "df -h"
+      },
+      {
+        "id": "r1",
+        "text": "grep ERROR app.log"
+      },
+      {
+        "id": "r3",
+        "text": "tail -f app.log"
+      },
+      {
+        "id": "r2",
+        "text": "grep ERROR app.log | wc -l"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d20-parse-mode",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read the permissions",
+    "prompt": "Write `describe(mode)`. It gets a text with three digits, such as `640`, and returns a text like `rw-r-----`. Each digit becomes three signs: `r`, `w` and `x`, or `-` when the permission is off.",
+    "hints": [
+      "Read is on when the digit is 4 or more.",
+      "Remove the 4 with `n % 4`. Write is on when 2 or more is left.",
+      "Execute is on when the digit is odd."
+    ],
+    "explanation": "The three numbers 4, 2 and 1 can be added without confusion, so each sum has only one meaning. You will see these nine signs at the beginning of each line of `ls -l`.",
+    "language": "python",
+    "starter_code": "def describe(mode):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "describe(\"640\") gives 'rw-r-----'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = describe(\"640\")\nassert got == 'rw-r-----', 'describe(\"640\") should be \\'rw-r-----\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "describe(\"755\") gives 'rwxr-xr-x'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = describe(\"755\")\nassert got == 'rwxr-xr-x', 'describe(\"755\") should be \\'rwxr-xr-x\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "describe(\"600\") gives 'rw-------'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = describe(\"600\")\nassert got == 'rw-------', 'describe(\"600\") should be \\'rw-------\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "describe(\"777\") gives 'rwxrwxrwx'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = describe(\"777\")\nassert got == 'rwxrwxrwx', 'describe(\"777\") should be \\'rwxrwxrwx\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "describe(\"412\") gives 'r----x-w-'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = describe(\"412\")\nassert got == 'r----x-w-', 'describe(\"412\") should be \\'r----x-w-\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d20-fill-dockerfile",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the Dockerfile",
+    "prompt": "The image should install the packages before it copies the code. Fill in the gaps.",
+    "hints": [
+      "The first word says where the image comes from.",
+      "One command runs during the build, and the other one runs at the start."
+    ],
+    "explanation": "`RUN` works once, when you build the image. `CMD` works each time when a container starts. This is the difference that beginners mix up most often.",
+    "template": "{{base}} python:3.12-slim\nWORKDIR /app\nCOPY {{list}} .\n{{do}} pip install -r requirements.txt\nCOPY . .\n{{start}} [\"gunicorn\", \"-b\", \"0.0.0.0:8000\", \"app:app\"]",
+    "blanks": [
+      {
+        "id": "base",
+        "accepted": [
+          "FROM",
+          "from"
+        ],
+        "case_sensitive": true,
+        "explanation": "It names the image that you build on."
+      },
+      {
+        "id": "list",
+        "accepted": [
+          "requirements.txt"
+        ],
+        "case_sensitive": true,
+        "explanation": "Only the list of packages is needed first."
+      },
+      {
+        "id": "do",
+        "accepted": [
+          "RUN",
+          "run"
+        ],
+        "case_sensitive": true,
+        "explanation": "It runs a command while the image is built."
+      },
+      {
+        "id": "start",
+        "accepted": [
+          "CMD",
+          "cmd"
+        ],
+        "case_sensitive": true,
+        "explanation": "It runs when the container starts."
+      }
+    ]
+  },
+  {
+    "id": "d20-fix-config",
+    "type": "debugging",
+    "version": 1,
+    "title": "Dangerous settings",
+    "prompt": "`load(env)` reads the settings from a dictionary. It has two problems: `debug` is on although the text is `false`, and in production a missing `SECRET_KEY` is quietly replaced. Repair it:\n\n- `debug` is `True` only for the text `true`, in small or capital letters.\n- If `APP_ENV` is `production` and `SECRET_KEY` is missing or empty, raise a `RuntimeError`.\n- Otherwise the key may be `dev`.",
+    "hints": [
+      "Every value from the environment is a text. What is `bool(\"false\")`?",
+      "Compare the text with `true`.",
+      "Check the key first, and return the dictionary at the end."
+    ],
+    "explanation": "`bool(\"false\")` is `True`, because the text is not empty. With this mistake, many servers showed their secret error pages to the whole world. A clear stop at the start is much better.",
+    "language": "python",
+    "starter_code": "def load(env):\n    return {\n        \"debug\": bool(env.get(\"DEBUG\", \"\")),\n        \"secret\": env.get(\"SECRET_KEY\", \"dev\"),\n    }\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "load({\"DEBUG\": \"false\", \"SECRET_KEY\": \"k\"}) gives {'debug': False, 'secret': 'k'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = load({\"DEBUG\": \"false\", \"SECRET_KEY\": \"k\"})\nassert got == {'debug': False, 'secret': 'k'}, 'load({\"DEBUG\": \"false\", \"SECRET_KEY\": \"k\"}) should be {\\'debug\\': False, \\'secret\\': \\'k\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "load({\"DEBUG\": \"True\"}) gives {'debug': True, 'secret': 'dev'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = load({\"DEBUG\": \"True\"})\nassert got == {'debug': True, 'secret': 'dev'}, 'load({\"DEBUG\": \"True\"}) should be {\\'debug\\': True, \\'secret\\': \\'dev\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "load({\"APP_ENV\": \"production\", \"SECRET_KEY\": \"k9\"}) gives {'debug': False, 'secret': 'k9'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = load({\"APP_ENV\": \"production\", \"SECRET_KEY\": \"k9\"})\nassert got == {'debug': False, 'secret': 'k9'}, 'load({\"APP_ENV\": \"production\", \"SECRET_KEY\": \"k9\"}) should be {\\'debug\\': False, \\'secret\\': \\'k9\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Production without a key stops",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "for env in [{\"APP_ENV\": \"production\"}, {\"APP_ENV\": \"production\", \"SECRET_KEY\": \"\"}]:\n    try:\n        load(env)\n        stopped = False\n    except RuntimeError:\n        stopped = True\n    assert stopped, \"load(\" + repr(env) + \") should raise a RuntimeError.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d20-step-config",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 20: Settings and a Dockerfile",
+    "prompt": "ClientDesk gets ready to travel.\n\n1. Complete `config.py`. `load_config(env)` returns a dictionary with:\n   - `DATABASE`: the value of `DATABASE`, or `desk.db`\n   - `SECRET_KEY`: the value of `SECRET_KEY`. If it is missing, raise a `RuntimeError` in production, and otherwise use `dev-only`.\n   - `SESSION_COOKIE_SAMESITE`: always `Lax`\n   - `SESSION_COOKIE_SECURE`: `True` only in production\n\n   Production means that `APP_ENV` is `production`.\n2. In `app.py`, replace the three lines with settings by `app.config.update(load_config(os.environ))`.\n3. Complete the `Dockerfile`. It should use `python:3.12-slim`, install the packages before it copies the code, run as the user `desk` and not as the administrator, and start `gunicorn` for `app:app` on port 8000.",
+    "hints": [
+      "Write `production = env.get(\"APP_ENV\") == \"production\"` first, because you need it twice.",
+      "`app.py` needs `import os` and `from config import load_config`.",
+      "This line makes the user: `RUN useradd desk && mkdir /data && chown desk /data`."
+    ],
+    "explanation": "The same image now runs everywhere, and only the environment is different. If somebody breaks into the program, the user `desk` can do much less than the administrator. `SESSION_COOKIE_SECURE` sends the cookie only over HTTPS.",
+    "learn": "Every setting has one place, and secrets come from outside.",
+    "project": "clientdesk",
+    "step": 20,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The settings for your own computer",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from config import load_config\ngot = load_config({})\nwant = {\"DATABASE\": \"desk.db\", \"SECRET_KEY\": \"dev-only\", \"SESSION_COOKIE_SAMESITE\": \"Lax\", \"SESSION_COOKIE_SECURE\": False}\nassert got == want, \"load_config({}) gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The settings for production",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from config import load_config\ngot = load_config({\"APP_ENV\": \"production\", \"SECRET_KEY\": \"k1\", \"DATABASE\": \"/data/desk.db\"})\nassert got == {\"DATABASE\": \"/data/desk.db\", \"SECRET_KEY\": \"k1\", \"SESSION_COOKIE_SAMESITE\": \"Lax\", \"SESSION_COOKIE_SECURE\": True}, \"The production settings were \" + repr(got)\ntry:\n    load_config({\"APP_ENV\": \"production\"})\n    stopped = False\nexcept RuntimeError:\n    stopped = True\nassert stopped, \"In production, a missing SECRET_KEY should raise a RuntimeError.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The app uses the settings",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.config[\"SECRET_KEY\"] == \"dev-only\", \"app.py should use load_config. The key is \" + repr(app.config[\"SECRET_KEY\"])\nassert \"change-me\" not in open(\"app.py\").read(), \"Remove the old key from app.py.\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "The Dockerfile has the right order",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "lines = [\" \".join(l.split()) for l in open(\"Dockerfile\") if l.strip() and not l.strip().startswith(\"#\")]\ndef at(start, word=\"\"):\n    for i, l in enumerate(lines):\n        if l.upper().startswith(start) and word in l:\n            return i\n    raise AssertionError(\"The Dockerfile has no line \" + start + \" with \" + (word or \"a value\") + \".\")\nassert at(\"FROM\", \"python:\") == 0, \"The first line should be FROM python:3.12-slim.\"\nassert at(\"COPY\", \"requirements.txt\") < at(\"RUN\", \"pip install\") < at(\"COPY\", \". .\"), \"Copy requirements.txt, run pip install, and then copy the code.\"\nassert at(\"USER\", \"desk\") < at(\"CMD\", \"gunicorn\"), \"Switch to the user desk before you start gunicorn.\"\nassert \"app:app\" in lines[at(\"CMD\", \"gunicorn\")] and \"8000\" in lines[at(\"CMD\", \"gunicorn\")], \"gunicorn should start app:app on port 8000.\"\nassert not any(\"SECRET\" in l for l in lines), \"Never put a secret into the Dockerfile.\"\n"
+      }
+    ],
+    "files": {
+      "config.py": "\"\"\"All settings come from the environment.\"\"\"\n\n\ndef load_config(env):\n    return {\"DATABASE\": \"desk.db\"}\n",
+      "requirements.txt": "flask==3.1.3\ngunicorn==23.0.0\n",
+      "Dockerfile": "FROM python:3.12-slim\nWORKDIR /app\n# 1. Copy the list of packages, and install them.\n# 2. Copy the code.\n# 3. Make the user desk and the folder /data, and switch to this user.\n# 4. Start gunicorn.\n"
+    }
+  },
+  {
+    "id": "d20-linux-tour",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: a Linux computer in a box",
+    "prompt": "With Docker, you get a fresh Linux computer in seconds. You cannot break anything there.",
+    "hints": [
+      "`tail -n 5 app.log` shows five lines.",
+      "Search for a space and 500 at the end, such as `grep \" 500\"`.",
+      "`--rm` removes the container when you leave it."
+    ],
+    "explanation": "200 divided by 9 is 22 without the rest, so 22 lines have the code 500. The folder is gone, because each `docker run` makes a new container from the unchanged image. This is good for clean tests, and it is the reason why data needs a volume.",
+    "instructions": "Docker Desktop must be running. Then type `docker run -it --rm ubuntu bash`.\n\n1. Find out who you are, where you are, and which files are in `/`.\n2. Type these two lines to make a log file:\n\n   ```text\n   mkdir /tmp/work && cd /tmp/work\n   for i in $(seq 1 200); do echo \"GET /page$i $((i % 9 == 0 ? 500 : 200))\"; done > app.log\n   ```\n3. Show the last 5 lines of the file.\n4. How many lines have the code 500? Use `grep`, a pipe and `wc -l`.\n5. Make a file `secret.txt`, give it the permissions 600, and check them with `ls -l`.\n6. Type `exit`, and start the container again. Is `/tmp/work` still there? Explain it.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The commands and answers of the steps 1, 3, 4, 5 and 6."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The number of lines with 500 is 22",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "`ls -l` shows `-rw-------` for the secret file",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The answer to step 6 says that a new container starts fresh from the image",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The commands use a pipe",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d20-build-and-run",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Pack ClientDesk",
+    "prompt": "Build the image, run it, and prove that the data survives.",
+    "hints": [
+      "If port 8000 is busy, use `-p 8001:8000` and open port 8001.",
+      "For step 9, leave out `--env-file .env`.",
+      "`python -c \"import secrets; print(secrets.token_hex(32))\"` makes a good key."
+    ],
+    "explanation": "The volume `desk-data` lives longer than any container. In step 9, the clear message at the start saves you hours of searching. This one image can now go to the server of the client.",
+    "instructions": "1. Copy `config.py`, `requirements.txt` and `Dockerfile` into your folder `clientdesk`.\n2. Make a file `.dockerignore` with the lines `.venv`, `.git`, `.env` and `*.db`.\n3. Make a file `.env` with `SECRET_KEY=` and a long random text, and `DATABASE=/data/desk.db`. Add `.env` to `.gitignore`.\n4. Build the image: `docker build -t clientdesk .`\n5. Run it: `docker run --name desk -p 8000:8000 -v desk-data:/data --env-file .env clientdesk`\n6. Open `http://localhost:8000`, and write a ticket.\n7. Stop it with Ctrl+C, remove it with `docker rm desk`, and run it again. Is the ticket still there?\n8. Change one text in a template, and build again. Which steps does Docker take from the cache?\n9. Run it with `-e APP_ENV=production` and without the key. What happens? Then commit your work, but not the file `.env`.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The answers to the steps 7, 8 and 9, and the output of `git status`."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The ticket is still there after a new container",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The step with pip install is marked as CACHED",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "Without the key, the program stops with SECRET_KEY is not set",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The file `.env` is not in Git",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d20-fix-compare-env",
+    "type": "debugging",
+    "version": 1,
+    "title": "Mix it: what is missing on the server?",
+    "prompt": "The program works on your computer but not at the client. `check_env(example, env)` should compare the names in the file `.env.example` with the environment. It returns a sorted list of the missing or empty names. Now it also reports comments and empty lines, and it does not see empty values. Repair it.",
+    "hints": [
+      "Skip empty lines and lines that begin with `#`.",
+      "`env.get(name)` is false for a missing name and for an empty text."
+    ],
+    "explanation": "A file `.env.example` with all names and without real values belongs into Git. It tells the next person which settings the program needs. This small check saves a long phone call.",
+    "language": "python",
+    "starter_code": "def check_env(example, env):\n    missing = []\n    for line in example.splitlines():\n        name = line.split(\"=\")[0]\n        if name not in env:\n            missing.append(name)\n    return missing\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Missing and empty names are found",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "example = \"# Settings of ClientDesk\\nSECRET_KEY=\\n\\nDATABASE=desk.db\\nAPP_ENV=production\\nSMS_KEY=\"\nenv = {\"DATABASE\": \"/data/desk.db\", \"APP_ENV\": \"\"}\ngot = check_env(example, env)\nassert got == ['APP_ENV', 'SECRET_KEY', 'SMS_KEY'], \"check_env(example, env) should be ['APP_ENV', 'SECRET_KEY', 'SMS_KEY'], but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "check_env(\"A=1\", {\"A\": \"2\"}) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_env(\"A=1\", {\"A\": \"2\"})\nassert got == [], 'check_env(\"A=1\", {\"A\": \"2\"}) should be [], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "check_env(\"# only a comment\", {}) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_env(\"# only a comment\", {})\nassert got == [], 'check_env(\"# only a comment\", {}) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d20-q-lost-data",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "The data is gone",
+    "prompt": "After an update, all notes of a clinic app are gone. The team removed the old container and started a new one. What was missing?",
+    "hints": [
+      "Where did the database live?",
+      "What happens to files in a container that is removed?"
+    ],
+    "explanation": "Everything that must survive belongs into a volume or into a separate database server. A backup is still needed as well.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A second image",
+        "explanation": "Images do not hold the data of the users."
+      },
+      {
+        "id": "b",
+        "text": "The line WORKDIR",
+        "explanation": "This line only sets a folder."
+      },
+      {
+        "id": "c",
+        "text": "A volume for the database",
+        "explanation": "The database lived inside of the old container."
+      },
+      {
+        "id": "d",
+        "text": "A faster server",
+        "explanation": "The speed has nothing to do with it."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d20-q-docker-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "Think of a recipe, a frozen meal and a warm meal.",
+      "One of them stays when everything else is removed."
+    ],
+    "explanation": "You write a Dockerfile, build an image, and run a container with a volume.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Image"
+      },
+      {
+        "id": "l2",
+        "text": "Container"
+      },
+      {
+        "id": "l3",
+        "text": "Volume"
+      },
+      {
+        "id": "l4",
+        "text": "Dockerfile"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "The recipe for the package"
+      },
+      {
+        "id": "r2",
+        "text": "A running copy of the package"
+      },
+      {
+        "id": "r1",
+        "text": "The finished package"
+      },
+      {
+        "id": "r3",
+        "text": "The place for data that must survive"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d20-q-predict-env",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the settings",
+    "prompt": "What does this program print?",
+    "hints": [
+      "All values are texts.",
+      "Only an empty text counts as false."
+    ],
+    "explanation": "The text `0` is not empty, so `bool` gives `True`. The text `80` times 2 gives `8080`. The missing value becomes 2, and then 3.",
+    "language": "python",
+    "code": "env = {\"DEBUG\": \"0\", \"PORT\": \"80\"}\nprint(bool(env[\"DEBUG\"]))\nprint(env[\"PORT\"] * 2)\nprint(int(env.get(\"WORKERS\", \"2\")) + 1)\n",
+    "expected_output": "True\n8080\n3"
+  },
+  {
+    "id": "d20-q-order-docker",
+    "type": "ordering",
+    "version": 1,
+    "title": "From code to a running program",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "You can only test what you have built.",
+      "Test before you send."
+    ],
+    "explanation": "You test exactly the package that you send. The settings come only at the start, so the same image fits every client.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "Copy the image to the server"
+      },
+      {
+        "id": "i3",
+        "text": "Test a container on your own computer"
+      },
+      {
+        "id": "i2",
+        "text": "Build the image"
+      },
+      {
+        "id": "i1",
+        "text": "Write the Dockerfile"
+      },
+      {
+        "id": "i5",
+        "text": "Start the container with a volume and the settings"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d20-q-modes",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Files with open doors",
+    "prompt": "Write `too_open(files)`. It gets a dictionary with file names and modes such as `{\"key.txt\": \"644\"}`. Return a sorted list of all files that other people (the last digit) can write, and all files with `key` or `.env` in the name that other people can read or write.",
+    "hints": [
+      "Only the last digit is for other people.",
+      "Read is 4, and write is 2."
+    ],
+    "explanation": "A normal file may be readable, but a secret may not. Such a small check can run on every server each night.",
+    "language": "python",
+    "starter_code": "def too_open(files):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "too_open({\"key.txt\": \"644\", \"app.py\": \"644\", \"notes.txt\": \"777\", \".env\": \"600\"}) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = too_open({\"key.txt\": \"644\", \"app.py\": \"644\", \"notes.txt\": \"777\", \".env\": \"600\"})\nassert got == ['key.txt', 'notes.txt'], 'too_open({\"key.txt\": \"644\", \"app.py\": \"644\", \"notes.txt\": \"777\", \".env\": \"600\"}) should be [\\'key.txt\\', \\'notes.txt\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "too_open({\"a.txt\": \"646\", \"b.txt\": \"645\", \"key2\": \"640\"}) gives ['a.txt']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = too_open({\"a.txt\": \"646\", \"b.txt\": \"645\", \"key2\": \"640\"})\nassert got == ['a.txt'], 'too_open({\"a.txt\": \"646\", \"b.txt\": \"645\", \"key2\": \"640\"}) should be [\\'a.txt\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "too_open({}) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = too_open({})\nassert got == [], 'too_open({}) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d20-q-fix-docker",
+    "type": "debugging",
+    "version": 1,
+    "title": "Repair the recipe",
+    "prompt": "`problems(text)` checks a Dockerfile. It should return a list with these texts, in this order, when they are true:\n\n- `a secret is in the image` when a line contains `SECRET` or `PASSWORD`\n- `copy the code after pip install` when `COPY . .` stands before `pip install`\n- `runs as administrator` when no line begins with `USER`\n\nNow the second check is always wrong. Repair the function.",
+    "hints": [
+      "`text.index(\"COPY . .\")` gives the position of the text.",
+      "The third check looks for a line that is exactly `USER`. What does a real line look like?"
+    ],
+    "explanation": "The order is a question of positions, so compare them. `any` is true when at least one line fits.",
+    "language": "python",
+    "starter_code": "def problems(text):\n    lines = text.splitlines()\n    result = []\n    if \"SECRET\" in text or \"PASSWORD\" in text:\n        result.append(\"a secret is in the image\")\n    if \"COPY . .\" in text and \"pip install\" in text:\n        result.append(\"copy the code after pip install\")\n    if \"USER\" not in lines:\n        result.append(\"runs as administrator\")\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A bad recipe",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = \"FROM python:3.12-slim\\nCOPY . .\\nRUN pip install -r requirements.txt\\nENV SECRET_KEY=abc\"\ngot = problems(text)\nassert got == ['a secret is in the image', 'copy the code after pip install', 'runs as administrator'], \"problems(text) should be ['a secret is in the image', 'copy the code after pip install', 'runs as administrator'], but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A good recipe",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = \"FROM python:3.12-slim\\nCOPY requirements.txt .\\nRUN pip install -r requirements.txt\\nCOPY . .\\nUSER app\"\ngot = problems(text)\nassert got == [], 'problems(text) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d20-q-container-clinic",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Pack the app of a clinic",
+    "prompt": "Write the Dockerfile and the run command for a clinic app. It has `main.py` with the Flask object `web`, a `requirements.txt` with gunicorn, and a database in the folder `/data`.",
+    "hints": [
+      "The part before the colon is the file, and the part after it is the Flask object.",
+      "`-p 8080:8000` connects port 8080 of the computer with port 8000 of the container."
+    ],
+    "explanation": "The start command is `gunicorn -b 0.0.0.0:8000 main:web`. A good run command is `docker run -p 8080:8000 -v clinic-data:/data --env-file .env clinic`. Medical data is very private, so the volume also needs a safe backup.",
+    "instructions": "1. Write the complete Dockerfile.\n2. Write the command that builds the image `clinic`.\n3. Write the command that runs it on port 8080, with a volume and a file with settings.\n4. Which three files or folders belong into `.dockerignore`?\n5. If Docker is ready on your computer, test your recipe with a tiny `main.py`.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The Dockerfile, both commands and the three names."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The packages are installed before the code is copied",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The program starts with `main:web` and does not run as the administrator",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The run command has a port, a volume for /data and --env-file",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "Secrets, the virtual environment and .git are ignored",
+        "points": 1
+      }
+    ]
+  }
+]

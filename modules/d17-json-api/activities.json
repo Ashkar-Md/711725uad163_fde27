@@ -1,0 +1,629 @@
+[
+  {
+    "id": "d17-page-or-api",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "A page or an API?",
+    "prompt": "The accounts program should read all closed tickets every night. What do you offer?",
+    "hints": [
+      "Who reads the answer, a person or a program?",
+      "What happens when you change your tables?"
+    ],
+    "explanation": "An API is a clear border between two systems. Behind it, you can change the page and the tables, and the other side does not notice.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`GET /api/tickets?status=done`, which returns JSON",
+        "explanation": "It is made for programs and stays the same."
+      },
+      {
+        "id": "b",
+        "text": "The address of the web page, because all data is already there",
+        "explanation": "The program would break with each new design."
+      },
+      {
+        "id": "c",
+        "text": "A login to your database",
+        "explanation": "Then their program depends on your tables, and it could change them."
+      },
+      {
+        "id": "d",
+        "text": "A person who sends a file every night",
+        "explanation": "People forget, and they have holidays."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d17-predict-json",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the answers",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`get_json()` turns the answer into a dictionary.",
+      "Book 9 does not exist."
+    ],
+    "explanation": "The first answer is a dictionary with the title Poems. The second one has the status 404 and a small dictionary with the error.",
+    "language": "python",
+    "code": "from flask import Flask, request\n\napp = Flask(__name__)\nBOOKS = {1: \"Atlas\", 2: \"Poems\"}\n\n@app.get(\"/api/books/<int:id>\")\ndef book(id):\n    if id not in BOOKS:\n        return {\"error\": \"not found\"}, 404\n    return {\"id\": id, \"title\": BOOKS[id]}\n\nc = app.test_client()\nprint(c.get(\"/api/books/2\").get_json()[\"title\"])\nr = c.get(\"/api/books/9\")\nprint(r.status_code, r.get_json()[\"error\"])\n",
+    "expected_output": "Poems\n404 not found"
+  },
+  {
+    "id": "d17-choose-method",
+    "type": "matching",
+    "version": 1,
+    "title": "Which request?",
+    "prompt": "Match each wish with its request.",
+    "hints": [
+      "Reading uses GET.",
+      "Changing a part uses PATCH."
+    ],
+    "explanation": "The path names the thing, and the method says what happens. You never need a verb in the path.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Show all open tickets"
+      },
+      {
+        "id": "l2",
+        "text": "Write a new ticket"
+      },
+      {
+        "id": "l3",
+        "text": "Set ticket 7 to done"
+      },
+      {
+        "id": "l4",
+        "text": "Show ticket 7"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "PATCH /api/tickets/7"
+      },
+      {
+        "id": "r1",
+        "text": "GET /api/tickets?status=open"
+      },
+      {
+        "id": "r2",
+        "text": "POST /api/tickets"
+      },
+      {
+        "id": "r4",
+        "text": "GET /api/tickets/7"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d17-validate-ticket",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Check the data once",
+    "prompt": "Write `problems(data)`. It gets the JSON body and returns a dictionary with one message for each wrong field. An empty dictionary means that everything is fine.\n\n- `title` must be a text that is not empty: `title is required`\n- `hours` may be missing. If it is there, it must be an integer of 0 or more: `hours must be a whole number, 0 or more`\n- If the body is not a dictionary, return `{\"body\": \"send a JSON object\"}`\n\nIn Python, `True` also counts as an integer. Your function should refuse it.",
+    "hints": [
+      "`isinstance(title, str)` is true only for texts.",
+      "`type(hours) is int` is false for `True`.",
+      "Collect all problems, and do not stop at the first one."
+    ],
+    "explanation": "JSON has types, so you can check them. The function returns all problems together, so the other developer does not have to try again for each field.",
+    "language": "python",
+    "starter_code": "def problems(data):\n    result = {}\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "problems({\"title\": \"Tap\", \"hours\": 3}) gives {}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problems({\"title\": \"Tap\", \"hours\": 3})\nassert got == {}, 'problems({\"title\": \"Tap\", \"hours\": 3}) should be {}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "problems({\"title\": \"Tap\"}) gives {}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problems({\"title\": \"Tap\"})\nassert got == {}, 'problems({\"title\": \"Tap\"}) should be {}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "problems({\"title\": 5, \"hours\": -1}) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problems({\"title\": 5, \"hours\": -1})\nassert got == {'title': 'title is required', 'hours': 'hours must be a whole number, 0 or more'}, 'problems({\"title\": 5, \"hours\": -1}) should be {\\'title\\': \\'title is required\\', \\'hours\\': \\'hours must be a whole number, 0 or more\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "problems({\"title\": \" \", \"hours\": \"3\"}) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problems({\"title\": \" \", \"hours\": \"3\"})\nassert got == {'title': 'title is required', 'hours': 'hours must be a whole number, 0 or more'}, 'problems({\"title\": \" \", \"hours\": \"3\"}) should be {\\'title\\': \\'title is required\\', \\'hours\\': \\'hours must be a whole number, 0 or more\\'}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "problems([1, 2]) gives {'body': 'send a JSON object'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problems([1, 2])\nassert got == {'body': 'send a JSON object'}, \"problems([1, 2]) should be {'body': 'send a JSON object'}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t6",
+        "name": "problems({\"title\": \"Tap\", \"hours\": True}) gives {'hours': 'hours must be a whole number, 0 or more'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problems({\"title\": \"Tap\", \"hours\": True})\nassert got == {'hours': 'hours must be a whole number, 0 or more'}, 'problems({\"title\": \"Tap\", \"hours\": True}) should be {\\'hours\\': \\'hours must be a whole number, 0 or more\\'}, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d17-fix-crash-500",
+    "type": "debugging",
+    "version": 1,
+    "title": "One request brings the server down",
+    "prompt": "The route crashes with 500 when the body is not JSON or when `price` is missing. It should answer with 400 and an `error`. A good request gets 201. Repair it.",
+    "hints": [
+      "`request.get_json(silent=True)` gives `None` for a body that is not JSON.",
+      "Check the type before you use the value."
+    ],
+    "explanation": "A 500 says \"we have a problem\", but here the client sent something wrong. Something new was made, so the good answer is 201.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.post(\"/api/items\")\ndef add():\n    data = request.get_json()\n    price = int(data[\"price\"])\n    return {\"price\": price}, 200\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A good request",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/api/items\", json={\"price\": 40})\nassert (r.status_code, r.get_json()) == (201, {\"price\": 40}), \"A good request gave \" + str(r.status_code)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Bad requests get 400 and a message",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor r in [c.post(\"/api/items\", json={}), c.post(\"/api/items\", json={\"price\": \"many\"}), c.post(\"/api/items\", data=\"oops\"), c.post(\"/api/items\", json=[1])]:\n    assert r.status_code == 400, \"A bad request gave \" + str(r.status_code) + \", but it should give 400.\"\n    assert \"error\" in (r.get_json(silent=True) or {}), \"The answer should be JSON with the key error.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d17-step-api",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 17: The API of ClientDesk",
+    "prompt": "Other programs now get access. A **blueprint** is a group of routes in its own file. Complete the new file `api.py`:\n\n1. `GET /api/tickets` returns a JSON list. With `?status=open`, it returns only these tickets.\n2. `POST /api/tickets` takes `title` and `hostel`, and `hours` if it is there. It returns 201 and the new ticket. If something is wrong, it returns 400 and `{\"error\": …}` with a helpful text that names the field.\n3. `PATCH /api/tickets/<id>` accepts only `{\"status\": \"done\"}`. It closes the ticket and returns it. An unknown ticket gives 404, and any other body gives 400.\n\nThen add two lines to `app.py`: import `api` from `api`, and call `app.register_blueprint(api)`.",
+    "hints": [
+      "Write one function that returns the text of the first problem, or `None`.",
+      "`request.args.get(\"status\")` gives `None` when there is no filter, and `get_tickets` accepts this.",
+      "`close_ticket` returns `False` when the ticket does not exist."
+    ],
+    "explanation": "The page and the API use the same functions of `db.py`, so they can never disagree. The rules for a ticket stand in one function. If a new field comes, you change one place.",
+    "learn": "A blueprint has its own routes. The app takes them in with `register_blueprint`.",
+    "project": "clientdesk",
+    "step": 17,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Make a ticket and read it again",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"DATABASE\"] = \"test17a.db\"\nc = app.test_client()\nr = c.post(\"/api/tickets\", json={\"title\": \" Tap \", \"hostel\": \"Lotus\", \"hours\": 3})\nassert r.status_code == 201, \"POST /api/tickets gave \" + str(r.status_code)\nassert r.get_json() == {\"id\": 1, \"title\": \"Tap\", \"hostel\": \"Lotus\", \"hours\": 3, \"status\": \"open\"}, \"The new ticket was \" + repr(r.get_json())\nassert c.get(\"/api/tickets\").get_json() == [r.get_json()], \"GET /api/tickets gave \" + repr(c.get(\"/api/tickets\").get_json())\nassert c.post(\"/api/tickets\", json={\"title\": \"Fan\", \"hostel\": \"Lily\"}).status_code == 201, \"The hours may be missing.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Wrong data gets 400 and names the field",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"DATABASE\"] = \"test17b.db\"\nc = app.test_client()\nfor body, word in [({\"hostel\": \"Lotus\"}, \"title\"), ({\"title\": \"Tap\"}, \"hostel\"), ({\"title\": \"Tap\", \"hostel\": \"Lily\", \"hours\": -1}, \"hours\"), ({\"title\": \"Tap\", \"hostel\": \"Lily\", \"hours\": \"3\"}, \"hours\")]:\n    r = c.post(\"/api/tickets\", json=body)\n    assert r.status_code == 400, repr(body) + \" should give 400, but it gave \" + str(r.status_code)\n    assert word in r.get_json()[\"error\"], \"The error for \" + repr(body) + \" should name the field \" + word + \".\"\nassert c.post(\"/api/tickets\", data=\"oops\").status_code == 400, \"A body that is not JSON should give 400.\"\nassert c.get(\"/api/tickets\").get_json() == [], \"Wrong data must not be saved.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Close a ticket and filter the list",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"DATABASE\"] = \"test17c.db\"\nc = app.test_client()\nfor title in [\"Tap\", \"Fan\"]:\n    c.post(\"/api/tickets\", json={\"title\": title, \"hostel\": \"Lotus\"})\nr = c.patch(\"/api/tickets/1\", json={\"status\": \"done\"})\nassert r.status_code == 200 and r.get_json()[\"status\"] == \"done\", \"PATCH should return the closed ticket.\"\nassert [t[\"id\"] for t in c.get(\"/api/tickets?status=open\").get_json()] == [2], \"The filter status=open should give only ticket 2.\"\nassert c.patch(\"/api/tickets/9\", json={\"status\": \"done\"}).status_code == 404, \"An unknown ticket should give 404.\"\nassert c.patch(\"/api/tickets/2\", json={\"status\": \"lost\"}).status_code == 400, \"An unknown status should give 400.\"\n"
+      }
+    ],
+    "files": {
+      "api.py": "\"\"\"The JSON API for other programs.\"\"\"\nfrom flask import Blueprint, request\n\nfrom db import add_ticket, close_ticket, get_tickets\nfrom desk import desk\n\napi = Blueprint(\"api\", __name__, url_prefix=\"/api\")\n\n\ndef find(id):\n    for ticket in get_tickets(desk()):\n        if ticket[\"id\"] == id:\n            return ticket\n    return None\n\n\n# The prefix /api is added for you, so this route is /api/tickets.\n@api.get(\"/tickets\")\ndef list_tickets():\n    return []\n"
+    }
+  },
+  {
+    "id": "d17-paginate",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The list in pages",
+    "prompt": "Write the route `GET /api/numbers`. The list `DATA` has 25 numbers. The query string has `page` (1 if it is missing) and `size` (10 if it is missing).\n\nReturn a dictionary with `items`, `page` and `next`. The value of `next` is the number of the next page, or `None` on the last page.\n\nBoth values must be whole numbers from 1 on, and `size` may be at most 50. Otherwise the answer is 400 with an `error`.",
+    "hints": [
+      "Page 1 begins at position 0, and page 2 begins at position `size`.",
+      "A slice `DATA[start:end]` never fails, even when the end is too large.",
+      "There is a next page only when `end` is smaller than the length of the list."
+    ],
+    "explanation": "The most common mistake is at the border: a list that fits exactly must not promise an empty next page. The limit of 50 protects the server from one very greedy request.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\nDATA = list(range(1, 26))\n\n@app.get(\"/api/numbers\")\ndef numbers():\n    return {\"items\": DATA, \"page\": 1, \"next\": None}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The first page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/api/numbers')\nassert r.get_json() == {'items': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'page': 1, 'next': 2}, \"GET /api/numbers gave \" + repr(r.get_json())\n"
+      },
+      {
+        "id": "t2",
+        "name": "The last page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/api/numbers?page=3')\nassert r.get_json() == {'items': [21, 22, 23, 24, 25], 'page': 3, 'next': None}, \"GET /api/numbers?page=3 gave \" + repr(r.get_json())\n"
+      },
+      {
+        "id": "t3",
+        "name": "Pages that fit exactly",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/api/numbers?size=5&page=5')\nassert r.get_json() == {'items': [21, 22, 23, 24, 25], 'page': 5, 'next': None}, \"GET /api/numbers?size=5&page=5 gave \" + repr(r.get_json())\n"
+      },
+      {
+        "id": "t4",
+        "name": "Wrong values",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor q in [\"page=0\", \"page=x\", \"size=0\", \"size=1000\"]:\n    assert c.get(\"/api/numbers?\" + q).status_code == 400, q + \" should give 400.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d17-write-api-doc",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: documentation for the other team",
+    "prompt": "Write the page that the accounts office gets. They have never seen your code.",
+    "hints": [
+      "Begin with the example. Many developers read only this part.",
+      "Which questions would you have if you did not know the code?"
+    ],
+    "explanation": "Good documentation answers the questions before anybody asks them. If your partner had to ask something, the text was missing it. Test the examples yourself, because a wrong example is worse than none.",
+    "instructions": "Write the documentation for `GET /api/tickets` and `POST /api/tickets`. For each address, give:\n\n1. One sentence that says what it does.\n2. A table with the fields or the query values: name, type, needed or not, and what is allowed.\n3. One complete example with `curl` that can be copied.\n4. The answer of this example.\n5. A table with the possible status codes, and what the other side should do.\n\nAt the end, add one sentence about changes: what do you promise?\n\nThen give the text to another student. This student must write a correct request **only** with your text.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The documentation, and what the other student had to ask."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "Both addresses have an example and its answer",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "All fields have a type, and it is clear which ones are needed",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The errors 400 say what the other side should repair",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "There is a promise about changes",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "Another person tried it, and the questions led to a better text",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d17-discuss-change",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: a change that breaks things",
+    "prompt": "Your colleague wants to rename the field `hours` to `age`, because it is shorter. The accounts office uses the API every night.",
+    "hints": [
+      "Can the API send both fields for some weeks?",
+      "How do you find out who still uses the old field?"
+    ],
+    "explanation": "The safe way is: add the new field, tell everybody and wait, and then remove the old field. For a shorter name, this work is probably not worth it. An engineer who says this kindly saves two teams a week.",
+    "instructions": "1. What happens in the accounts office tonight if you rename the field now?\n2. Describe a safe way in three steps, with a time for each step.\n3. Write the message to the accounts office, with at most 80 words.\n4. Is the new name worth the work? Give your honest opinion to your colleague in two sentences.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The answers to the four questions."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The answer says that the program of the accounts office fails or gets empty values",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "Both fields exist at the same time for a while",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The message says what changes, until when, and what they must do",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The opinion compares the benefit with the cost",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d17-q-status",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "The right answer",
+    "prompt": "A program sends a new customer without a name. What does a good API answer?",
+    "hints": [
+      "Whose mistake is it?",
+      "Does the text say what to repair?"
+    ],
+    "explanation": "The code tells the program what kind of answer it is, and the text tells the developer what to repair.",
+    "options": [
+      {
+        "id": "a",
+        "text": "500 and an empty body",
+        "explanation": "The server is fine. The request was wrong."
+      },
+      {
+        "id": "b",
+        "text": "200 and `{\"ok\": false}`",
+        "explanation": "The code says success, but nothing was saved."
+      },
+      {
+        "id": "c",
+        "text": "400 and `{\"error\": \"name is required\"}`",
+        "explanation": "The code and the text both help."
+      },
+      {
+        "id": "d",
+        "text": "404 and `{\"error\": \"error\"}`",
+        "explanation": "The address exists, and the text says nothing."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d17-q-predict-page",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the page",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Page 3 begins after two full pages.",
+      "A slice stops at the end of the list."
+    ],
+    "explanation": "Two pages with 2 items end before position 4. Only `e` is left, and there is no next page.",
+    "language": "python",
+    "code": "data = [\"a\", \"b\", \"c\", \"d\", \"e\"]\npage, size = 3, 2\nstart = (page - 1) * size\nprint(data[start:start + size])\nprint(start + size < len(data))\n",
+    "expected_output": "['e']\nFalse"
+  },
+  {
+    "id": "d17-q-order-field",
+    "type": "ordering",
+    "version": 1,
+    "title": "Rename a field safely",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "The first step must not break anything.",
+      "Do not remove anything while somebody still uses it."
+    ],
+    "explanation": "Adding is safe, and removing is dangerous. The log tells you whether everybody has moved.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "Check the log for users of the old field"
+      },
+      {
+        "id": "i1",
+        "text": "Add the new field next to the old one"
+      },
+      {
+        "id": "i2",
+        "text": "Tell all users about the change and the date"
+      },
+      {
+        "id": "i4",
+        "text": "Remove the old field"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4"
+    ]
+  },
+  {
+    "id": "d17-q-fill-api",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the route",
+    "prompt": "The route makes a new book. Fill in the gaps.",
+    "hints": [
+      "The first gap is a method in small letters.",
+      "The last gap is the code for something new."
+    ],
+    "explanation": "The four parts are the method, the body, the check and the answer.",
+    "template": "@app.{{verb}}(\"/api/books\")\ndef add_book():\n    data = request.{{read}}(silent=True)\n    if not isinstance(data, {{kind}}):\n        return {\"error\": \"send a JSON object\"}, 400\n    return save(data), {{code}}",
+    "blanks": [
+      {
+        "id": "verb",
+        "accepted": [
+          "post"
+        ],
+        "case_sensitive": true,
+        "explanation": "Something new is made."
+      },
+      {
+        "id": "read",
+        "accepted": [
+          "get_json"
+        ],
+        "case_sensitive": true,
+        "explanation": "It reads the JSON body."
+      },
+      {
+        "id": "kind",
+        "accepted": [
+          "dict"
+        ],
+        "case_sensitive": true,
+        "explanation": "A JSON object becomes a dictionary."
+      },
+      {
+        "id": "code",
+        "accepted": [
+          "201"
+        ],
+        "case_sensitive": true,
+        "explanation": "Something new was made."
+      }
+    ]
+  },
+  {
+    "id": "d17-q-fix-shop-api",
+    "type": "debugging",
+    "version": 1,
+    "title": "Repair the shop API",
+    "prompt": "`GET /api/items/<id>` answers 200 with `null` text for unknown items, and a price is sent as a string. An unknown item should give 404 with an `error`, and the price should be a number. Repair it.",
+    "hints": [
+      "The code 200 tells the other program that everything is fine.",
+      "Use `int` for the price."
+    ],
+    "explanation": "Programs look at the status code first. The right type saves every user of the API a conversion.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\nITEMS = {1: (\"Lamp\", \"450\"), 2: (\"Chair\", \"900\")}\n\n@app.get(\"/api/items/<int:id>\")\ndef item(id):\n    if id not in ITEMS:\n        return \"null\"\n    name, price = ITEMS[id]\n    return {\"id\": id, \"name\": name, \"price\": price}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A known item",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = app.test_client().get(\"/api/items/1\").get_json()\nassert got == {\"id\": 1, \"name\": \"Lamp\", \"price\": 450}, \"The item was \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "An unknown item",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/api/items/9\")\nassert r.status_code == 404, \"An unknown item gave \" + str(r.status_code)\nassert \"error\" in (r.get_json(silent=True) or {}), \"Send JSON with the key error.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d17-q-loans-api",
+    "type": "code-editor",
+    "version": 1,
+    "title": "An API for loans",
+    "prompt": "Write two routes for a library:\n\n- `POST /api/loans` takes `{\"book\": \"Atlas\"}`. The book must be in `BOOKS`, otherwise the answer is 404. If the book is already in `LOANS`, the answer is 409. Otherwise append it to `LOANS`, and answer 201 with `{\"book\": \"Atlas\"}`.\n- `GET /api/loans` returns `{\"loans\": [...]}`.\n\nAll errors are JSON with the key `error`. A body without a book gives 400.",
+    "hints": [
+      "Check in this order: 400, 404, 409.",
+      "The code 409 means that the request does not fit the present state."
+    ],
+    "explanation": "Each code tells the other program something different: repair the request, choose another book, or try later.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\nBOOKS = [\"Atlas\", \"Poems\"]\nLOANS = []\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Lend a book",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nr = c.post(\"/api/loans\", json={\"book\": \"Atlas\"})\nassert (r.status_code, r.get_json()) == (201, {\"book\": \"Atlas\"}), \"The loan gave \" + str(r.status_code)\nassert c.get(\"/api/loans\").get_json() == {\"loans\": [\"Atlas\"]}, \"The list was \" + repr(c.get(\"/api/loans\").get_json())\n"
+      },
+      {
+        "id": "t2",
+        "name": "All errors",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/api/loans\", json={\"book\": \"Atlas\"})\nfor body, code in [({\"book\": \"Atlas\"}, 409), ({\"book\": \"Maps\"}, 404), ({}, 400)]:\n    r = c.post(\"/api/loans\", json=body)\n    assert r.status_code == code, repr(body) + \" gave \" + str(r.status_code) + \", and not \" + str(code)\n    assert \"error\" in (r.get_json(silent=True) or {}), \"Each error needs the key error.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d17-q-stats-api",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Numbers for a chart",
+    "prompt": "Write `GET /api/stats`. It returns one dictionary with `total`, the number of visits, and `by_day`, a dictionary with the number of visits for each day. With `?day=Mon`, it counts only this day. A day without visits gives 0 and an empty dictionary.",
+    "hints": [
+      "Count with a dictionary, as you did on day 5.",
+      "Without a filter, `request.args.get(\"day\")` is `None`."
+    ],
+    "explanation": "The API sends numbers, and the other program can draw any chart from them. An empty result is a normal answer with the status 200.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\nVISITS = [\"Mon\", \"Tue\", \"Mon\", \"Sat\"]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "All days",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = app.test_client().get('/api/stats').get_json()\nassert got == {'total': 4, 'by_day': {'Mon': 2, 'Tue': 1, 'Sat': 1}}, \"GET /api/stats gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "One day",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = app.test_client().get('/api/stats?day=Mon').get_json()\nassert got == {'total': 2, 'by_day': {'Mon': 2}}, \"GET /api/stats?day=Mon gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A day without visits",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = app.test_client().get('/api/stats?day=Sun').get_json()\nassert got == {'total': 0, 'by_day': {}}, \"GET /api/stats?day=Sun gave \" + repr(got)\n"
+      }
+    ]
+  }
+]

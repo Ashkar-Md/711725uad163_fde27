@@ -1,0 +1,306 @@
+{
+  "description": "Choose a ticket. The number leads to its hostel.",
+  "alt": "Three tickets on the left and four hostels on the right. A green line connects the chosen ticket to the hostel with the same number.",
+  "height": 265,
+  "guess": {
+    "question": "Ticket 4 has hostel_id = 3. Which hostel is it?",
+    "after": "Choose each ticket, and compare the two numbers.",
+    "options": [
+      {
+        "text": "The third ticket"
+      },
+      {
+        "text": "The hostel with id 3",
+        "correct": true
+      },
+      {
+        "text": "The hostel with 3 beds"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "t",
+      "label": "Row in the table tickets",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "text",
+      "x": 130,
+      "y": 28,
+      "text": "tickets",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 500,
+      "y": 28,
+      "text": "hostels",
+      "size": 20
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 55,
+      "w": 220,
+      "h": 48,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 55,
+      "w": 220,
+      "h": 48,
+      "fill": "yellow",
+      "round": 6,
+      "when": "round(t) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 95,
+      "y": 80,
+      "text": "1  Tap",
+      "size": 17
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 80,
+      "text": "1",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 120,
+      "w": 220,
+      "h": 48,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 120,
+      "w": 220,
+      "h": 48,
+      "fill": "yellow",
+      "round": 6,
+      "when": "round(t) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 95,
+      "y": 145,
+      "text": "2  Wi-Fi",
+      "size": 17
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 145,
+      "text": "2",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 185,
+      "w": 220,
+      "h": 48,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 185,
+      "w": 220,
+      "h": 48,
+      "fill": "yellow",
+      "round": 6,
+      "when": "round(t) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 95,
+      "y": 210,
+      "text": "4  Hot water",
+      "size": 17
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 210,
+      "text": "3",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 45,
+      "w": 220,
+      "h": 42,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 45,
+      "w": 220,
+      "h": 42,
+      "fill": "green",
+      "round": 6,
+      "when": "round(t) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 425,
+      "y": 67,
+      "text": "1",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 500,
+      "y": 67,
+      "text": "Lotus",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 97,
+      "w": 220,
+      "h": 42,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 97,
+      "w": 220,
+      "h": 42,
+      "fill": "green",
+      "round": 6,
+      "when": "round(t) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 425,
+      "y": 119,
+      "text": "2",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 500,
+      "y": 119,
+      "text": "Jasmine",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 149,
+      "w": 220,
+      "h": 42,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 149,
+      "w": 220,
+      "h": 42,
+      "fill": "green",
+      "round": 6,
+      "when": "round(t) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 425,
+      "y": 171,
+      "text": "3",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 500,
+      "y": 171,
+      "text": "Lily",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 201,
+      "w": 220,
+      "h": 42,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "circle",
+      "x": 410,
+      "y": 222,
+      "r": 3,
+      "fill": "light"
+    },
+    {
+      "kind": "text",
+      "x": 425,
+      "y": 223,
+      "text": "4",
+      "size": 22,
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 500,
+      "y": 223,
+      "text": "Orchid",
+      "size": 18
+    },
+    {
+      "kind": "line",
+      "x1": 242,
+      "y1": "80 + 65 * (t - 1)",
+      "x2": 398,
+      "y2": "67 + 52 * (t - 1)",
+      "stroke": "green",
+      "width": 5
+    },
+    {
+      "kind": "object",
+      "name": "key",
+      "x": 320,
+      "y": "80 + 58 * (t - 1)",
+      "h": 34
+    }
+  ],
+  "messages": [
+    {
+      "when": "1",
+      "text": "hostel_id in the table tickets is equal to id in the table hostels.",
+      "tone": "success"
+    }
+  ]
+}

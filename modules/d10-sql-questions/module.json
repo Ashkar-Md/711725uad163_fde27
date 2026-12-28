@@ -1,0 +1,98 @@
+{
+  "id": "d10-sql-questions",
+  "title": "Day 10: Ask a database",
+  "description": "Ask exact questions to a table with SQL: choose columns, filter rows and put them in order.",
+  "order": 10,
+  "estimated_minutes": 210,
+  "xp_reward": 145,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain why companies use a database",
+    "Choose columns and rows with SELECT and WHERE",
+    "Sort the result and take the first rows",
+    "Handle missing values with IS NULL"
+  ],
+  "skills": [
+    "sql",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d09-tests-and-reading-code"
+  ],
+  "levels": [
+    {
+      "activity": "d10-why-database",
+      "primary_skill": "sql",
+      "practice_rating": 935,
+      "story": {
+        "title": "Three offices, one list",
+        "scenario": "Sunrise Hostels opens two new offices. All three want to see the same tickets, and all of them want to change them.",
+        "context": "Almost every app on your phone has a database behind it.",
+        "task": "Move the questions about the tickets into a database."
+      }
+    },
+    {
+      "activity": "d10-predict-where",
+      "primary_skill": "sql",
+      "practice_rating": 1035
+    },
+    {
+      "activity": "d10-select-two",
+      "primary_skill": "sql",
+      "practice_rating": 1135
+    },
+    {
+      "activity": "d10-fill-query",
+      "primary_skill": "sql",
+      "practice_rating": 1135
+    },
+    {
+      "activity": "d10-fix-order",
+      "primary_skill": "debugging",
+      "practice_rating": 1235
+    },
+    {
+      "activity": "d10-three-longest",
+      "primary_skill": "sql",
+      "practice_rating": 1335,
+      "learn": "learn/01-three-longest.md"
+    },
+    {
+      "activity": "d10-step-queries",
+      "primary_skill": "sql",
+      "practice_rating": 1385,
+      "learn": "learn/02-step-queries.md"
+    },
+    {
+      "activity": "d10-fix-null",
+      "primary_skill": "debugging",
+      "practice_rating": 1435
+    },
+    {
+      "activity": "d10-lab-morning-list",
+      "primary_skill": "sql",
+      "practice_rating": 1635,
+      "learn": "learn/03-lab-morning-list.md"
+    },
+    {
+      "activity": "d10-search-title",
+      "primary_skill": "sql",
+      "practice_rating": 1735
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d10-select-two",
+      "d10-fix-order",
+      "d10-three-longest",
+      "d10-step-queries",
+      "d10-fix-null",
+      "d10-lab-morning-list",
+      "d10-search-title"
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "description": "What happens to the data when you install a new version?",
+  "nodes": [
+    {
+      "id": "o",
+      "label": "Old container",
+      "icon": "server",
+      "x": 18,
+      "y": 50
+    },
+    {
+      "id": "v",
+      "label": "Database",
+      "icon": "database",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "id": "n",
+      "label": "New container",
+      "icon": "server",
+      "x": 82,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "a",
+      "from": "o",
+      "to": "v"
+    },
+    {
+      "id": "b",
+      "from": "v",
+      "to": "n"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "With a volume",
+      "steps": [
+        {
+          "caption": "The old container writes into the volume.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "tickets"
+            }
+          ],
+          "focus": [
+            "v"
+          ],
+          "nodes": {
+            "o": {
+              "status": "ok"
+            },
+            "v": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "You remove the old container.",
+          "focus": [
+            "o"
+          ],
+          "nodes": {
+            "o": {
+              "status": "offline"
+            }
+          }
+        },
+        {
+          "caption": "The new container opens the same volume.",
+          "flows": [
+            {
+              "link": "b",
+              "label": "tickets",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "n"
+          ],
+          "nodes": {
+            "n": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Without a volume",
+      "steps": [
+        {
+          "caption": "The database is inside of the old container.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "tickets"
+            }
+          ],
+          "focus": [
+            "o"
+          ],
+          "nodes": {
+            "o": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "You remove the old container, and the database goes with it.",
+          "focus": [
+            "v"
+          ],
+          "nodes": {
+            "o": {
+              "status": "offline"
+            },
+            "v": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "caption": "The new container starts with an empty database.",
+          "focus": [
+            "n"
+          ],
+          "nodes": {
+            "n": {
+              "status": "idle"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

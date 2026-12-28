@@ -1,0 +1,63 @@
+{
+  "description": "Example numbers: the small model is right in 88 of 100 cases, and the large one in 95. A wrong category costs a worker 10 minutes.",
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Tickets each month",
+      "min": 100,
+      "max": 5000,
+      "step": 100,
+      "value": 1600
+    },
+    {
+      "id": "cost",
+      "label": "Extra price per ticket (large model)",
+      "min": 0,
+      "max": 5,
+      "step": 0.25,
+      "value": 1,
+      "unit": "Rs"
+    },
+    {
+      "id": "wage",
+      "label": "Cost of 10 minutes of work",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "value": 50,
+      "unit": "Rs"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "saved",
+      "label": "Saved work each month",
+      "formula": "n * 0.07 * wage",
+      "decimals": 0,
+      "unit": "Rs"
+    },
+    {
+      "id": "extra",
+      "label": "Extra price each month",
+      "formula": "n * cost",
+      "decimals": 0,
+      "unit": "Rs"
+    }
+  ],
+  "messages": [
+    {
+      "when": "0.07 * wage > cost + 0.01",
+      "text": "The large model saves more than it costs.",
+      "tone": "success"
+    },
+    {
+      "when": "0.07 * wage < cost - 0.01",
+      "text": "The small model is the better choice here, as long as the danger cases are safe.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "Both cost the same. Choose the faster one."
+    }
+  ]
+}

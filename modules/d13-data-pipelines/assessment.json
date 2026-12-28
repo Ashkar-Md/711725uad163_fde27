@@ -1,0 +1,46 @@
+{
+  "id": "d13-checkpoint",
+  "title": "Day 13 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d13-q-idempotent",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d13-q-dates",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d13-q-stage-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d13-q-order-night",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d13-q-fix-doubles",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d13-q-clean-price",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d13-q-add-up",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "description": "Move through the weeks of your course.",
+  "alt": "A tower with five floors: Python, data, web, running it, and AI with clients. The floors appear one after the other, and a person climbs up.",
+  "height": 250,
+  "guess": {
+    "question": "An AI answer is wrong, because a hostel name is missing in the data. On which floor is the repair?",
+    "after": "Build all five floors.",
+    "options": [
+      {
+        "text": "On the top floor, in the prompt"
+      },
+      {
+        "text": "Lower, in the cleaning of the data",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "w",
+      "label": "Floors",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "120 + 14 * k",
+      "y": "205 - 36 * k",
+      "w": "400 - 28 * k",
+      "h": 34,
+      "fill": "teal",
+      "round": 5,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "when": "k < w"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 222,
+      "text": "Python, tests and Git",
+      "size": 17
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 186,
+      "text": "Files, SQL and clean data",
+      "size": 17,
+      "when": "w > 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 150,
+      "text": "Web, APIs and security",
+      "size": 17,
+      "when": "w > 2"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 114,
+      "text": "Docker, releases and logs",
+      "size": 17,
+      "when": "w > 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 78,
+      "text": "AI and client work",
+      "size": 17,
+      "when": "w > 4"
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": 320,
+      "y": "203 - 36 * (w - 1)",
+      "h": 46
+    },
+    {
+      "kind": "object",
+      "name": "flag",
+      "x": 420,
+      "y": 60,
+      "h": 40,
+      "when": "round(w) == 5"
+    }
+  ],
+  "messages": [
+    {
+      "when": "w == 5",
+      "text": "You are at the top. Everything below carries you.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Each floor needs the one below it."
+    }
+  ]
+}

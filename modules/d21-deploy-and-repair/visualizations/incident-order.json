@@ -1,0 +1,51 @@
+{
+  "description": "When do you do this?",
+  "groups": [
+    {
+      "id": "now",
+      "label": "In the first minutes"
+    },
+    {
+      "id": "later",
+      "label": "After the users can work"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Go back to the last good version",
+      "group": "now",
+      "why": "It stops the damage."
+    },
+    {
+      "id": "i2",
+      "text": "Write a test for the mistake",
+      "group": "later",
+      "why": "It needs calm and care."
+    },
+    {
+      "id": "i3",
+      "text": "Tell the client that you are on it",
+      "group": "now",
+      "why": "Silence is worse than bad news."
+    },
+    {
+      "id": "i4",
+      "text": "Search for the exact line",
+      "group": "later",
+      "why": "The old version works, so there is time."
+    },
+    {
+      "id": "i5",
+      "text": "Look how many users have the problem",
+      "group": "now",
+      "why": "The size decides what you do next."
+    },
+    {
+      "id": "i6",
+      "text": "Write the postmortem",
+      "group": "later",
+      "why": "It needs all the facts."
+    }
+  ]
+}

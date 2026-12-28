@@ -1,0 +1,115 @@
+{
+  "description": "Set the longest time that your program waits. The other server does not answer.",
+  "alt": "People stand in a line in front of your server. The longer your program waits for the silent partner, the longer the line becomes.",
+  "height": 255,
+  "guess": {
+    "question": "The partner never answers, and you have no timeout. What happens to your own users?",
+    "after": "Move the slider to 30 seconds, and look at your own users.",
+    "options": [
+      {
+        "text": "They notice nothing"
+      },
+      {
+        "text": "They all wait too",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "wait",
+      "label": "Timeout",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "value": 20,
+      "unit": "s"
+    }
+  ],
+  "values": [
+    {
+      "id": "line",
+      "formula": "ceil(wait / 3)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "server",
+      "x": 440,
+      "y": 215,
+      "h": 130
+    },
+    {
+      "kind": "text",
+      "x": 440,
+      "y": 240,
+      "text": "your server",
+      "size": 16
+    },
+    {
+      "kind": "object",
+      "name": "server",
+      "x": 590,
+      "y": 215,
+      "h": 110,
+      "fill": "grey",
+      "opacity": 0.4
+    },
+    {
+      "kind": "text",
+      "x": 590,
+      "y": 240,
+      "text": "partner",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 515,
+      "y": 60,
+      "text": "no answer",
+      "size": 18,
+      "fill": "red"
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": "360 - 36 * k",
+      "y": 215,
+      "h": 80,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "when": "k < line"
+    },
+    {
+      "kind": "object",
+      "name": "clock",
+      "x": 440,
+      "y": 75,
+      "h": 50
+    },
+    {
+      "kind": "text",
+      "x": 170,
+      "y": 40,
+      "text": "{line} people are waiting",
+      "size": 22
+    }
+  ],
+  "messages": [
+    {
+      "when": "wait <= 5",
+      "text": "Your users get an honest message after a few seconds.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Your server only waits, and it has no time for its own users.",
+      "tone": "danger"
+    }
+  ]
+}

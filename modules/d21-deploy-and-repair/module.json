@@ -1,0 +1,92 @@
+{
+  "id": "d21-deploy-and-repair",
+  "title": "Day 21: Client day 3: put it online and repair it",
+  "description": "Release with automatic checks, watch the running program, and handle a broken release calmly.",
+  "order": 21,
+  "estimated_minutes": 240,
+  "xp_reward": 200,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Let a computer run the tests for every change",
+    "Watch a program with logs and a health check",
+    "Go back to the last good version quickly",
+    "Lead an incident and write about it honestly"
+  ],
+  "skills": [
+    "deployment",
+    "debugging",
+    "client-work"
+  ],
+  "prerequisites": [
+    "d20-linux-docker"
+  ],
+  "levels": [
+    {
+      "activity": "d21-friday-release",
+      "primary_skill": "deployment",
+      "practice_rating": 1100,
+      "story": {
+        "title": "Red lamps at Sunrise Hostels",
+        "scenario": "Version 1.4.0 of ClientDesk went online this morning. At 9:12 a.m., Meera calls: \"The students get an error when they write a ticket!\"",
+        "context": "Every engineer breaks something one day. People remember how you handled it.",
+        "task": "Find out what happens, stop the damage, repair it, and tell the client the truth."
+      }
+    },
+    {
+      "activity": "d21-read-json-log",
+      "primary_skill": "debugging",
+      "practice_rating": 1200
+    },
+    {
+      "activity": "d21-order-incident",
+      "primary_skill": "client-work",
+      "practice_rating": 1300
+    },
+    {
+      "activity": "d21-fix-release",
+      "primary_skill": "debugging",
+      "practice_rating": 1300
+    },
+    {
+      "activity": "d21-tdd-old-tickets",
+      "primary_skill": "debugging",
+      "practice_rating": 1400
+    },
+    {
+      "activity": "d21-step-health",
+      "primary_skill": "deployment",
+      "practice_rating": 1500,
+      "learn": "learn/01-step-health.md"
+    },
+    {
+      "activity": "d21-rollback-target",
+      "primary_skill": "deployment",
+      "practice_rating": 1550
+    },
+    {
+      "activity": "d21-automatic-checks",
+      "primary_skill": "deployment",
+      "practice_rating": 1600
+    },
+    {
+      "activity": "d21-write-postmortem",
+      "primary_skill": "client-work",
+      "practice_rating": 1800
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d21-read-json-log",
+      "d21-fix-release",
+      "d21-tdd-old-tickets",
+      "d21-step-health",
+      "d21-rollback-target",
+      "d21-automatic-checks",
+      "d21-write-postmortem"
+    ]
+  }
+}

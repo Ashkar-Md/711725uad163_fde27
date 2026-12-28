@@ -1,0 +1,55 @@
+{
+  "description": "The answer is wrong. Where is the mistake?",
+  "groups": [
+    {
+      "id": "s",
+      "label": "In the search"
+    },
+    {
+      "id": "m",
+      "label": "In the model or the prompt"
+    },
+    {
+      "id": "d",
+      "label": "In the documents"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The right passage was not among the found ones.",
+      "group": "s",
+      "why": "The model never saw it."
+    },
+    {
+      "id": "i2",
+      "text": "The right passage was there, but the answer says something else.",
+      "group": "m",
+      "why": "The model did not follow the passage."
+    },
+    {
+      "id": "i3",
+      "text": "Two documents give two different closing times.",
+      "group": "d",
+      "why": "The client must decide which one is valid."
+    },
+    {
+      "id": "i4",
+      "text": "The answer has no source.",
+      "group": "m",
+      "why": "The rule is missing in the prompt, or nobody checks it."
+    },
+    {
+      "id": "i5",
+      "text": "The rule book is from last year.",
+      "group": "d",
+      "why": "Good search cannot repair old text."
+    },
+    {
+      "id": "i6",
+      "text": "The question had other words than the book.",
+      "group": "s",
+      "why": "A search by meaning can help."
+    }
+  ]
+}

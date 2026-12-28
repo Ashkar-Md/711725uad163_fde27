@@ -1,0 +1,91 @@
+{
+  "id": "d20-linux-docker",
+  "title": "Day 20: Linux, Docker and configuration",
+  "description": "Pack ClientDesk so that it runs in the same way on every computer.",
+  "order": 20,
+  "estimated_minutes": 210,
+  "xp_reward": 195,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Move around on a Linux server",
+    "Read and change file permissions",
+    "Keep settings and secrets outside of the code",
+    "Build and run a container with Docker"
+  ],
+  "skills": [
+    "deployment",
+    "tools",
+    "security"
+  ],
+  "prerequisites": [
+    "d19-security"
+  ],
+  "levels": [
+    {
+      "activity": "d20-why-container",
+      "primary_skill": "deployment",
+      "practice_rating": 1085,
+      "story": {
+        "title": "The computer in the basement",
+        "scenario": "Sunrise Hostels has a server in the basement. It has no screen, and you visit it once. After that, ClientDesk must run there alone.",
+        "context": "FDEs often install software on computers of the client that they have never seen before.",
+        "task": "Pack ClientDesk so that one command starts it."
+      }
+    },
+    {
+      "activity": "d20-linux-questions",
+      "primary_skill": "tools",
+      "practice_rating": 1185
+    },
+    {
+      "activity": "d20-parse-mode",
+      "primary_skill": "tools",
+      "practice_rating": 1285
+    },
+    {
+      "activity": "d20-fill-dockerfile",
+      "primary_skill": "deployment",
+      "practice_rating": 1285
+    },
+    {
+      "activity": "d20-fix-config",
+      "primary_skill": "deployment",
+      "practice_rating": 1385
+    },
+    {
+      "activity": "d20-step-config",
+      "primary_skill": "deployment",
+      "practice_rating": 1485,
+      "learn": "learn/01-step-config.md"
+    },
+    {
+      "activity": "d20-linux-tour",
+      "primary_skill": "tools",
+      "practice_rating": 1535
+    },
+    {
+      "activity": "d20-build-and-run",
+      "primary_skill": "deployment",
+      "practice_rating": 1585
+    },
+    {
+      "activity": "d20-fix-compare-env",
+      "primary_skill": "deployment",
+      "practice_rating": 1785
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d20-parse-mode",
+      "d20-fix-config",
+      "d20-step-config",
+      "d20-linux-tour",
+      "d20-build-and-run",
+      "d20-fix-compare-env"
+    ]
+  }
+}

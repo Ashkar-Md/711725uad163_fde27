@@ -1,0 +1,21 @@
+{
+  "question": "The model should find the category of a ticket. The ticket has a name, a phone number and the text. What do you send?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Everything, because more data gives better answers",
+      "why": "The name does not help to find the category."
+    },
+    {
+      "id": "o2",
+      "text": "Only the text, without phone numbers and names",
+      "why": "The task needs nothing else.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "Only the phone number",
+      "why": "It says nothing about the problem."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "description": "What a week of an FDE can look like.",
+  "layout": "flow",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "Monday",
+      "detail": "Sit next to the people who do the work, and write down real cases."
+    },
+    {
+      "id": "p2",
+      "label": "Tuesday",
+      "detail": "Agree on the smallest useful step and on what does not belong to it."
+    },
+    {
+      "id": "p3",
+      "label": "Wednesday and Thursday",
+      "detail": "Build it with real data, test it, and put it online."
+    },
+    {
+      "id": "p4",
+      "label": "Friday",
+      "detail": "Show it, ask for a decision, and write down what you learned."
+    }
+  ]
+}

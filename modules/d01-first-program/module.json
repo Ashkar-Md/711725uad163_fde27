@@ -1,0 +1,97 @@
+{
+  "id": "d01-first-program",
+  "title": "Day 1: Your first program",
+  "description": "Learn what a Forward Deployed Engineer does, and write your first Python programs with text and numbers.",
+  "order": 1,
+  "estimated_minutes": 210,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain what a Forward Deployed Engineer does",
+    "Print text and numbers",
+    "Keep values in variables",
+    "Read input and turn text into a number"
+  ],
+  "skills": [
+    "python-basics",
+    "tools"
+  ],
+  "prerequisites": [],
+  "levels": [
+    {
+      "activity": "d1-setup-check",
+      "primary_skill": "tools",
+      "practice_rating": 800,
+      "story": {
+        "title": "Your first day at Sunrise Hostels",
+        "scenario": "You are the new engineer for Sunrise Hostels. Meera runs the hostels and gives you a desk and a thick notebook full of complaints.",
+        "context": "In real companies, the first day often goes into installing tools. Good engineers write down what failed and what they did.",
+        "task": "Prepare your computer before you touch the client's problem."
+      }
+    },
+    {
+      "activity": "d1-order-of-lines",
+      "primary_skill": "python-basics",
+      "practice_rating": 900
+    },
+    {
+      "activity": "d1-print-heading",
+      "primary_skill": "python-basics",
+      "practice_rating": 1000,
+      "learn": "learn/01-print-heading.md"
+    },
+    {
+      "activity": "d1-fill-variables",
+      "primary_skill": "python-basics",
+      "practice_rating": 1000
+    },
+    {
+      "activity": "d1-fix-join",
+      "primary_skill": "python-basics",
+      "practice_rating": 1100
+    },
+    {
+      "activity": "d1-room-cost",
+      "primary_skill": "python-basics",
+      "practice_rating": 1200
+    },
+    {
+      "activity": "d1-step-heading",
+      "primary_skill": "python-basics",
+      "practice_rating": 1250,
+      "learn": "learn/02-step-heading.md"
+    },
+    {
+      "activity": "d1-fix-quotes",
+      "primary_skill": "python-basics",
+      "practice_rating": 1300
+    },
+    {
+      "activity": "d1-daily-report",
+      "primary_skill": "python-basics",
+      "practice_rating": 1500
+    },
+    {
+      "activity": "d1-two-hostels",
+      "primary_skill": "python-basics",
+      "practice_rating": 1600,
+      "learn": "learn/03-two-hostels.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d1-setup-check",
+      "d1-print-heading",
+      "d1-fix-join",
+      "d1-room-cost",
+      "d1-step-heading",
+      "d1-fix-quotes",
+      "d1-daily-report",
+      "d1-two-hostels"
+    ]
+  }
+}

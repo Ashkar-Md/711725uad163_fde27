@@ -1,0 +1,21 @@
+{
+  "question": "How do you know that your handover document is good?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "It has more than 20 pages",
+      "why": "Long documents are often not read."
+    },
+    {
+      "id": "o2",
+      "text": "Another person starts the program with it, without your help",
+      "why": "This is the only real test.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "You understand every sentence",
+      "why": "You already know everything that is missing."
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "description": "Build houses from one plan, and switch on the light in house 2.",
+  "alt": "A drawn plan on the left and up to four houses on the right. Each house has its own light.",
+  "height": 275,
+  "scene": "field",
+  "guess": {
+    "question": "You switch on the light in house 2. What happens in the other houses?",
+    "after": "Build four houses. The plan itself never has a light.",
+    "options": [
+      {
+        "text": "Their lights go on too"
+      },
+      {
+        "text": "Nothing, because each house has its own light",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Houses built",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    },
+    {
+      "id": "on",
+      "label": "Light in house 2 (0 = off, 1 = on)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 25,
+      "y": 70,
+      "w": 110,
+      "h": 120,
+      "fill": "blue",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 80,
+      "y": 95,
+      "text": "class House",
+      "size": 15,
+      "fill": "white"
+    },
+    {
+      "kind": "line",
+      "x1": 50,
+      "y1": 170,
+      "x2": 50,
+      "y2": 130,
+      "stroke": "white",
+      "width": 3
+    },
+    {
+      "kind": "line",
+      "x1": 110,
+      "y1": 170,
+      "x2": 110,
+      "y2": 130,
+      "stroke": "white",
+      "width": 3
+    },
+    {
+      "kind": "line",
+      "x1": 50,
+      "y1": 130,
+      "x2": 80,
+      "y2": 108,
+      "stroke": "white",
+      "width": 3
+    },
+    {
+      "kind": "line",
+      "x1": 110,
+      "y1": 130,
+      "x2": 80,
+      "y2": 108,
+      "stroke": "white",
+      "width": 3
+    },
+    {
+      "kind": "line",
+      "x1": 50,
+      "y1": 170,
+      "x2": 110,
+      "y2": 170,
+      "stroke": "white",
+      "width": 3
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": "215 + 118 * k",
+      "y": 230,
+      "h": 105,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 4
+        }
+      ],
+      "when": "k < n"
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": "215 + 118 * k",
+      "y": 118,
+      "h": 42,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 4
+        }
+      ],
+      "when": "and(k < n, or(k != 1, on < 0.5))",
+      "fill": "grey"
+    },
+    {
+      "kind": "circle",
+      "x": 333,
+      "y": 95,
+      "r": 34,
+      "fill": "yellow",
+      "when": "and(n > 1.5, on > 0.5)",
+      "opacity": 0.5
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 333,
+      "y": 118,
+      "h": 42,
+      "when": "and(n > 1.5, on > 0.5)",
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": "215 + 118 * k",
+      "y": 250,
+      "text": "house {id}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 4
+        }
+      ],
+      "when": "k < n",
+      "let": [
+        {
+          "id": "id",
+          "formula": "k + 1"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "when": "and(on > 0.5, n > 1.5)",
+      "text": "Only house 2 changed. Each object keeps its own values.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Every house comes from the same plan. The plan is the class, and the houses are the objects."
+    }
+  ]
+}

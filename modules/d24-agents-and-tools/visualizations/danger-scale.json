@@ -1,0 +1,159 @@
+{
+  "description": "Choose an action. How much control does it need?",
+  "alt": "A scale from green to red with five actions: read, write a note, close a ticket, send a message to all, delete data. A person appears for the dangerous ones.",
+  "height": 275,
+  "guess": {
+    "question": "The agent wants to send a message to all 1,200 students. What should happen?",
+    "after": "Move over all five actions. From which one on is a person involved?",
+    "options": [
+      {
+        "text": "It sends the message at once"
+      },
+      {
+        "text": "A person reads the message and approves it",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "a",
+      "label": "Action",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "value": 4,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 40,
+      "y": 120,
+      "w": 224,
+      "h": 30,
+      "fill": "green"
+    },
+    {
+      "kind": "rect",
+      "x": 264,
+      "y": 120,
+      "w": 112,
+      "h": 30,
+      "fill": "yellow"
+    },
+    {
+      "kind": "rect",
+      "x": 376,
+      "y": 120,
+      "w": 224,
+      "h": 30,
+      "fill": "red"
+    },
+    {
+      "kind": "circle",
+      "x": "96 + 112 * (a - 1)",
+      "y": 135,
+      "r": 20,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "read tickets",
+      "size": 26,
+      "when": "round(a) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "write a private note",
+      "size": 26,
+      "when": "round(a) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "close one ticket",
+      "size": 26,
+      "when": "round(a) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "message to 1,200 students",
+      "size": 26,
+      "when": "round(a) == 4"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "delete old data",
+      "size": 26,
+      "when": "round(a) == 5"
+    },
+    {
+      "kind": "object",
+      "name": "robot",
+      "x": 220,
+      "y": 260,
+      "h": 85
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": 420,
+      "y": 260,
+      "h": 90,
+      "when": "a > 2.5"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 80,
+      "text": "easy to undo",
+      "size": 18,
+      "when": "a < 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 80,
+      "text": "can be opened again, but people notice it",
+      "size": 18,
+      "when": "round(a) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 80,
+      "text": "cannot be undone",
+      "size": 18,
+      "when": "a > 3",
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "a < 3",
+      "text": "The agent may do this alone, and the log keeps it.",
+      "tone": "success"
+    },
+    {
+      "when": "a == 3",
+      "text": "Ask a person first. After good experience, you can allow it for clear cases.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "Always ask a person, and show exactly what will happen.",
+      "tone": "danger"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "d14-client-day-two",
+  "title": "Day 14: Client day 2: two systems, two answers",
+  "description": "Compare two systems that disagree, find out why, and agree on one truth with the client.",
+  "order": 14,
+  "estimated_minutes": 240,
+  "xp_reward": 165,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Match rows from two systems",
+    "Report what is missing and what is different",
+    "Decide which system is right for each fact",
+    "Explain a difference without blaming anybody"
+  ],
+  "skills": [
+    "data-cleaning",
+    "client-work",
+    "sql"
+  ],
+  "prerequisites": [
+    "d13-data-pipelines"
+  ],
+  "levels": [
+    {
+      "activity": "d14-first-step",
+      "primary_skill": "client-work",
+      "practice_rating": 995,
+      "story": {
+        "title": "Two sure people",
+        "scenario": "The owner sits between the hostel office and the accounts office. Both have a printed number, and the numbers are different. Everybody looks at you.",
+        "context": "FDEs often work between two departments. The technical part is small, and the human part is large.",
+        "task": "Find out why the numbers are different, and bring both offices to one answer."
+      }
+    },
+    {
+      "activity": "d14-dict-compare",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1095
+    },
+    {
+      "activity": "d14-only-hostel",
+      "primary_skill": "sql",
+      "practice_rating": 1195
+    },
+    {
+      "activity": "d14-different-rooms",
+      "primary_skill": "sql",
+      "practice_rating": 1195
+    },
+    {
+      "activity": "d14-normal-key",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1295,
+      "learn": "learn/01-normal-key.md"
+    },
+    {
+      "activity": "d14-fix-false-difference",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1395
+    },
+    {
+      "activity": "d14-step-reconcile",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1445,
+      "learn": "learn/02-step-reconcile.md"
+    },
+    {
+      "activity": "d14-possible-matches",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1495
+    },
+    {
+      "activity": "d14-find-the-reason",
+      "primary_skill": "client-work",
+      "practice_rating": 1695
+    },
+    {
+      "activity": "d14-explain-difference",
+      "primary_skill": "client-work",
+      "practice_rating": 1795
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d14-only-hostel",
+      "d14-different-rooms",
+      "d14-normal-key",
+      "d14-fix-false-difference",
+      "d14-step-reconcile",
+      "d14-possible-matches",
+      "d14-find-the-reason",
+      "d14-explain-difference"
+    ]
+  }
+}

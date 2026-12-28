@@ -1,0 +1,46 @@
+{
+  "id": "d4-checkpoint",
+  "title": "Day 4 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d4-q-parameter",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d4-q-fruit",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d4-q-fill-def",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d4-q-order-function",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d4-q-fix-scope",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d4-q-delivery",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d4-q-stock",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

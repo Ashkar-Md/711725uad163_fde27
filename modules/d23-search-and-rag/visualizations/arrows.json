@@ -1,0 +1,152 @@
+{
+  "description": "Turn the arrow of the question. Which passage does it fit?",
+  "alt": "Two fixed arrows: one for the gate, pointing to the right, and one for the food, pointing up. A third arrow for the question turns. Two bars show how similar it is to each.",
+  "height": 260,
+  "guess": {
+    "question": "The arrow of the question points nearly in the same direction as the arrow of the gate. How large is the similarity?",
+    "after": "Find the direction that fits both passages equally well.",
+    "options": [
+      {
+        "text": "Near 0"
+      },
+      {
+        "text": "Near 1",
+        "correct": true
+      },
+      {
+        "text": "Exactly 45"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "a",
+      "label": "Direction of the question",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "value": 20,
+      "unit": "deg"
+    }
+  ],
+  "values": [
+    {
+      "id": "g",
+      "formula": "round(100 * cos(a * 0.0174533)) / 100"
+    },
+    {
+      "id": "f",
+      "formula": "round(100 * sin(a * 0.0174533)) / 100"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": 80,
+      "y1": 220,
+      "x2": 280,
+      "y2": 220,
+      "stroke": "blue",
+      "width": 6
+    },
+    {
+      "kind": "text",
+      "x": 245,
+      "y": 243,
+      "text": "gate, 22:00",
+      "size": 16
+    },
+    {
+      "kind": "line",
+      "x1": 80,
+      "y1": 220,
+      "x2": 80,
+      "y2": 30,
+      "stroke": "orange",
+      "width": 6
+    },
+    {
+      "kind": "text",
+      "x": 130,
+      "y": 35,
+      "text": "food",
+      "size": 16
+    },
+    {
+      "kind": "line",
+      "x1": 80,
+      "y1": 220,
+      "x2": "80 + 180 * cos(a * 0.0174533)",
+      "y2": "220 - 180 * sin(a * 0.0174533)",
+      "stroke": "green",
+      "width": 6
+    },
+    {
+      "kind": "text",
+      "x": 420,
+      "y": 60,
+      "text": "similar to gate: {g}",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 330,
+      "y": 75,
+      "w": 280,
+      "h": 28,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 330,
+      "y": 75,
+      "w": "2 + 278 * cos(a * 0.0174533)",
+      "h": 28,
+      "fill": "blue",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 420,
+      "y": 145,
+      "text": "similar to food: {f}",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 330,
+      "y": 160,
+      "w": 280,
+      "h": 28,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "rect",
+      "x": 330,
+      "y": 160,
+      "w": "2 + 278 * sin(a * 0.0174533)",
+      "h": 28,
+      "fill": "orange",
+      "round": 6
+    }
+  ],
+  "messages": [
+    {
+      "when": "a < 40",
+      "text": "The question is about the gate.",
+      "tone": "success"
+    },
+    {
+      "when": "a > 50",
+      "text": "The question is about the food.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The question fits both. Give both passages to the model.",
+      "tone": "warning"
+    }
+  ]
+}

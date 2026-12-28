@@ -1,0 +1,648 @@
+[
+  {
+    "id": "d12-where-phone",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Where does the phone number belong?",
+    "prompt": "Each hostel has one phone number. In which table should it stand?",
+    "hints": [
+      "Which thing does the number describe?",
+      "How often does it stand there?"
+    ],
+    "explanation": "The number describes the hostel, so it belongs to the hostel. A join brings it to the ticket whenever you need it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "In both tables, to be safe",
+        "explanation": "Two copies can disagree."
+      },
+      {
+        "id": "b",
+        "text": "In a separate file next to the database",
+        "explanation": "Then you cannot join it."
+      },
+      {
+        "id": "c",
+        "text": "In `hostels`, one time for each hostel",
+        "explanation": "One fact stands in one place."
+      },
+      {
+        "id": "d",
+        "text": "In `tickets`, because the workers need it there",
+        "explanation": "They can get it with a join."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d12-relations",
+    "type": "matching",
+    "version": 1,
+    "title": "Which relation is it?",
+    "prompt": "Match each sentence with the right design.",
+    "hints": [
+      "Look for the word \"many\" on one side or on both sides.",
+      "The ID stands on the side of the many."
+    ],
+    "explanation": "In a one-to-many relation, the many side holds the ID. Many-to-many needs a table in the middle. A single fact is a normal column.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "One city has many hostels."
+      },
+      {
+        "id": "l2",
+        "text": "One worker visits many tickets, and one ticket has many workers."
+      },
+      {
+        "id": "l3",
+        "text": "One hostel has exactly one phone number."
+      },
+      {
+        "id": "l4",
+        "text": "One ticket has many photos."
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "city_id in the table hostels"
+      },
+      {
+        "id": "r2",
+        "text": "A table in the middle with two IDs"
+      },
+      {
+        "id": "r4",
+        "text": "ticket_id in the table photos"
+      },
+      {
+        "id": "r3",
+        "text": "A column in the table hostels"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d12-create-table",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Write a table with rules",
+    "prompt": "Write `create(db)`. It makes a table `workers` with:\n\n- `id`, an integer and the primary key\n- `name`, a text that must be there\n- `phone`, a text that must be unique\n- `rate`, an integer that must be larger than 0\n\nThe object `db` is an open database connection.",
+    "hints": [
+      "Put a comma after each column, but not after the last one.",
+      "The rules stand after the type, such as `name TEXT NOT NULL`.",
+      "`CHECK (rate > 0)` needs brackets."
+    ],
+    "explanation": "The rules now hold for every program that uses this table. A check in Python protects only this one program.",
+    "language": "python",
+    "starter_code": "def create(db):\n    db.execute(\"\"\"\n        CREATE TABLE workers (\n            id INTEGER PRIMARY KEY\n        )\n    \"\"\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A good row is accepted",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ncreate(db)\ndb.execute(\"INSERT INTO workers (name, phone, rate) VALUES ('Kumar', '111', 250)\")\nassert db.execute(\"SELECT name, phone, rate FROM workers\").fetchall() == [(\"Kumar\", \"111\", 250)], \"The row should be in the table.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A missing name",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ncreate(db)\ndb.execute(\"INSERT INTO workers (name, phone, rate) VALUES ('Kumar', '111', 250)\")\ntry:\n    db.execute(\"INSERT INTO workers (name, phone, rate) VALUES (NULL, '222', 250)\")\n    refused = False\nexcept sqlite3.IntegrityError:\n    refused = True\nassert refused, \"The database accepted a row that it should refuse: A missing name\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The same phone number twice",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ncreate(db)\ndb.execute(\"INSERT INTO workers (name, phone, rate) VALUES ('Kumar', '111', 250)\")\ntry:\n    db.execute(\"INSERT INTO workers (name, phone, rate) VALUES ('Devi', '111', 250)\")\n    refused = False\nexcept sqlite3.IntegrityError:\n    refused = True\nassert refused, \"The database accepted a row that it should refuse: The same phone number twice\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "A rate of 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ncreate(db)\ndb.execute(\"INSERT INTO workers (name, phone, rate) VALUES ('Kumar', '111', 250)\")\ntry:\n    db.execute(\"INSERT INTO workers (name, phone, rate) VALUES ('Devi', '333', 0)\")\n    refused = False\nexcept sqlite3.IntegrityError:\n    refused = True\nassert refused, \"The database accepted a row that it should refuse: A rate of 0\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-fill-sqlite",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the program",
+    "prompt": "The program adds one worker and saves the change. Fill in the gaps.",
+    "hints": [
+      "The third gap is one single sign.",
+      "Without the last line, the new row is lost."
+    ],
+    "explanation": "The value `name` travels separately from the command. The comma in `(name,)` makes a tuple with one value.",
+    "template": "db = sqlite3.{{open}}(\"desk.db\")\ndb.{{run}}(\"INSERT INTO workers (name) VALUES ({{mark}})\", (name,))\ndb.{{save}}()",
+    "blanks": [
+      {
+        "id": "open",
+        "accepted": [
+          "connect"
+        ],
+        "case_sensitive": true,
+        "explanation": "`connect` opens the database."
+      },
+      {
+        "id": "run",
+        "accepted": [
+          "execute"
+        ],
+        "case_sensitive": true,
+        "explanation": "`execute` runs one command."
+      },
+      {
+        "id": "mark",
+        "accepted": [
+          "?"
+        ],
+        "case_sensitive": true,
+        "explanation": "The placeholder stands for the value."
+      },
+      {
+        "id": "save",
+        "accepted": [
+          "commit"
+        ],
+        "case_sensitive": true,
+        "explanation": "`commit` makes the change permanent."
+      }
+    ]
+  },
+  {
+    "id": "d12-fix-injection",
+    "type": "debugging",
+    "version": 1,
+    "title": "Close the door",
+    "prompt": "`find(db, title)` returns the matching rows. With the text `x' OR '1'='1`, it returns all rows. Repair it.",
+    "hints": [
+      "Which part of the SQL text comes from the user?",
+      "Write `?` without quotes, and give `(title,)` as the second value."
+    ],
+    "explanation": "With the placeholder, the text can never become a part of the command. It also repairs normal names with a quote, which made the old version crash. Do not try to remove quotes yourself, because attackers know many other tricks.",
+    "language": "python",
+    "starter_code": "def find(db, title):\n    sql = f\"SELECT id, title FROM tickets WHERE title = '{title}'\"\n    return db.execute(sql).fetchall()\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A normal search works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets (title, status) VALUES (?, ?)\", [(\"Tap\", \"open\"), (\"Fan\", \"done\"), (\"Door\", \"open\")])\nassert find(db, \"Tap\") == [(1, \"Tap\")], \"The search for Tap gave \" + repr(find(db, \"Tap\"))\n"
+      },
+      {
+        "id": "t2",
+        "name": "The trick finds nothing",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets (title, status) VALUES (?, ?)\", [(\"Tap\", \"open\"), (\"Fan\", \"done\"), (\"Door\", \"open\")])\ngot = find(db, \"x' OR '1'='1\")\nassert got == [], \"The trick should find nothing, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A title with a quote is no problem",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets (title, status) VALUES (?, ?)\", [(\"Tap\", \"open\"), (\"Fan\", \"done\"), (\"Door\", \"open\")])\ndb.execute(\"INSERT INTO tickets (title) VALUES (?)\", (\"Meera's lamp\",))\nassert len(find(db, \"Meera's lamp\")) == 1, \"The title with a quote should be found.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-change-status",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Change exactly one row",
+    "prompt": "Write `set_status(db, id, status)`. It changes the status of the ticket with this `id` and saves the change. It returns `True` if a row was changed, and `False` if no ticket has this id.\n\n`cursor = db.execute(...)` gives you a cursor, and `cursor.rowcount` is the number of changed rows.",
+    "hints": [
+      "The command is `UPDATE tickets SET status = ? WHERE id = ?`.",
+      "The values must have the same order as the question marks.",
+      "Commit before you return."
+    ],
+    "explanation": "The `WHERE` part keeps all other tickets safe. `rowcount` tells you whether the ticket existed, so you do not need a second query.",
+    "language": "python",
+    "starter_code": "def set_status(db, id, status):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Only one row changes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets (title, status) VALUES (?, ?)\", [(\"Tap\", \"open\"), (\"Fan\", \"done\"), (\"Door\", \"open\")])\nassert set_status(db, 1, \"done\") is True, \"Ticket 1 exists, so the answer should be True.\"\nrows = db.execute(\"SELECT status FROM tickets ORDER BY id\").fetchall()\nassert rows == [(\"done\",), (\"done\",), (\"open\",)], \"Only ticket 1 should change, but the states are \" + repr(rows)\nassert not db.in_transaction, \"Save the change with db.commit().\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "An unknown ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets (title, status) VALUES (?, ?)\", [(\"Tap\", \"open\"), (\"Fan\", \"done\"), (\"Door\", \"open\")])\nassert set_status(db, 99, \"done\") is False, \"Ticket 99 does not exist.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-step-db",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 12: ClientDesk gets a database",
+    "prompt": "The tickets move from the file into a real database. Complete the new file `db.py`:\n\n1. `connect(path)` opens the database and makes the table `tickets` if it does not exist. The columns are `id` (primary key), `title` (must be there), `hostel` (must be there), `hours` (0 or more, and 0 if nothing is given) and `status` (`open` if nothing is given). It returns the connection.\n2. `add_ticket(db, title, hostel, hours=0)` saves a new ticket and returns its `id`.\n3. `get_tickets(db, status=None)` returns a list of dictionaries, ordered by `id`. With a status, it returns only these tickets.\n4. `close_ticket(db, id)` sets the status to `done`, and returns `True` if the ticket exists.\n\nUse placeholders for every value.",
+    "hints": [
+      "`CREATE TABLE IF NOT EXISTS` does nothing when the table is already there.",
+      "`cursor.lastrowid` is the id of the new row.",
+      "`[dict(row) for row in rows]` builds a list of dictionaries in one line."
+    ],
+    "explanation": "The rest of the program calls four clear functions and never sees SQL. The short form `[dict(row) for row in rows]` is a list comprehension, and it means the same as a loop with `append`. If the company moves to a larger database, only this file changes.",
+    "learn": "With `db.row_factory = sqlite3.Row`, each row can become a dictionary: `dict(row)`.",
+    "project": "clientdesk",
+    "step": 12,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "New tickets are saved and found",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from db import connect, add_ticket, get_tickets\ndb = connect(\":memory:\")\na = add_ticket(db, \"Tap\", \"Lotus\", 30)\nb = add_ticket(db, \"Meera's lamp\", \"Lily\")\nassert (a, b) == (1, 2), \"add_ticket should return the new ids 1 and 2, but it gave \" + repr((a, b))\ngot = get_tickets(db)\nassert got == [{\"id\": 1, \"title\": \"Tap\", \"hostel\": \"Lotus\", \"hours\": 30, \"status\": \"open\"}, {\"id\": 2, \"title\": \"Meera's lamp\", \"hostel\": \"Lily\", \"hours\": 0, \"status\": \"open\"}], \"get_tickets gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Closing changes only one ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from db import connect, add_ticket, get_tickets, close_ticket\ndb = connect(\":memory:\")\nadd_ticket(db, \"Tap\", \"Lotus\")\nadd_ticket(db, \"Fan\", \"Lily\")\nassert close_ticket(db, 1) is True, \"Ticket 1 exists.\"\nassert close_ticket(db, 9) is False, \"Ticket 9 does not exist.\"\nassert [t[\"id\"] for t in get_tickets(db, \"open\")] == [2], \"Only ticket 2 should be open.\"\nassert [t[\"id\"] for t in get_tickets(db, \"done\")] == [1], \"Only ticket 1 should be done.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The data stays in the file, and wrong data is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\nfrom db import connect, add_ticket, get_tickets\nfirst = connect(\"test-desk.db\")\nadd_ticket(first, \"Tap\", \"Lotus\")\nfirst.close()\nsecond = connect(\"test-desk.db\")\nassert len(get_tickets(second)) == 1, \"After opening the file again, the ticket should still be there. Did you commit?\"\ntry:\n    add_ticket(second, \"Fan\", \"Lily\", -5)\n    refused = False\nexcept sqlite3.IntegrityError:\n    refused = True\nassert refused, \"The table should refuse negative hours with CHECK.\"\n"
+      }
+    ],
+    "files": {
+      "db.py": "import sqlite3\n\n\ndef connect(path):\n    db = sqlite3.connect(path)\n    db.row_factory = sqlite3.Row\n    # Make the table here.\n    return db\n\n\ndef add_ticket(db, title, hostel, hours=0):\n    pass\n\n\ndef get_tickets(db, status=None):\n    pass\n\n\ndef close_ticket(db, id):\n    pass\n"
+    }
+  },
+  {
+    "id": "d12-fix-transaction",
+    "type": "debugging",
+    "version": 1,
+    "title": "Half of the work",
+    "prompt": "`move(db, a, b, n)` moves `n` beds from one hostel to another. If the second hostel does not exist, it should raise a `ValueError`, and nothing should change. Now the beds disappear from the first hostel. Repair it.",
+    "hints": [
+      "There is a `commit` in the middle. What happens after an error in the second part?",
+      "Put both changes under `with db:`, and remove the two lines with `commit`."
+    ],
+    "explanation": "`with db:` commits only when everything worked. An error inside takes all changes back. Money, stock and beds must always move in one transaction.",
+    "language": "python",
+    "starter_code": "def move(db, a, b, n):\n    db.execute(\"UPDATE hostels SET beds = beds - ? WHERE name = ?\", (n, a))\n    db.commit()\n    cursor = db.execute(\"UPDATE hostels SET beds = beds + ? WHERE name = ?\", (n, b))\n    if cursor.rowcount == 0:\n        raise ValueError(\"This hostel does not exist.\")\n    db.commit()\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A good move changes both hostels",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE hostels (name TEXT, beds INTEGER)\")\ndb.executemany(\"INSERT INTO hostels VALUES (?, ?)\", [(\"Lotus\", 10), (\"Lily\", 5)])\ndb.commit()\nmove(db, \"Lotus\", \"Lily\", 3)\ngot = db.execute(\"SELECT beds FROM hostels\").fetchall()\nassert got == [(7,), (8,)], \"The beds should be 7 and 8, but they are \" + repr(got)\nassert not db.in_transaction, \"The change must be saved.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A failed move changes nothing",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE hostels (name TEXT, beds INTEGER)\")\ndb.executemany(\"INSERT INTO hostels VALUES (?, ?)\", [(\"Lotus\", 10), (\"Lily\", 5)])\ndb.commit()\ntry:\n    move(db, \"Lotus\", \"Rose\", 3)\n    error = False\nexcept ValueError:\n    error = True\nassert error, \"An unknown hostel should raise a ValueError.\"\ngot = db.execute(\"SELECT beds FROM hostels\").fetchall()\nassert got == [(10,), (5,)], \"Nothing should change, but the beds are \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-design-mess",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: design the mess hall",
+    "prompt": "Meera wants to manage the food in the mess halls. Design the tables.",
+    "hints": [
+      "Underline the nouns in the text of Meera.",
+      "Can one dish be in many meals? Can one meal have many dishes?",
+      "`UNIQUE (student_id, meal_id)` means that the pair may exist only once."
+    ],
+    "explanation": "A good design has a table `meal_dishes` with `meal_id` and `dish_id`. The pair of student and meal is unique in `ratings`. A useful question is: \"Do students rate the whole meal or each dish?\" The answer decides where the rating belongs, and it is much cheaper to ask now than to change it later.",
+    "instructions": "Meera says:\n\n> \"Each hostel has one mess hall. Every day there are three meals, and each meal has several dishes. The same dish comes again on other days. Students can rate a meal from 1 to 5, but each student only once per meal. I want to know which dishes are in badly rated meals.\"\n\n1. List the tables with their columns, and mark the primary keys.\n2. Mark each foreign key, and say where it points to.\n3. Name each relation: one-to-many or many-to-many.\n4. Write at least three constraints, and say which mistake each one stops.\n5. Write the `CREATE TABLE` command for the ratings.\n6. Write one question that you would ask Meera before you build it.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The tables with keys and constraints, one SQL command, and one question."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "There are tables for hostels, meals, dishes, students and ratings",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Meals and dishes are many-to-many, with a table in the middle",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The ratings allow each student only one rating per meal, for example with UNIQUE (student_id, meal_id)",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "A CHECK keeps the rating between 1 and 5",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The question is about the work of the mess hall, and its answer could change the design",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d12-import-into-db",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Mix it: bring rows into the database",
+    "prompt": "Write `import_rows(db, rows)`. Each row is a dictionary with the strings `title` and `hours`. The table `tickets` has the columns `title` and `hours`.\n\n- Save every row whose hours are a whole number, and return the number of saved rows.\n- Skip rows with other hours.\n- All good rows are saved together in one transaction.",
+    "hints": [
+      "Collect the good rows in a list first.",
+      "`db.executemany(sql, list)` runs the command for each pair in the list."
+    ],
+    "explanation": "You check the rows before you touch the database. One transaction for all rows is safer, and it is also much faster than a commit for each row.",
+    "language": "python",
+    "starter_code": "def import_rows(db, rows):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two of three rows are saved",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (title TEXT, hours INTEGER)\")\nn = import_rows(db, [{\"title\": \"Tap\", \"hours\": \"30\"}, {\"title\": \"Fan\", \"hours\": \"n/a\"}, {\"title\": \"Meera's lamp\", \"hours\": \" 5 \"}])\nassert n == 2, \"Two rows are good, but the function returned \" + repr(n)\ngot = db.execute(\"SELECT title, hours FROM tickets\").fetchall()\nassert got == [(\"Tap\", 30), (\"Meera's lamp\", 5)], \"The table has \" + repr(got)\nassert not db.in_transaction, \"Save the rows with a commit or with `with db:`.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "No rows",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (title TEXT, hours INTEGER)\")\nassert import_rows(db, []) == 0, \"Without rows, the answer is 0.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-q-many",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Design a cinema",
+    "prompt": "A film runs in many cinemas, and a cinema shows many films. What do you need?",
+    "hints": [
+      "How many are on each side?",
+      "Many on both sides needs something in the middle."
+    ],
+    "explanation": "Many-to-many needs a table in the middle. It can also hold the time of the show.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A column cinema in the table films",
+        "explanation": "Then a film could run in only one cinema."
+      },
+      {
+        "id": "b",
+        "text": "A table shows with film_id and cinema_id",
+        "explanation": "Each row is one film in one cinema."
+      },
+      {
+        "id": "c",
+        "text": "A column film in the table cinemas",
+        "explanation": "Then a cinema could show only one film."
+      },
+      {
+        "id": "d",
+        "text": "One table with the names of all cinemas in one text",
+        "explanation": "You cannot search or count this well."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d12-q-commit",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the stock",
+    "prompt": "What does this program print?",
+    "hints": [
+      "What does `with db:` do after an error?",
+      "The change to 3 is inside the transaction."
+    ],
+    "explanation": "The error takes the change back, so the stock is still 5.",
+    "language": "python",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (stock INTEGER)\")\ndb.execute(\"INSERT INTO items VALUES (5)\")\ndb.commit()\ntry:\n    with db:\n        db.execute(\"UPDATE items SET stock = 3\")\n        raise ValueError\nexcept ValueError:\n    print(\"problem\")\nprint(db.execute(\"SELECT stock FROM items\").fetchone()[0])\n",
+    "expected_output": "problem\n5"
+  },
+  {
+    "id": "d12-q-fill-rules",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the rules",
+    "prompt": "Each member must have a name, and two members cannot have the same card number. Fill in the gaps.",
+    "hints": [
+      "The first two gaps have two words each.",
+      "The last rule stops doubles."
+    ],
+    "explanation": "These three rules are in almost every table that you will design.",
+    "template": "CREATE TABLE members (\n  id INTEGER {{key}},\n  name TEXT {{must}},\n  card TEXT {{once}}\n)",
+    "blanks": [
+      {
+        "id": "key",
+        "accepted": [
+          "PRIMARY KEY",
+          "primary key"
+        ],
+        "case_sensitive": true,
+        "explanation": "It gives each row its own number."
+      },
+      {
+        "id": "must",
+        "accepted": [
+          "NOT NULL",
+          "not null"
+        ],
+        "case_sensitive": true,
+        "explanation": "The name must be there."
+      },
+      {
+        "id": "once",
+        "accepted": [
+          "UNIQUE",
+          "unique"
+        ],
+        "case_sensitive": true,
+        "explanation": "No two rows may share the value."
+      }
+    ]
+  },
+  {
+    "id": "d12-q-order-db",
+    "type": "ordering",
+    "version": 1,
+    "title": "Work with the database",
+    "prompt": "Put the lines in order.",
+    "hints": [
+      "You open first and close last.",
+      "Save the change before you tell the user about it."
+    ],
+    "explanation": "Open, change, save, report and close. If you report before the commit, you may promise something that is not saved.",
+    "items": [
+      {
+        "id": "i5",
+        "text": "db.close()"
+      },
+      {
+        "id": "i4",
+        "text": "print(cursor.lastrowid)"
+      },
+      {
+        "id": "i1",
+        "text": "db = sqlite3.connect(\"shop.db\")"
+      },
+      {
+        "id": "i2",
+        "text": "cursor = db.execute(\"INSERT INTO items (name) VALUES (?)\", (name,))"
+      },
+      {
+        "id": "i3",
+        "text": "db.commit()"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "language": "python"
+  },
+  {
+    "id": "d12-q-fix-update",
+    "type": "debugging",
+    "version": 1,
+    "title": "All prices changed",
+    "prompt": "`sell(db, name)` should lower the stock of one item by 1. It lowers the stock of every item. Repair it, and use placeholders.",
+    "hints": [
+      "Which part of the command chooses the rows?",
+      "Add `WHERE name = ?` and give the name as a tuple."
+    ],
+    "explanation": "An UPDATE without WHERE changes every row. Write the WHERE part first, and then the change.",
+    "language": "python",
+    "starter_code": "def sell(db, name):\n    db.execute(\"UPDATE items SET stock = stock - 1\")\n    db.commit()\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Only one item changes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, stock INTEGER)\")\ndb.executemany(\"INSERT INTO items (name, stock) VALUES (?, ?)\", [(\"Rice\", 5), (\"Tea\", 0)])\ndb.commit()\nsell(db, \"Rice\")\ngot = db.execute(\"SELECT stock FROM items ORDER BY id\").fetchall()\nassert got == [(4,), (0,)], \"The stock should be 4 and 0, but it is \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-q-low-stock",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Items that run out",
+    "prompt": "Write `low(db, limit)`. It returns a list with the names of all items whose stock is lower than `limit`, ordered by name. The table `items` has the columns `id`, `name` and `stock`.",
+    "hints": [
+      "The limit goes through a placeholder.",
+      "Each row is a tuple with one value, so take `row[0]`."
+    ],
+    "explanation": "The database does the filter and the order. Python only turns the rows into a simple list.",
+    "language": "python",
+    "starter_code": "def low(db, limit):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "One item is low",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, stock INTEGER)\")\ndb.executemany(\"INSERT INTO items (name, stock) VALUES (?, ?)\", [(\"Rice\", 5), (\"Tea\", 0)])\ndb.commit()\nassert low(db, 5) == [\"Tea\"], \"low(db, 5) gave \" + repr(low(db, 5))\n"
+      },
+      {
+        "id": "t2",
+        "name": "Both are low",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, stock INTEGER)\")\ndb.executemany(\"INSERT INTO items (name, stock) VALUES (?, ?)\", [(\"Rice\", 5), (\"Tea\", 0)])\ndb.commit()\nassert low(db, 6) == [\"Rice\", \"Tea\"], \"low(db, 6) gave \" + repr(low(db, 6))\n"
+      }
+    ]
+  },
+  {
+    "id": "d12-q-buy",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Buy safely",
+    "prompt": "Write `buy(db, name, n)`. It lowers the stock of the item by `n` and returns `True`. If the item does not exist or has too little stock, it changes nothing and returns `False`.",
+    "hints": [
+      "You can put the test for the stock into the `WHERE` part.",
+      "`rowcount` tells you whether a row was changed."
+    ],
+    "explanation": "Check and change happen in one command. So two buyers at the same moment cannot both get the last bag.",
+    "language": "python",
+    "starter_code": "def buy(db, name, n):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Enough stock",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, stock INTEGER)\")\ndb.executemany(\"INSERT INTO items (name, stock) VALUES (?, ?)\", [(\"Rice\", 5), (\"Tea\", 0)])\ndb.commit()\nassert buy(db, \"Rice\", 5) is True, \"There are 5 bags of rice.\"\nassert db.execute(\"SELECT stock FROM items WHERE name = 'Rice'\").fetchone()[0] == 0, \"The stock should be 0 now.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Too little stock",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, stock INTEGER)\")\ndb.executemany(\"INSERT INTO items (name, stock) VALUES (?, ?)\", [(\"Rice\", 5), (\"Tea\", 0)])\ndb.commit()\nassert buy(db, \"Rice\", 6) is False, \"There are only 5 bags of rice.\"\nassert db.execute(\"SELECT stock FROM items WHERE name = 'Rice'\").fetchone()[0] == 5, \"The stock must not change.\"\nassert buy(db, \"Oil\", 1) is False, \"There is no item Oil.\"\n"
+      }
+    ]
+  }
+]

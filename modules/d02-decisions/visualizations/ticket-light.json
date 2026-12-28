@@ -1,0 +1,144 @@
+{
+  "description": "Move the hours. When does the light change its colour?",
+  "alt": "A water tap that leaks beside a clock and a traffic light. The colour of the light follows the waiting time.",
+  "height": 280,
+  "guess": {
+    "question": "A ticket waits for exactly 48 hours. Which priority does it get?",
+    "after": "Move the slider to 23, 24, 47 and 48, and watch the light.",
+    "options": [
+      {
+        "text": "Low"
+      },
+      {
+        "text": "Medium"
+      },
+      {
+        "text": "High",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "hours",
+      "label": "Hours of waiting",
+      "min": 0,
+      "max": 72,
+      "step": 1,
+      "value": 30,
+      "unit": "h"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "water_tap",
+      "x": 110,
+      "y": 150,
+      "h": 90
+    },
+    {
+      "kind": "circle",
+      "x": 139,
+      "y": "150 + 85 * pulse",
+      "r": 6,
+      "fill": "blue",
+      "when": "pulse < 1"
+    },
+    {
+      "kind": "rect",
+      "x": "129 - hours * 1.2",
+      "y": 238,
+      "w": "20 + hours * 2.4",
+      "h": 8,
+      "fill": "blue",
+      "round": 4
+    },
+    {
+      "kind": "object",
+      "name": "clock",
+      "x": 290,
+      "y": 200,
+      "h": 110
+    },
+    {
+      "kind": "text",
+      "x": 290,
+      "y": 40,
+      "text": "{hours} hours",
+      "size": 24
+    },
+    {
+      "kind": "object",
+      "name": "traffic_light",
+      "x": 480,
+      "y": 235,
+      "h": 180
+    },
+    {
+      "kind": "circle",
+      "x": 480,
+      "y": 83,
+      "r": 19,
+      "fill": "navy",
+      "when": "hours < 48"
+    },
+    {
+      "kind": "circle",
+      "x": 480,
+      "y": 126,
+      "r": 19,
+      "fill": "navy",
+      "when": "not(and(hours >= 24, hours < 48))"
+    },
+    {
+      "kind": "circle",
+      "x": 480,
+      "y": 170,
+      "r": 19,
+      "fill": "navy",
+      "when": "hours >= 24"
+    },
+    {
+      "kind": "text",
+      "x": 580,
+      "y": 140,
+      "text": "High",
+      "size": 22,
+      "when": "hours >= 48"
+    },
+    {
+      "kind": "text",
+      "x": 585,
+      "y": 140,
+      "text": "Medium",
+      "size": 22,
+      "when": "and(hours >= 24, hours < 48)"
+    },
+    {
+      "kind": "text",
+      "x": 580,
+      "y": 140,
+      "text": "Low",
+      "size": 22,
+      "when": "hours < 24"
+    }
+  ],
+  "messages": [
+    {
+      "when": "hours >= 48",
+      "text": "48 hours or more is High. The number 48 itself belongs to High.",
+      "tone": "danger"
+    },
+    {
+      "when": "hours >= 24",
+      "text": "From 24 up to 47 hours, the priority is Medium.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "Below 24 hours, the priority is Low.",
+      "tone": "success"
+    }
+  ]
+}

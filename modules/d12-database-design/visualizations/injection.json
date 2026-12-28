@@ -1,0 +1,138 @@
+{
+  "description": "The search box puts the text into the SQL. Change what the student types.",
+  "alt": "A search text is glued into a query. With a normal name, one row comes back. With a trick, all rows come back. With a placeholder, the trick finds nothing.",
+  "height": 268,
+  "guess": {
+    "question": "The text is x' OR '1'='1 and it is glued into the query. Which rows come back?",
+    "after": "Turn the placeholder on, and try the trick again.",
+    "options": [
+      {
+        "text": "No row"
+      },
+      {
+        "text": "The row with the name x"
+      },
+      {
+        "text": "All rows of all students",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "trick",
+      "label": "Text (0 = Asha, 1 = trick)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    },
+    {
+      "id": "safe",
+      "label": "Placeholder (0 = no, 1 = yes)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "rows",
+      "formula": "if(and(trick > 0.5, safe > 0.5), 0, if(trick > 0.5, 7, 1))"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 20,
+      "w": 600,
+      "h": 70,
+      "fill": "navy",
+      "round": 8
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 42,
+      "text": "SELECT * FROM students WHERE name =",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 70,
+      "text": "'Asha'",
+      "size": 20,
+      "when": "and(trick < 0.5, safe < 0.5)",
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 70,
+      "text": "'x' OR '1'='1'",
+      "size": 20,
+      "when": "and(trick >= 0.5, safe < 0.5)",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 70,
+      "text": "?",
+      "size": 24,
+      "when": "safe >= 0.5",
+      "fill": "green"
+    },
+    {
+      "kind": "object",
+      "name": "student",
+      "x": "60 + 85 * k",
+      "y": 230,
+      "h": 100,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 7
+        }
+      ],
+      "opacity": "if(k < rows, 1, 0.15)"
+    },
+    {
+      "kind": "object",
+      "name": "shield",
+      "x": 600,
+      "y": 85,
+      "h": 50,
+      "when": "safe >= 0.5"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 252,
+      "text": "{rows} rows come back",
+      "size": 18
+    }
+  ],
+  "messages": [
+    {
+      "when": "and(trick == 1, safe == 0)",
+      "text": "The quote ended the text, and the rest became SQL. All private data is out.",
+      "tone": "danger"
+    },
+    {
+      "when": "and(trick == 1, safe == 1)",
+      "text": "The database searches for a student with this strange name, and finds nobody.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "A normal name works in both versions. So nobody notices the danger."
+    }
+  ]
+}

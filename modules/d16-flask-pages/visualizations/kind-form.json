@@ -1,0 +1,134 @@
+{
+  "description": "A student forgot the title. How does the page react?",
+  "alt": "A form with two fields, title and problem. In the bad version, the long text is gone. In the good version, the text is still there and a red message stands next to the title.",
+  "height": 270,
+  "guess": {
+    "question": "The student wrote 200 words, but no title. What should the page do?",
+    "after": "Switch between the two versions. Which one would you like to use on your phone?",
+    "options": [
+      {
+        "text": "Show an empty form and the word Error"
+      },
+      {
+        "text": "Show the form with the 200 words and a message at the title",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "kind",
+      "label": "0 = careless, 1 = kind",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 150,
+      "y": 10,
+      "w": 340,
+      "h": 250,
+      "fill": "white",
+      "round": 12
+    },
+    {
+      "kind": "text",
+      "x": 205,
+      "y": 40,
+      "text": "Title",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 170,
+      "y": 55,
+      "w": 300,
+      "h": 34,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 220,
+      "y": 115,
+      "text": "Problem",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 170,
+      "y": 130,
+      "w": 300,
+      "h": 90,
+      "fill": "light",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 72,
+      "text": "Please write a title.",
+      "size": 18,
+      "fill": "red",
+      "when": "round(kind) == 1"
+    },
+    {
+      "kind": "line",
+      "x1": 185,
+      "y1": "148 + 18 * k",
+      "x2": "440 - 30 * (k % 2)",
+      "y2": "148 + 18 * k",
+      "stroke": "ink",
+      "width": 3,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 4
+        }
+      ],
+      "when": "round(kind) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 240,
+      "text": "Error",
+      "size": 20,
+      "fill": "red",
+      "when": "round(kind) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "hourglass",
+      "x": 70,
+      "y": 180,
+      "h": 90,
+      "when": "round(kind) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "medal",
+      "x": 70,
+      "y": 180,
+      "h": 90,
+      "when": "round(kind) == 1"
+    }
+  ],
+  "messages": [
+    {
+      "when": "kind == 1",
+      "text": "The student adds a title and is done in five seconds.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "All the words are gone. Many people give up here.",
+      "tone": "danger"
+    }
+  ]
+}

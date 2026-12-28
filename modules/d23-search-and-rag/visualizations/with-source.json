@@ -1,0 +1,19 @@
+{
+  "description": "The question is: who pays for a broken window?",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Without a source",
+      "tone": "danger",
+      "output": "Usually the hostel pays for broken windows.",
+      "note": "Nobody can check this sentence."
+    },
+    {
+      "id": "v2",
+      "label": "With a source",
+      "tone": "success",
+      "output": "The person who broke it pays. If nobody knows who it was, the hostel pays. [2]\n\n[2] House rules, section Damage",
+      "note": "The student can open the section and read it."
+    }
+  ]
+}

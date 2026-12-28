@@ -1,0 +1,46 @@
+{
+  "id": "d20-checkpoint",
+  "title": "Day 20 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d20-q-lost-data",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d20-q-docker-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d20-q-predict-env",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d20-q-order-docker",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d20-q-modes",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d20-q-fix-docker",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d20-q-container-clinic",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "description": "Which answer is right?",
+  "groups": [
+    {
+      "id": "a",
+      "label": "401"
+    },
+    {
+      "id": "b",
+      "label": "403"
+    },
+    {
+      "id": "c",
+      "label": "It is allowed"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Somebody without a login opens the list of users.",
+      "group": "a",
+      "why": "The server does not know this person."
+    },
+    {
+      "id": "i2",
+      "text": "A student wants to delete another user.",
+      "group": "b",
+      "why": "The student is known but not allowed."
+    },
+    {
+      "id": "i3",
+      "text": "A manager closes a ticket.",
+      "group": "c",
+      "why": "The manager may do this."
+    },
+    {
+      "id": "i4",
+      "text": "The password is wrong.",
+      "group": "a",
+      "why": "The person has not proved who it is."
+    },
+    {
+      "id": "i5",
+      "text": "A worker opens the page with the salaries.",
+      "group": "b",
+      "why": "The worker is known, but the page is not for workers."
+    },
+    {
+      "id": "i6",
+      "text": "Everybody opens the login page.",
+      "group": "c",
+      "why": "This page must be open."
+    }
+  ]
+}

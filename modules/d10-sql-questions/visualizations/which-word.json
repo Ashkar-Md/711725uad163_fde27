@@ -1,0 +1,59 @@
+{
+  "description": "Which part of the query do you need?",
+  "groups": [
+    {
+      "id": "s",
+      "label": "SELECT"
+    },
+    {
+      "id": "w",
+      "label": "WHERE"
+    },
+    {
+      "id": "o",
+      "label": "ORDER BY"
+    },
+    {
+      "id": "l",
+      "label": "LIMIT"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "I want only the tickets of Lotus.",
+      "group": "w",
+      "why": "You choose rows."
+    },
+    {
+      "id": "i2",
+      "text": "I want to see only the titles.",
+      "group": "s",
+      "why": "You choose columns."
+    },
+    {
+      "id": "i3",
+      "text": "The oldest ticket should be on top.",
+      "group": "o",
+      "why": "You ask for an order."
+    },
+    {
+      "id": "i4",
+      "text": "Five rows are enough.",
+      "group": "l",
+      "why": "You take only the first rows."
+    },
+    {
+      "id": "i5",
+      "text": "I do not want finished tickets.",
+      "group": "w",
+      "why": "You choose rows."
+    },
+    {
+      "id": "i6",
+      "text": "The hostels should come from A to Z.",
+      "group": "o",
+      "why": "You ask for an order."
+    }
+  ]
+}

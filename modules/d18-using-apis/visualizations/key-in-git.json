@@ -1,0 +1,21 @@
+{
+  "question": "Your API key was in Git for one hour, and then you deleted the line. Is the key safe now?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Yes, because the line is gone",
+      "why": "The history of Git still has it."
+    },
+    {
+      "id": "o2",
+      "text": "No, so make a new key and switch the old one off",
+      "why": "Programs search public code for keys all the time.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "Yes, if nobody opened the page",
+      "why": "You cannot know this."
+    }
+  ]
+}

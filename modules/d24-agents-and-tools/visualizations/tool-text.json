@@ -1,0 +1,21 @@
+{
+  "description": "The same function, described in two ways.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Unclear",
+      "tone": "danger",
+      "language": "json",
+      "code": "{\n  \"name\": \"tickets\",\n  \"description\": \"Tickets\",\n  \"fields\": {\"x\": \"text\"}\n}",
+      "note": "Does it read, write or delete? What is x?"
+    },
+    {
+      "id": "v2",
+      "label": "Clear",
+      "tone": "success",
+      "language": "json",
+      "code": "{\n  \"name\": \"find_tickets\",\n  \"description\": \"Read open tickets of one hostel. Changes nothing.\",\n  \"fields\": {\"hostel\": \"Lotus, Jasmine, Lily or Orchid\"}\n}",
+      "note": "The model knows when to use it and which values are allowed."
+    }
+  ]
+}

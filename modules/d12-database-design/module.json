@@ -1,0 +1,98 @@
+{
+  "id": "d12-database-design",
+  "title": "Day 12: Design a database and use it safely",
+  "description": "Plan good tables, and let Python work with them without opening a door for attackers.",
+  "order": 12,
+  "estimated_minutes": 210,
+  "xp_reward": 155,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Plan tables, keys and relations",
+    "Let the database refuse wrong data",
+    "Use sqlite3 from Python with parameters",
+    "Keep several changes together in a transaction"
+  ],
+  "skills": [
+    "sql",
+    "security",
+    "data-shapes"
+  ],
+  "prerequisites": [
+    "d11-sql-joins-groups"
+  ],
+  "levels": [
+    {
+      "activity": "d12-where-phone",
+      "primary_skill": "sql",
+      "practice_rating": 965,
+      "story": {
+        "title": "Two phone numbers",
+        "scenario": "A worker called Lotus three times and reached a bakery. The table had the old number in 200 rows.",
+        "context": "You can change bad code in an afternoon. Bad tables stay for years.",
+        "task": "Design tables in which such a mistake cannot happen, and let Python use them safely."
+      }
+    },
+    {
+      "activity": "d12-relations",
+      "primary_skill": "sql",
+      "practice_rating": 1065
+    },
+    {
+      "activity": "d12-create-table",
+      "primary_skill": "sql",
+      "practice_rating": 1165
+    },
+    {
+      "activity": "d12-fill-sqlite",
+      "primary_skill": "sql",
+      "practice_rating": 1165
+    },
+    {
+      "activity": "d12-fix-injection",
+      "primary_skill": "security",
+      "practice_rating": 1265
+    },
+    {
+      "activity": "d12-change-status",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1365
+    },
+    {
+      "activity": "d12-step-db",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1415,
+      "learn": "learn/01-step-db.md"
+    },
+    {
+      "activity": "d12-fix-transaction",
+      "primary_skill": "sql",
+      "practice_rating": 1465
+    },
+    {
+      "activity": "d12-design-mess",
+      "primary_skill": "sql",
+      "practice_rating": 1665,
+      "learn": "learn/02-design-mess.md"
+    },
+    {
+      "activity": "d12-import-into-db",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1765
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d12-create-table",
+      "d12-fix-injection",
+      "d12-change-status",
+      "d12-step-db",
+      "d12-fix-transaction",
+      "d12-design-mess",
+      "d12-import-into-db"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "d23-search-and-rag",
+  "title": "Day 23: Answers from your own documents",
+  "description": "Find the right passages in documents, and let a model answer only from them, with sources.",
+  "order": 23,
+  "estimated_minutes": 210,
+  "xp_reward": 210,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Explain why a model needs your documents",
+    "Cut documents into useful passages",
+    "Rank passages by how well they fit a question",
+    "Give answers with sources, or say that nothing was found"
+  ],
+  "skills": [
+    "ai",
+    "data-shapes",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d22-language-models"
+  ],
+  "levels": [
+    {
+      "activity": "d23-why-rag",
+      "primary_skill": "ai",
+      "practice_rating": 1130,
+      "story": {
+        "title": "The same question, forty times",
+        "scenario": "Meera answers the same questions every day, often at night. The answers are in the rule book, but nobody reads 40 pages.",
+        "context": "Search over the own documents is one of the most common AI projects in companies.",
+        "task": "Build a search that finds the right rule and shows its source."
+      }
+    },
+    {
+      "activity": "d23-predict-overlap",
+      "primary_skill": "ai",
+      "practice_rating": 1230
+    },
+    {
+      "activity": "d23-chunks",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1330
+    },
+    {
+      "activity": "d23-score",
+      "primary_skill": "ai",
+      "practice_rating": 1330,
+      "learn": "learn/01-score.md"
+    },
+    {
+      "activity": "d23-cosine",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1430
+    },
+    {
+      "activity": "d23-step-search",
+      "primary_skill": "ai",
+      "practice_rating": 1530,
+      "learn": "learn/02-step-search.md"
+    },
+    {
+      "activity": "d23-fix-source-check",
+      "primary_skill": "debugging",
+      "practice_rating": 1580
+    },
+    {
+      "activity": "d23-fix-permissions",
+      "primary_skill": "debugging",
+      "practice_rating": 1630
+    },
+    {
+      "activity": "d23-test-the-search",
+      "primary_skill": "ai",
+      "practice_rating": 1830
+    },
+    {
+      "activity": "d23-two-truths",
+      "primary_skill": "ai",
+      "practice_rating": 1930
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d23-chunks",
+      "d23-score",
+      "d23-cosine",
+      "d23-step-search",
+      "d23-fix-source-check",
+      "d23-fix-permissions",
+      "d23-test-the-search",
+      "d23-two-truths"
+    ]
+  }
+}

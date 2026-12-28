@@ -1,0 +1,21 @@
+{
+  "question": "The column hours has the values 10, 20 and NULL. What do COUNT(*), COUNT(hours) and AVG(hours) give?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "3, 3 and 10",
+      "why": "NULL is not 0, so it does not count in the average."
+    },
+    {
+      "id": "o2",
+      "text": "3, 2 and 15",
+      "why": "Two values are known, and their average is 15.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "2, 2 and 15",
+      "why": "COUNT(*) counts every row."
+    }
+  ]
+}

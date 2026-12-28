@@ -1,0 +1,144 @@
+{
+  "description": "An attacker can change the message on its way.",
+  "alt": "A letter with a seal. With the true message, both numbers are equal. With a changed message, the numbers are different and the letter is refused.",
+  "height": 240,
+  "guess": {
+    "question": "The attacker changes the amount, but does not know the secret. Does the signature still fit?",
+    "after": "Change the message, and compare both numbers.",
+    "options": [
+      {
+        "text": "Yes, because it is copied from the true message"
+      },
+      {
+        "text": "No, because the message is different",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "amount",
+      "label": "Amount in the message",
+      "min": 500,
+      "max": 900,
+      "step": 100,
+      "value": 500,
+      "unit": "Rs",
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "other",
+      "formula": "1207 + 13 * amount"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 60,
+      "w": 250,
+      "h": 120,
+      "fill": "white",
+      "round": 10
+    },
+    {
+      "kind": "text",
+      "x": 155,
+      "y": 95,
+      "text": "paid: {amount} Rs",
+      "size": 22
+    },
+    {
+      "kind": "text",
+      "x": 155,
+      "y": 145,
+      "text": "signature: 4f81",
+      "size": 20,
+      "fill": "blue"
+    },
+    {
+      "kind": "object",
+      "name": "shield",
+      "x": 340,
+      "y": 160,
+      "h": 80,
+      "when": "round(amount) == 500",
+      "fill": "green"
+    },
+    {
+      "kind": "object",
+      "name": "shield",
+      "x": 340,
+      "y": 160,
+      "h": 80,
+      "when": "amount > 500",
+      "fill": "red"
+    },
+    {
+      "kind": "rect",
+      "x": 400,
+      "y": 60,
+      "w": 220,
+      "h": 120,
+      "fill": "light",
+      "round": 10
+    },
+    {
+      "kind": "text",
+      "x": 510,
+      "y": 90,
+      "text": "You compute:",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 510,
+      "y": 130,
+      "text": "4f81",
+      "size": 28,
+      "when": "round(amount) == 500",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 510,
+      "y": 130,
+      "text": "{other}",
+      "size": 28,
+      "when": "amount > 500",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 340,
+      "y": 215,
+      "text": "accepted",
+      "size": 22,
+      "when": "round(amount) == 500",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 340,
+      "y": 215,
+      "text": "refused with 401",
+      "size": 22,
+      "when": "amount > 500",
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "amount == 500",
+      "text": "Both signatures are equal, so the message is true.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Without the secret, nobody can make the right signature for a new message.",
+      "tone": "danger"
+    }
+  ]
+}

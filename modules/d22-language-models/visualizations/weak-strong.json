@@ -1,0 +1,23 @@
+{
+  "description": "The same wish, two prompts.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Weak",
+      "tone": "danger",
+      "language": "text",
+      "code": "Sort this ticket:\nthe thing in the bathroom\nmakes noise again",
+      "output": "\"This sounds annoying! It could be a pipe or a fan. ...\"",
+      "note": "The model does not know your categories or the form of the answer."
+    },
+    {
+      "id": "v2",
+      "label": "Strong",
+      "tone": "success",
+      "language": "text",
+      "code": "You sort repair tickets for a hostel.\nChoose one category: water, wifi,\nelectric, other.\nIf it is not clear, choose other.\nAnswer only with JSON:\n{\"category\": \"...\", \"urgent\": true or false}\n\nTicket: <ticket>the thing in the\nbathroom makes noise again</ticket>",
+      "output": "{\"category\": \"other\", \"urgent\": false}",
+      "note": "The task, the rules, the data and the form are clear."
+    }
+  ]
+}

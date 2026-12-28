@@ -1,0 +1,51 @@
+{
+  "description": "Who should do this work?",
+  "groups": [
+    {
+      "id": "m",
+      "label": "A language model"
+    },
+    {
+      "id": "c",
+      "label": "Normal code"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Add up all repair costs of the month",
+      "group": "c",
+      "why": "A sum must be exact."
+    },
+    {
+      "id": "i2",
+      "text": "Find the category of a message in free words",
+      "group": "m",
+      "why": "Such messages have a thousand forms."
+    },
+    {
+      "id": "i3",
+      "text": "Check whether a ticket ID exists",
+      "group": "c",
+      "why": "The database knows it for sure."
+    },
+    {
+      "id": "i4",
+      "text": "Write a first version of a polite reply",
+      "group": "m",
+      "why": "A person can check and change it."
+    },
+    {
+      "id": "i5",
+      "text": "Decide whether a user may see a bill",
+      "group": "c",
+      "why": "Permissions need a strict rule."
+    },
+    {
+      "id": "i6",
+      "text": "Shorten a long complaint to two sentences",
+      "group": "m",
+      "why": "This is work with language."
+    }
+  ]
+}

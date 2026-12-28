@@ -1,0 +1,652 @@
+[
+  {
+    "id": "d21-friday-release",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Friday evening",
+    "prompt": "It is Friday, 5:30 p.m. A small improvement is ready, and all tests are green. The client does not wait for it. What do you do?",
+    "hints": [
+      "What do you win when you release it today?",
+      "Who can help when something breaks?"
+    ],
+    "explanation": "Compare the profit and the danger. Teams with very good automation also release on Fridays, but you should first build this trust.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Release it on Monday morning, when everybody is there",
+        "explanation": "Nothing is urgent, so choose the safest time."
+      },
+      {
+        "id": "b",
+        "text": "Release it now, because the tests are green",
+        "explanation": "Tests do not find everything, and nobody is there to help."
+      },
+      {
+        "id": "c",
+        "text": "Release it at night, when nobody sees it",
+        "explanation": "Then the first user finds the problem alone."
+      },
+      {
+        "id": "d",
+        "text": "Delete the improvement",
+        "explanation": "The work is good. Only the time is wrong."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d21-read-json-log",
+    "type": "code-editor",
+    "version": 1,
+    "title": "What does the log say?",
+    "prompt": "Each line of the log is JSON, such as `{\"path\": \"/\", \"status\": 200, \"version\": \"1.3.0\"}`. Write `error_rate(lines)`. It returns a dictionary with the percentage of codes from 500 on for each version, rounded to a whole number. Skip lines that are not JSON.",
+    "hints": [
+      "Count all requests and the errors in two dictionaries.",
+      "404 is not an error of the server.",
+      "`round(1 / 3 * 100)` gives 33."
+    ],
+    "explanation": "The rate says more than the number, because the new version has fewer requests so far. A clear jump between two versions points directly to the release.",
+    "language": "python",
+    "starter_code": "import json\n\ndef error_rate(lines):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two versions and a line that is not JSON",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import json\nlines = [json.dumps({\"path\": \"/\", \"status\": s, \"version\": v}) for s, v in [(200, \"1.3.0\"), (404, \"1.3.0\"), (200, \"1.4.0\"), (500, \"1.4.0\"), (503, \"1.4.0\")]] + [\"Traceback (most recent call last):\"]\ngot = error_rate(lines)\nassert got == {'1.3.0': 0, '1.4.0': 67}, \"error_rate(lines) should be {'1.3.0': 0, '1.4.0': 67}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "error_rate([]) gives {}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = error_rate([])\nassert got == {}, 'error_rate([]) should be {}, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d21-order-incident",
+    "type": "ordering",
+    "version": 1,
+    "title": "The first ten minutes",
+    "prompt": "Meera calls. Put your steps in order.",
+    "hints": [
+      "You need a short look before you act.",
+      "Tell the client only what you have checked."
+    ],
+    "explanation": "Look, stop, check, tell and search. A quick rollback turns an emergency into a normal task.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Go back to version 1.3.0"
+      },
+      {
+        "id": "i3",
+        "text": "Check with the health check and a test ticket that it works"
+      },
+      {
+        "id": "i4",
+        "text": "Tell Meera that the students can write again, and when you will report"
+      },
+      {
+        "id": "i5",
+        "text": "Search for the reason in the log"
+      },
+      {
+        "id": "i1",
+        "text": "Check the error rate: who has the problem, and since when?"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d21-fix-release",
+    "type": "debugging",
+    "version": 1,
+    "title": "Find the mistake of version 1.4.0",
+    "prompt": "The log says: `KeyError: 'priority'` in `label`. Old tickets from the database do not have the new field `priority`. Repair `label(ticket)`: a ticket without this field, or with `None`, counts as `normal`. Tickets with a priority must work as before.",
+    "hints": [
+      "`get` does not fail when the key is missing.",
+      "`None or \"normal\"` gives `normal`."
+    ],
+    "explanation": "The tests used only new tickets, so nobody saw the problem. After a change of the data, always test with old data. The value from the database is `NULL`, and in Python this is `None`.",
+    "language": "python",
+    "starter_code": "def label(ticket):\n    return ticket[\"priority\"].upper() + \": \" + ticket[\"title\"]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "label({\"title\": \"Tap\", \"priority\": \"high\"}) gives 'HIGH: Tap'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = label({\"title\": \"Tap\", \"priority\": \"high\"})\nassert got == 'HIGH: Tap', 'label({\"title\": \"Tap\", \"priority\": \"high\"}) should be \\'HIGH: Tap\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "label({\"title\": \"Old ticket\"}) gives 'NORMAL: Old ticket'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = label({\"title\": \"Old ticket\"})\nassert got == 'NORMAL: Old ticket', 'label({\"title\": \"Old ticket\"}) should be \\'NORMAL: Old ticket\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "label({\"title\": \"Old ticket\", \"priority\": None}) gives 'NORMAL: Old ticket'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = label({\"title\": \"Old ticket\", \"priority\": None})\nassert got == 'NORMAL: Old ticket', 'label({\"title\": \"Old ticket\", \"priority\": None}) should be \\'NORMAL: Old ticket\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d21-tdd-old-tickets",
+    "type": "tdd",
+    "version": 1,
+    "title": "A test for the next time",
+    "prompt": "The mistake must never come back. Write tests for `priority_of(ticket)`, and then write the function.",
+    "hints": [
+      "Write one test for each rule of the task.",
+      "Test an old ticket: `priority_of({})`.",
+      "`with self.assertRaises(ValueError):` checks the error."
+    ],
+    "explanation": "The most important test is the one for the old ticket, because it describes the real incident. From now on, CI runs it with every change.",
+    "language": "python",
+    "specification": "`priority_of(ticket)` returns the priority of a ticket in small letters.\n\n- The field `priority` can have any case: `High` gives `high`.\n- If the field is missing, `None` or empty, the answer is `normal`.\n- An unknown priority, such as `soon`, raises a `ValueError`. Allowed are `low`, `normal` and `high`.",
+    "starter_tests": "import unittest\nfrom solution import priority_of\n\n\nclass TestPriority(unittest.TestCase):\n    def test_high(self):\n        self.assertEqual(priority_of({\"priority\": \"high\"}), \"high\")\n",
+    "starter_code": "def priority_of(ticket):\n    return ticket[\"priority\"]\n",
+    "reference_solution": "def priority_of(ticket):\n    value = (ticket.get(\"priority\") or \"normal\").lower()\n    if value not in (\"low\", \"normal\", \"high\"):\n        raise ValueError(\"unknown priority\")\n    return value\n",
+    "mutants": [
+      {
+        "id": "no-missing",
+        "description": "It fails for a ticket without the field",
+        "code": "def priority_of(ticket):\n    value = (ticket[\"priority\"] or \"normal\").lower()\n    if value not in (\"low\", \"normal\", \"high\"):\n        raise ValueError(\"unknown priority\")\n    return value\n"
+      },
+      {
+        "id": "no-none",
+        "description": "It fails for None",
+        "code": "def priority_of(ticket):\n    value = ticket.get(\"priority\", \"normal\").lower()\n    if value not in (\"low\", \"normal\", \"high\"):\n        raise ValueError(\"unknown priority\")\n    return value\n"
+      },
+      {
+        "id": "no-lower",
+        "description": "It keeps capital letters",
+        "code": "def priority_of(ticket):\n    value = ticket.get(\"priority\") or \"normal\"\n    if value.lower() not in (\"low\", \"normal\", \"high\"):\n        raise ValueError(\"unknown priority\")\n    return value\n"
+      },
+      {
+        "id": "no-check",
+        "description": "It accepts unknown priorities",
+        "code": "def priority_of(ticket):\n    return (ticket.get(\"priority\") or \"normal\").lower()\n"
+      }
+    ],
+    "hidden_tests": "import unittest\nfrom solution import priority_of\n\n\nclass TestHidden(unittest.TestCase):\n    def test_all(self):\n        for t, want in [({\"priority\": \"HIGH\"}, \"high\"), ({}, \"normal\"), ({\"priority\": None}, \"normal\"), ({\"priority\": \"\"}, \"normal\"), ({\"priority\": \"Low\"}, \"low\")]:\n            self.assertEqual(priority_of(t), want)\n        with self.assertRaises(ValueError):\n            priority_of({\"priority\": \"soon\"})\n"
+  },
+  {
+    "id": "d21-step-health",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 21: Health and logs for ClientDesk",
+    "prompt": "The next time, you want to see the problem before Meera calls. Complete the new file `health.py`:\n\n1. `GET /health` asks the database with `SELECT 1`. If it works, the answer is 200 and `{\"status\": \"ok\"}`. After a `sqlite3.Error`, the answer is 503 and `{\"status\": \"database problem\"}`.\n2. `log_line(method, path, status, ms)` returns a JSON text with the keys `method`, `path`, `status`, `ms` and `level`. The level is `error` for codes from 500 on, `warning` for codes from 400 on, and otherwise `info`.\n3. `start_log(app, write=print)` makes the app call `write(log_line(…))` after each request. The first part is ready. Only the path is logged, and never the query string.\n\nThen register the blueprint `health` in `app.py`, and call `start_log(app)`.",
+    "hints": [
+      "Put `desk()` inside the `try`, because the connection itself can fail.",
+      "Test the larger limit first: 500, and then 400.",
+      "`request.path` has no query string, but `request.url` has one."
+    ],
+    "explanation": "The health check asks the database, because an app without its database cannot help anybody. The log says enough to find a problem, but it holds no names. With `write=print`, the lines go to the output, and Docker collects them with `docker logs`.",
+    "learn": "`@app.before_request` runs before each request, and `@app.after_request` runs after it.",
+    "project": "clientdesk",
+    "step": 21,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The health check tells the truth",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"DATABASE\"] = \"test21a.db\"\nr = app.test_client().get(\"/health\")\nassert (r.status_code, r.get_json()) == (200, {\"status\": \"ok\"}), \"With a good database, /health gave \" + str(r.status_code)\napp.config[\"DATABASE\"] = \"no-such-folder/desk.db\"\nr = app.test_client().get(\"/health\")\nassert (r.status_code, r.get_json()) == (503, {\"status\": \"database problem\"}), \"Without a database, /health gave \" + str(r.status_code)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Each line of the log is JSON with a level",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import json\nfrom health import log_line\nfor status, level in [(200, \"info\"), (302, \"info\"), (404, \"warning\"), (500, \"error\")]:\n    got = json.loads(log_line(\"GET\", \"/\", status, 7))\n    assert got == {\"method\": \"GET\", \"path\": \"/\", \"status\": status, \"ms\": 7, \"level\": level}, \"The line was \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Every request is logged, without private data",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import json\nfrom flask import Flask\nfrom health import start_log\nlines = []\nsmall = Flask(\"small\")\nstart_log(small, lines.append)\nsmall.test_client().get(\"/find?name=Asha\")\nassert len(lines) == 1, \"One request should give one line, but there are \" + str(len(lines))\nevent = json.loads(lines[0])\nassert (event[\"method\"], event[\"path\"], event[\"status\"]) == (\"GET\", \"/find\", 404), \"The line was \" + repr(event)\nassert \"Asha\" not in lines[0], \"Do not log the query string.\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "ClientDesk writes its log",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import contextlib, io, json\napp.config[\"DATABASE\"] = \"test21d.db\"\nout = io.StringIO()\nwith contextlib.redirect_stdout(out):\n    app.test_client().get(\"/\")\nassert '\"path\": \"/\"' in out.getvalue(), \"Call start_log(app) in app.py. The output was \" + repr(out.getvalue())\n"
+      }
+    ],
+    "files": {
+      "health.py": "\"\"\"Health check and log.\"\"\"\nimport json\nimport sqlite3\nimport time\n\nfrom flask import Blueprint, g, request\n\nfrom desk import desk\n\nhealth = Blueprint(\"health\", __name__)\n\n\ndef log_line(method, path, status, ms):\n    pass\n\n\ndef start_log(app, write=print):\n    @app.before_request\n    def begin():\n        g.start = time.time()\n\n    @app.after_request\n    def end(response):\n        ms = round((time.time() - g.start) * 1000)\n        # Write the line here. response.status_code has the code.\n        return response\n"
+    }
+  },
+  {
+    "id": "d21-rollback-target",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Which version was good?",
+    "prompt": "Write `last_good(releases)`. It gets a list of dictionaries such as `{\"version\": \"1.4.0\", \"healthy\": False, \"changes_db\": False}`, from old to new. The last one is the broken version.\n\nReturn the version of the newest **healthy** release before it. But if the broken release or a release between them changed the database, a simple rollback is not safe. Then return `\"ask a person\"`. If there is no healthy release, also return `\"ask a person\"`.",
+    "hints": [
+      "Go through the list from the end with `reversed(releases)`.",
+      "First ask whether the release is healthy. If it is not, ask whether it changed the database."
+    ],
+    "explanation": "The old code may not understand a changed database. So a program can suggest a rollback, but in this case a person must look at it.",
+    "language": "python",
+    "starter_code": "def last_good(releases):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The version before was healthy",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def r(v, h, d=False):\n    return {\"version\": v, \"healthy\": h, \"changes_db\": d}\ngot = last_good([r(\"1.3.0\", True), r(\"1.4.0\", False)])\nassert got == '1.3.0', \"The answer was \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Two broken versions",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def r(v, h, d=False):\n    return {\"version\": v, \"healthy\": h, \"changes_db\": d}\ngot = last_good([r(\"1.2.0\", True), r(\"1.3.0\", False), r(\"1.4.0\", False)])\nassert got == '1.2.0', \"The answer was \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "The database was changed between them",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def r(v, h, d=False):\n    return {\"version\": v, \"healthy\": h, \"changes_db\": d}\ngot = last_good([r(\"1.2.0\", True), r(\"1.3.0\", False, True), r(\"1.4.0\", False)])\nassert got == 'ask a person', \"The answer was \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "An older healthy release may change the database",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def r(v, h, d=False):\n    return {\"version\": v, \"healthy\": h, \"changes_db\": d}\ngot = last_good([r(\"1.3.0\", True, True), r(\"1.4.0\", False)])\nassert got == '1.3.0', \"The answer was \" + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "No healthy version",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def r(v, h, d=False):\n    return {\"version\": v, \"healthy\": h, \"changes_db\": d}\ngot = last_good([r(\"1.0.0\", False)])\nassert got == 'ask a person', \"The answer was \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d21-automatic-checks",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: automatic checks for your project",
+    "prompt": "Let GitHub run your tests after each push.",
+    "hints": [
+      "The file must be in exactly this folder, and the spaces at the beginning of the lines matter.",
+      "If the module flask is not found, look at the step with `pip install`."
+    ],
+    "explanation": "From now on, no change reaches the main version without a check. The tag and the image have the same number, so you always know which code runs. If you have no GitHub account yet, use the one that you connected with KGPractica.",
+    "instructions": "1. In your folder `clientdesk`, make the file `.github/workflows/checks.yml` with the content from the lesson.\n2. Run `python -m unittest` on your computer first. All tests must pass. If no test is found, add the file `test_ticket.py` from day 9.\n3. Add a test for `/health` that uses `app.test_client()`.\n4. Make an empty repository on GitHub, and push your project. Before you push, check with `git status` and `git grep -i secret` that no secret goes with it.\n5. Open the tab **Actions**, and wait for the green mark.\n6. Break one function on purpose, push it, and look at the red cross. Read the message in the log.\n7. Repair it, and push again.\n8. Give the good version a name: `git tag v1.4.1`, and build the image `clientdesk:1.4.1`.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The address of the repository, and the message of the failed run."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "There is a green run and a red run",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The message of the red run names the failed test",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "There is a test for `/health`",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "No secret and no database is in the repository",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d21-write-postmortem",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: tell the client the truth",
+    "prompt": "Write two texts about the incident of this morning.",
+    "hints": [
+      "Meera wants to know three things: does it work, what was the damage, and will it happen again?",
+      "Who tells the 37 students to try again?"
+    ],
+    "explanation": "A good message begins with \"The students can write tickets again since 9:20.\" The postmortem names real changes, such as a test with old tickets and an alarm for errors. Honest reports build trust, and hidden problems destroy it.",
+    "instructions": "The facts:\n\n- 8:40: version 1.4.0 goes online. 9:05: first errors. 9:12: Meera calls. 9:20: back to 1.3.0. 9:25: checked.\n- 37 tries to write a ticket failed. No data was lost.\n- Reason: old tickets have no field `priority`. The tests used only new tickets.\n- No alarm came, because there was no health check with a test ticket.\n\n1. Write the message to Meera at 9:25, with at most 60 words.\n2. Write the postmortem for your team with these parts: what happened, effect, time line, reason, what went well, what we change.\n3. Each change needs a person or a role and a date.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The message and the postmortem."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The message says that it works again, what the effect was, and when the report comes",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The time line shows that the users had the problem for 15 to 20 minutes before the rollback",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The reason names the process, and not a person",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "At least two changes have an owner and a date",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "The 37 students are not forgotten",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d21-q-alarm",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "A good alarm",
+    "prompt": "Which alarm should wake up an engineer at night?",
+    "hints": [
+      "Which of them hurts users now?",
+      "Which of them needs a person at once?"
+    ],
+    "explanation": "An alarm needs a real problem of users and an action that cannot wait. Everything else belongs into a report for the morning.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new version is ready",
+        "explanation": "This can wait until the morning."
+      },
+      {
+        "id": "b",
+        "text": "One visitor got a 404",
+        "explanation": "This is probably a typing mistake."
+      },
+      {
+        "id": "c",
+        "text": "The processor worked at 70 percent for a minute",
+        "explanation": "No user has a problem."
+      },
+      {
+        "id": "d",
+        "text": "For ten minutes, 20 percent of all payments have failed",
+        "explanation": "Many users have a real problem now."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d21-q-predict-level",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the log",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Which codes belong to the server?",
+      "2 of 4 is a half."
+    ],
+    "explanation": "Two codes are 500 or more. The rate is 0.5, and this is more than 0.4.",
+    "language": "python",
+    "code": "import json\nlines = ['{\"s\": 200}', '{\"s\": 502}', '{\"s\": 404}', '{\"s\": 500}']\nbad = 0\nfor line in lines:\n    event = json.loads(line)\n    if event[\"s\"] >= 500:\n        bad += 1\nprint(bad, \"of\", len(lines))\nprint(bad / len(lines) > 0.4)\n",
+    "expected_output": "2 of 4\nTrue"
+  },
+  {
+    "id": "d21-q-release-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "One of them comes before the release.",
+      "One of them comes when everything works again."
+    ],
+    "explanation": "The four words describe the life of a release, on good and on bad days.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "CI"
+      },
+      {
+        "id": "l2",
+        "text": "Deployment"
+      },
+      {
+        "id": "l3",
+        "text": "Rollback"
+      },
+      {
+        "id": "l4",
+        "text": "Postmortem"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "The last good version comes back"
+      },
+      {
+        "id": "r2",
+        "text": "A new version goes to the users"
+      },
+      {
+        "id": "r4",
+        "text": "A report without blame after an incident"
+      },
+      {
+        "id": "r1",
+        "text": "A computer checks every change"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d21-q-order-column",
+    "type": "ordering",
+    "version": 1,
+    "title": "Change a table without a stop",
+    "prompt": "A shop wants to replace the column `name` by `first_name` and `last_name`. Put the steps in order.",
+    "hints": [
+      "Adding is safe, and removing is dangerous.",
+      "Old and new code must work at the same time for a while."
+    ],
+    "explanation": "At each moment, the previous version still works, so a rollback is always possible.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Release code that writes the old and the new columns"
+      },
+      {
+        "id": "i4",
+        "text": "Release code that reads only the new columns"
+      },
+      {
+        "id": "i5",
+        "text": "Remove the old column some weeks later"
+      },
+      {
+        "id": "i1",
+        "text": "Add the two new columns"
+      },
+      {
+        "id": "i3",
+        "text": "Fill the new columns for the old rows"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d21-q-fix-health",
+    "type": "debugging",
+    "version": 1,
+    "title": "The lying health check",
+    "prompt": "The health check of a shop always says 200, even when the payment service or the database is down. Repair `health(checks)`. `checks` is a dictionary with names and functions. A function raises an exception when its part does not work.\n\nReturn a pair: 200 and `{\"status\": \"ok\", \"broken\": []}`, or 503 and `{\"status\": \"problem\", \"broken\": [names]}` with sorted names.",
+    "hints": [
+      "Call each function inside of a `try`.",
+      "One broken part must not stop the other checks."
+    ],
+    "explanation": "The check names the broken parts, so the engineer knows at once where to look. Here you may catch every exception, because each one means \"broken\".",
+    "language": "python",
+    "starter_code": "def health(checks):\n    return 200, {\"status\": \"ok\", \"broken\": []}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Everything works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = health({\"db\": lambda: 1})\nassert got == (200, {\"status\": \"ok\", \"broken\": []}), \"The answer was \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Two parts are broken",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def bad():\n    raise OSError(\"offline\")\ngot = health({\"pay\": bad, \"mail\": lambda: 1, \"db\": bad})\nassert got == (503, {\"status\": \"problem\", \"broken\": [\"db\", \"pay\"]}), \"The answer was \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d21-q-spike",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Find the start of the problem",
+    "prompt": "Write `problem_start(events, limit)`. The events are pairs of a time and a status code, in order. For each minute, there can be several events with the same time. Return the first time at which at least `limit` events have a code of 500 or more. Without such a time, return `None`.",
+    "hints": [
+      "Count the errors for each time in a dictionary.",
+      "Return at once when the count reaches the limit."
+    ],
+    "explanation": "One single error is not yet a problem. Compare the start with the list of your releases, and you often have the reason.",
+    "language": "python",
+    "starter_code": "def problem_start(events, limit):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "problem_start([(\"9:04\", 500), (\"9:05\", 200), (\"9:05\", 500), (\"9:05\", 503), (\"9:06\", 500)], 2) gives '9:05'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problem_start([(\"9:04\", 500), (\"9:05\", 200), (\"9:05\", 500), (\"9:05\", 503), (\"9:06\", 500)], 2)\nassert got == '9:05', 'problem_start([(\"9:04\", 500), (\"9:05\", 200), (\"9:05\", 500), (\"9:05\", 503), (\"9:06\", 500)], 2) should be \\'9:05\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "problem_start([(\"9:04\", 404), (\"9:04\", 404)], 2) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problem_start([(\"9:04\", 404), (\"9:04\", 404)], 2)\nassert got == None, 'problem_start([(\"9:04\", 404), (\"9:04\", 404)], 2) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "problem_start([], 1) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = problem_start([], 1)\nassert got == None, 'problem_start([], 1) should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d21-q-shop-incident",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The shop is down",
+    "prompt": "An online shop released version 2.8 at 14:00. Since 14:03, the payment page shows an error. It is 14:10, and the owner calls you.",
+    "hints": [
+      "What does the old code do with a column that it does not know?",
+      "The owner loses money each minute. What does the owner need to hear?"
+    ],
+    "explanation": "The old code usually ignores a new column, so a rollback is possible. It would be different if a column had been removed or renamed. A test payment directly after each release would have found the problem after one minute.",
+    "instructions": "1. Write down what you do in the next ten minutes, in the right order.\n2. Write the message to the owner at 14:12, with at most 50 words.\n3. Version 2.8 also changed the database: it added a new column. Can you go back to 2.7? Explain it.\n4. Name two changes that make the next release safer.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The steps, the message, the answer about the rollback, and two changes."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The steps begin with a short look and a rollback, and not with a long search",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The message is honest, short, and names the time of the next message",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The answer says that an added column usually does not disturb the old code",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "Both changes concern the process, such as a test payment after each release",
+        "points": 1
+      }
+    ]
+  }
+]

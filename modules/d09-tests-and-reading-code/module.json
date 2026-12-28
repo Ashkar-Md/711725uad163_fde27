@@ -1,0 +1,98 @@
+{
+  "id": "d09-tests-and-reading-code",
+  "title": "Day 9: Tests, and code from other people",
+  "description": "Write tests that find mistakes, and learn to read and change code that you did not write.",
+  "order": 9,
+  "estimated_minutes": 210,
+  "xp_reward": 140,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Write tests with unittest",
+    "Choose good test cases at the limits",
+    "Read unknown code step by step",
+    "Work on a branch with Git"
+  ],
+  "skills": [
+    "debugging",
+    "tools"
+  ],
+  "prerequisites": [
+    "d08-classes-and-modules"
+  ],
+  "levels": [
+    {
+      "activity": "d9-what-test-says",
+      "primary_skill": "debugging",
+      "practice_rating": 920,
+      "story": {
+        "title": "Forty wrong bills",
+        "scenario": "On Friday, somebody changed a limit in the billing program. On Monday, 40 students stand in Meera's office with wrong bills.",
+        "context": "The old program comes from another company. Nobody in the office can explain how it works.",
+        "task": "Write tests that would have found this mistake in one second."
+      }
+    },
+    {
+      "activity": "d9-assert-line",
+      "primary_skill": "debugging",
+      "practice_rating": 1020
+    },
+    {
+      "activity": "d9-write-checks",
+      "primary_skill": "debugging",
+      "practice_rating": 1120
+    },
+    {
+      "activity": "d9-tdd-priority",
+      "primary_skill": "debugging",
+      "practice_rating": 1120,
+      "learn": "learn/01-tdd-priority.md"
+    },
+    {
+      "activity": "d9-read-old-code",
+      "primary_skill": "debugging",
+      "practice_rating": 1220
+    },
+    {
+      "activity": "d9-fix-with-tests",
+      "primary_skill": "debugging",
+      "practice_rating": 1320
+    },
+    {
+      "activity": "d9-step-tests",
+      "primary_skill": "debugging",
+      "practice_rating": 1370,
+      "learn": "learn/02-step-tests.md"
+    },
+    {
+      "activity": "d9-branch-task",
+      "primary_skill": "tools",
+      "practice_rating": 1420
+    },
+    {
+      "activity": "d9-split-bill",
+      "primary_skill": "debugging",
+      "practice_rating": 1620
+    },
+    {
+      "activity": "d9-tdd-unique",
+      "primary_skill": "debugging",
+      "practice_rating": 1720
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d9-write-checks",
+      "d9-tdd-priority",
+      "d9-read-old-code",
+      "d9-fix-with-tests",
+      "d9-step-tests",
+      "d9-branch-task",
+      "d9-split-bill",
+      "d9-tdd-unique"
+    ]
+  }
+}

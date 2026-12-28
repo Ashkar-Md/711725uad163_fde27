@@ -1,0 +1,641 @@
+[
+  {
+    "id": "d10-why-database",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why a database?",
+    "prompt": "Three offices change the same CSV file at the same time. What is the main danger?",
+    "hints": [
+      "Imagine that two people opened the file at 9 o'clock.",
+      "What does the second one save at 10 o'clock?"
+    ],
+    "explanation": "Each program writes the whole file, so the last one wins. A database changes single rows and lets many programs work together.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CSV files cannot have more than 100 rows",
+        "explanation": "There is no such limit."
+      },
+      {
+        "id": "b",
+        "text": "The computer mixes up the hostels",
+        "explanation": "A computer does not change values by itself."
+      },
+      {
+        "id": "c",
+        "text": "The file becomes too large for the screen",
+        "explanation": "The size on the screen is not the problem."
+      },
+      {
+        "id": "d",
+        "text": "The last one who saves can delete the changes of the others",
+        "explanation": "Each office saves its own copy of the whole file."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d10-predict-where",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the rows",
+    "prompt": "The table `tickets` has these rows for Lotus: Tap is leaking (30 hours, open), Broken chair (5 hours, done) and Wi-Fi is slow (24 hours, done). What does the query return? Write one title on each line.",
+    "hints": [
+      "Both tests must be true.",
+      "5 is not larger than 5."
+    ],
+    "explanation": "The ticket Broken chair has exactly 5 hours, so it does not pass the test `hours > 5`. The other two tickets stay, ordered by their ID.",
+    "language": "sql",
+    "dataset": "tickets",
+    "code": "SELECT title FROM tickets WHERE hostel = 'Lotus' AND hours > 5 ORDER BY id\n",
+    "expected_output": "Tap is leaking\nWi-Fi is slow"
+  },
+  {
+    "id": "d10-select-two",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Show two columns",
+    "prompt": "The table `tickets` has the columns `id`, `title`, `hostel`, `category`, `hours` and `status`.\n\nShow the `title` and the `hostel` of all tickets.",
+    "hints": [
+      "The columns stand after `SELECT`, with a comma between them.",
+      "The name of the table stands after `FROM`."
+    ],
+    "explanation": "Without `WHERE`, all rows stay. A star would show all six columns, but it is better to ask only for what you need.",
+    "dataset": "tickets",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "title",
+        "hostel"
+      ],
+      "rows": [
+        [
+          "Tap is leaking",
+          "Lotus"
+        ],
+        [
+          "No Wi-Fi in the hall",
+          "Jasmine"
+        ],
+        [
+          "Broken chair",
+          "Lotus"
+        ],
+        [
+          "No hot water",
+          "Lily"
+        ],
+        [
+          "Fan is loud",
+          "Orchid"
+        ],
+        [
+          "Wi-Fi is slow",
+          "Lotus"
+        ],
+        [
+          "Water on the floor",
+          "Lily"
+        ],
+        [
+          "Door is stuck",
+          "Jasmine"
+        ],
+        [
+          "Light is broken",
+          "Lily"
+        ],
+        [
+          "Drain is blocked",
+          "Orchid"
+        ]
+      ]
+    },
+    "order_matters": false
+  },
+  {
+    "id": "d10-fill-query",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the query",
+    "prompt": "The query should show the titles of all open tickets. Fill in the gaps.",
+    "hints": [
+      "The order of the words is always the same.",
+      "The last gap is a text, so it needs single quotes."
+    ],
+    "explanation": "The order is fixed: SELECT, FROM, WHERE. Text without quotes would be read as the name of a column.",
+    "template": "{{pick}} title\n{{place}} tickets\n{{test}} status = {{value}}",
+    "blanks": [
+      {
+        "id": "pick",
+        "accepted": [
+          "SELECT",
+          "select"
+        ],
+        "case_sensitive": true,
+        "explanation": "`SELECT` chooses columns."
+      },
+      {
+        "id": "place",
+        "accepted": [
+          "FROM",
+          "from"
+        ],
+        "case_sensitive": true,
+        "explanation": "`FROM` names the table."
+      },
+      {
+        "id": "test",
+        "accepted": [
+          "WHERE",
+          "where"
+        ],
+        "case_sensitive": true,
+        "explanation": "`WHERE` chooses rows."
+      },
+      {
+        "id": "value",
+        "accepted": [
+          "'open'"
+        ],
+        "case_sensitive": true,
+        "explanation": "Text stands in single quotes."
+      }
+    ]
+  },
+  {
+    "id": "d10-fix-order",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The list is in the wrong order",
+    "prompt": "The table `tickets` has the columns `id`, `title`, `hostel`, `category`, `hours` and `status`.\n\nThe query should show the `title` and `hours` of the open tickets that wait 24 hours or more, with the longest wait first. It shows the shortest wait first, and it also shows a finished ticket. Repair it.",
+    "hints": [
+      "Which word turns the order around?",
+      "Add a second test to `WHERE` with `AND`."
+    ],
+    "explanation": "`ORDER BY` goes from small to large when you do not say anything else. The second test keeps only open tickets.",
+    "dataset": "tickets",
+    "starter_code": "SELECT title, hours\nFROM tickets\nWHERE hours >= 24\nORDER BY hours\n",
+    "expected": {
+      "columns": [
+        "title",
+        "hours"
+      ],
+      "rows": [
+        [
+          "Water on the floor",
+          70
+        ],
+        [
+          "No Wi-Fi in the hall",
+          52
+        ],
+        [
+          "No hot water",
+          48
+        ],
+        [
+          "Tap is leaking",
+          30
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-three-longest",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The plumber's list",
+    "prompt": "The table `tickets` has the columns `id`, `title`, `hostel`, `category`, `hours` and `status`.\n\nThe plumber has time for three tickets today. Show the `id` and the `title` of the three open tickets of the category `water` with the longest wait. The longest wait comes first.",
+    "hints": [
+      "You need two tests, an order and a limit.",
+      "You may order by a column that you do not show.",
+      "`LIMIT 3` is always the last line."
+    ],
+    "explanation": "The database filters first, then orders, and then takes three rows. If you leave out `DESC`, the plumber gets the newest tickets.",
+    "dataset": "tickets",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "id",
+        "title"
+      ],
+      "rows": [
+        [
+          7,
+          "Water on the floor"
+        ],
+        [
+          4,
+          "No hot water"
+        ],
+        [
+          1,
+          "Tap is leaking"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-step-queries",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 10: Questions for the database",
+    "prompt": "ClientDesk will soon use a real database. Write the queries as texts in the new file `queries.py`. The table `tickets` has the columns `id`, `title`, `hostel`, `hours` and `status`.\n\n1. `OPEN_TICKETS` shows `id`, `title`, `hostel` and `hours` of all open tickets. The longest wait comes first, and equal waits are ordered by `id`.\n2. `LATE_TITLES` shows the `title` of open tickets with 48 hours or more, ordered by `id`.\n3. `UNKNOWN_HOURS` shows the `id` of all tickets whose hours are unknown, ordered by `id`.\n\nKGPractica runs your queries on a small test database.",
+    "hints": [
+      "Two columns after `ORDER BY` have a comma between them: `hours DESC, id`.",
+      "The late tickets need two tests with `AND`.",
+      "`hours = NULL` never works. Use `IS NULL`."
+    ],
+    "explanation": "All queries now stand in one file, where you can read and test them. The second column of the order makes the result the same every time. Tests need this, and people like it too.",
+    "learn": "A text with three quotes at each end can have several lines, and this suits a query.",
+    "project": "clientdesk",
+    "step": 10,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "OPEN_TICKETS shows the open tickets in the right order",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, queries\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER, title TEXT, hostel TEXT, hours INTEGER, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets VALUES (?, ?, ?, ?, ?)\", [(1, \"Tap\", \"Lotus\", 48, \"open\"), (2, \"Fan\", \"Lily\", 90, \"done\"), (3, \"Door\", \"Lily\", 60, \"open\"), (4, \"Wi-Fi\", \"Lotus\", None, \"open\"), (5, \"Light\", \"Lotus\", 48, \"open\"), (6, \"Drain\", \"Lily\", 47, \"open\")])\ngot = db.execute(queries.OPEN_TICKETS).fetchall()\nassert got == [(3, \"Door\", \"Lily\", 60), (1, \"Tap\", \"Lotus\", 48), (5, \"Light\", \"Lotus\", 48), (6, \"Drain\", \"Lily\", 47), (4, \"Wi-Fi\", \"Lotus\", None)], \"OPEN_TICKETS gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "LATE_TITLES shows late and open tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, queries\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER, title TEXT, hostel TEXT, hours INTEGER, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets VALUES (?, ?, ?, ?, ?)\", [(1, \"Tap\", \"Lotus\", 48, \"open\"), (2, \"Fan\", \"Lily\", 90, \"done\"), (3, \"Door\", \"Lily\", 60, \"open\"), (4, \"Wi-Fi\", \"Lotus\", None, \"open\"), (5, \"Light\", \"Lotus\", 48, \"open\"), (6, \"Drain\", \"Lily\", 47, \"open\")])\ngot = db.execute(queries.LATE_TITLES).fetchall()\nassert got == [(\"Tap\",), (\"Door\",), (\"Light\",)], \"LATE_TITLES gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "UNKNOWN_HOURS finds the missing value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, queries\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tickets (id INTEGER, title TEXT, hostel TEXT, hours INTEGER, status TEXT)\")\ndb.executemany(\"INSERT INTO tickets VALUES (?, ?, ?, ?, ?)\", [(1, \"Tap\", \"Lotus\", 48, \"open\"), (2, \"Fan\", \"Lily\", 90, \"done\"), (3, \"Door\", \"Lily\", 60, \"open\"), (4, \"Wi-Fi\", \"Lotus\", None, \"open\"), (5, \"Light\", \"Lotus\", 48, \"open\"), (6, \"Drain\", \"Lily\", 47, \"open\")])\ngot = db.execute(queries.UNKNOWN_HOURS).fetchall()\nassert got == [(4,)], \"UNKNOWN_HOURS gave \" + repr(got)\n"
+      }
+    ],
+    "files": {
+      "queries.py": "# Each query is a text. Complete them.\n\nOPEN_TICKETS = \"\"\"\nSELECT id\nFROM tickets\n\"\"\"\n\nLATE_TITLES = \"\"\"\n\"\"\"\n\nUNKNOWN_HOURS = \"\"\"\n\"\"\"\n"
+    }
+  },
+  {
+    "id": "d10-fix-null",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Two tickets are missing",
+    "prompt": "The table `tickets` has the columns `id`, `title`, `hostel`, `category`, `hours` and `status`.\n\nMeera wants all tickets that are **not** about water, with `id` and `title`, ordered by `id`. The ticket \"Door is stuck\" has no category. It should also be in the list, but it is missing. Repair the query.",
+    "hints": [
+      "What is the category of the missing ticket?",
+      "NULL is neither equal nor different. Ask for it with `IS NULL`.",
+      "Join the two tests with `OR`."
+    ],
+    "explanation": "`category != 'water'` is unknown for NULL, so the row was dropped silently. In real reports, this mistake hides whole groups of customers. Always ask yourself where the NULL rows went.",
+    "dataset": "tickets",
+    "starter_code": "SELECT id, title\nFROM tickets\nWHERE category != 'water'\nORDER BY id\n",
+    "expected": {
+      "columns": [
+        "id",
+        "title"
+      ],
+      "rows": [
+        [
+          2,
+          "No Wi-Fi in the hall"
+        ],
+        [
+          3,
+          "Broken chair"
+        ],
+        [
+          5,
+          "Fan is loud"
+        ],
+        [
+          6,
+          "Wi-Fi is slow"
+        ],
+        [
+          8,
+          "Door is stuck"
+        ],
+        [
+          9,
+          "Light is broken"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-lab-morning-list",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The lab: Meera's morning list",
+    "prompt": "The table `tickets` has the columns `id`, `title`, `hostel`, `category`, `hours` and `status`.\n\nEvery morning, Meera wants a list for the hostels Lily and Jasmine:\n\n- It has only open tickets that wait 12 hours or more.\n- It shows `hostel`, `title` and `hours`, and the last column has the name `waiting`.\n- It is ordered by the hostel from A to Z. Inside a hostel, the longest wait comes first.",
+    "hints": [
+      "`hostel IN ('Lily', 'Jasmine')` tests two values at once.",
+      "`hours AS waiting` gives a column a new name.",
+      "The order needs two columns, and only the second one needs `DESC`."
+    ],
+    "explanation": "`IN` is shorter and safer than `OR`. If you use `OR` together with `AND`, you need brackets, because `AND` is stronger. The name after `AS` appears in the result only.",
+    "dataset": "tickets",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "hostel",
+        "title",
+        "waiting"
+      ],
+      "rows": [
+        [
+          "Jasmine",
+          "No Wi-Fi in the hall",
+          52
+        ],
+        [
+          "Jasmine",
+          "Door is stuck",
+          12
+        ],
+        [
+          "Lily",
+          "Water on the floor",
+          70
+        ],
+        [
+          "Lily",
+          "No hot water",
+          48
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-search-title",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Mix it: search in the titles",
+    "prompt": "The table `tickets` has the columns `id`, `title`, `hostel`, `category`, `hours` and `status`.\n\nA student types the word `water` into a search box. Show the `id` and `title` of all tickets whose title contains this word, in small or capital letters, ordered by `id`. Tickets of the category water without this word in the title should not appear.\n\nThe test `title LIKE '%tap%'` finds every title that contains `tap`. The sign `%` stands for any text.",
+    "hints": [
+      "You search in the column `title`, and not in `category`.",
+      "Put the sign `%` on both sides of the word."
+    ],
+    "explanation": "`LIKE` with `%` on both sides finds the word anywhere. In SQLite, `LIKE` makes no difference between small and capital letters. Without the first `%`, the title must begin with the word.",
+    "dataset": "tickets",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "id",
+        "title"
+      ],
+      "rows": [
+        [
+          4,
+          "No hot water"
+        ],
+        [
+          7,
+          "Water on the floor"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-q-null",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Find the unknown authors",
+    "prompt": "Which test finds all books without a known author?",
+    "hints": [
+      "Can something be equal to an unknown value?",
+      "SQL has special words for this test."
+    ],
+    "explanation": "Only `IS NULL` finds missing values. The test `= NULL` gives no error, but it also gives no rows.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`author = NULL`",
+        "explanation": "A comparison with NULL never gives true."
+      },
+      {
+        "id": "b",
+        "text": "`author = 0`",
+        "explanation": "The author is not a number."
+      },
+      {
+        "id": "c",
+        "text": "`author IS NULL`",
+        "explanation": "This is the right test for a missing value."
+      },
+      {
+        "id": "d",
+        "text": "`author = ''`",
+        "explanation": "An empty text is not the same as NULL."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d10-q-predict-books",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the books",
+    "prompt": "The table has these books with their pages: Python Basics 320, Atlas of India 210, Learn SQL 180, World History 540, Clean Water NULL, Python for Data 410, Short Stories 180. What does the query return? Write one title on each line.",
+    "hints": [
+      "Does the book with NULL pass the test?",
+      "Two books have 180 pages. The title decides their order."
+    ],
+    "explanation": "Three books have fewer than 300 pages. The book with NULL is dropped. The atlas has the most pages, and the two equal books are ordered by their title.",
+    "language": "sql",
+    "dataset": "books",
+    "code": "SELECT title FROM books WHERE pages < 300 ORDER BY pages DESC, title\n",
+    "expected_output": "Atlas of India\nLearn SQL\nShort Stories"
+  },
+  {
+    "id": "d10-q-fill-sql",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the library query",
+    "prompt": "Show the three books with the most copies. Fill in the gaps.",
+    "hints": [
+      "The first gap has two words.",
+      "The largest number must come first."
+    ],
+    "explanation": "Order first, and then take three rows.",
+    "template": "SELECT title FROM books\n{{order}} copies {{down}}\n{{few}} 3",
+    "blanks": [
+      {
+        "id": "order",
+        "accepted": [
+          "ORDER BY",
+          "order by"
+        ],
+        "case_sensitive": true,
+        "explanation": "It puts the rows in order."
+      },
+      {
+        "id": "down",
+        "accepted": [
+          "DESC",
+          "desc"
+        ],
+        "case_sensitive": true,
+        "explanation": "The largest comes first."
+      },
+      {
+        "id": "few",
+        "accepted": [
+          "LIMIT",
+          "limit"
+        ],
+        "case_sensitive": true,
+        "explanation": "It takes the first rows."
+      }
+    ]
+  },
+  {
+    "id": "d10-q-order-sql",
+    "type": "ordering",
+    "version": 1,
+    "title": "Build the query",
+    "prompt": "Put the lines of the query in order.",
+    "hints": [
+      "First the columns, and then the table.",
+      "The limit is always last."
+    ],
+    "explanation": "The order of the parts is fixed in SQL.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "WHERE copies > 0"
+      },
+      {
+        "id": "i2",
+        "text": "FROM books"
+      },
+      {
+        "id": "i1",
+        "text": "SELECT title, pages"
+      },
+      {
+        "id": "i5",
+        "text": "LIMIT 5"
+      },
+      {
+        "id": "i4",
+        "text": "ORDER BY pages"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "language": "sql"
+  },
+  {
+    "id": "d10-q-fix-books",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Repair the search",
+    "prompt": "The table `books` has the columns `id`, `title`, `author`, `pages` and `copies`.\n\nThe query should show the `title` of books by Rao or Das that have at least one copy, ordered by `title`. It also shows a book without copies when you add one. It stops with an error now. Repair it.",
+    "hints": [
+      "Text needs single quotes.",
+      "Use `IN` for the two authors, and `AND` for the copies."
+    ],
+    "explanation": "Without quotes, SQL looks for a column with the name Rao. `IN` keeps the two authors together, so `AND` works for both.",
+    "dataset": "books",
+    "starter_code": "SELECT title\nFROM books\nWHERE author = Rao OR author = Das AND copies > 0\nORDER BY title\n",
+    "expected": {
+      "columns": [
+        "title"
+      ],
+      "rows": [
+        [
+          "Clean Water"
+        ],
+        [
+          "Python Basics"
+        ],
+        [
+          "Short Stories"
+        ],
+        [
+          "World History"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-q-thin-books",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Short books",
+    "prompt": "The table `books` has the columns `id`, `title`, `author`, `pages` and `copies`.\n\nShow `title` and `pages` of all books with 100 to 250 pages. The shortest comes first, and equal books are ordered by `title`.",
+    "hints": [
+      "You need two tests for the pages.",
+      "Order by two columns."
+    ],
+    "explanation": "Both limits are included. The second column makes the order of the two equal books sure.",
+    "dataset": "books",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "title",
+        "pages"
+      ],
+      "rows": [
+        [
+          "Learn SQL",
+          180
+        ],
+        [
+          "Short Stories",
+          180
+        ],
+        [
+          "Atlas of India",
+          210
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d10-q-python-books",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Python books to order",
+    "prompt": "The table `books` has the columns `id`, `title`, `author`, `pages` and `copies`.\n\nThe library must order Python books that have no copies left. Show the `id` and the `title` of all books whose title contains `Python` and that have 0 copies.",
+    "hints": [
+      "Use `LIKE` for a part of the title.",
+      "Join both tests with `AND`."
+    ],
+    "explanation": "One test looks at the text, and the other one at the number. Only one book passes both.",
+    "dataset": "books",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "id",
+        "title"
+      ],
+      "rows": [
+        [
+          6,
+          "Python for Data"
+        ]
+      ]
+    },
+    "order_matters": false
+  }
+]

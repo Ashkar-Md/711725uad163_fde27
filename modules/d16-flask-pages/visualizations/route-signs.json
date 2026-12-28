@@ -1,0 +1,162 @@
+{
+  "description": "Choose a request. Which function answers it?",
+  "alt": "One letter with a request on the left. Three doors on the right with the function names home, show and new. The letter goes to the matching door, or stays outside with 404.",
+  "height": 225,
+  "guess": {
+    "question": "The routes are /, /tickets/<int:id> and /tickets/new. Which one answers /tickets/new?",
+    "after": "Try each request. One of them finds no door.",
+    "options": [
+      {
+        "text": "show, because it begins with /tickets"
+      },
+      {
+        "text": "new",
+        "correct": true
+      },
+      {
+        "text": "None, so the answer is 404"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "r",
+      "label": "Request",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "door",
+      "x": "360 + 105 * k",
+      "y": 175,
+      "h": 120,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ],
+      "fill": "brown"
+    },
+    {
+      "kind": "text",
+      "x": 360,
+      "y": 200,
+      "text": "home()",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 465,
+      "y": 200,
+      "text": "show(id)",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 570,
+      "y": 200,
+      "text": "new()",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": "307 + 105 * (r - 1)",
+      "y": 45,
+      "w": 106,
+      "h": 172,
+      "fill": "green",
+      "opacity": 0.25,
+      "round": 10,
+      "when": "r < 4"
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 80,
+      "w": 230,
+      "h": 60,
+      "fill": "yellow",
+      "round": 8
+    },
+    {
+      "kind": "text",
+      "x": 135,
+      "y": 110,
+      "text": "GET /",
+      "size": 22,
+      "when": "round(r) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 135,
+      "y": 110,
+      "text": "GET /tickets/7",
+      "size": 22,
+      "when": "round(r) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 135,
+      "y": 110,
+      "text": "GET /tickets/new",
+      "size": 22,
+      "when": "round(r) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 135,
+      "y": 110,
+      "text": "GET /hostels",
+      "size": 22,
+      "when": "round(r) == 4"
+    },
+    {
+      "kind": "line",
+      "x1": 252,
+      "y1": 110,
+      "x2": 300,
+      "y2": 110,
+      "stroke": "green",
+      "width": 6,
+      "when": "r < 4"
+    },
+    {
+      "kind": "text",
+      "x": 135,
+      "y": 175,
+      "text": "404 Not Found",
+      "size": 22,
+      "when": "round(r) == 4",
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "r == 2",
+      "text": "The number 7 goes into the function as id.",
+      "tone": "success"
+    },
+    {
+      "when": "r == 3",
+      "text": "The word new is not a number, so the route with int does not take it.",
+      "tone": "success"
+    },
+    {
+      "when": "r == 4",
+      "text": "No route fits, and Flask answers 404.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The path / is the home page.",
+      "tone": "success"
+    }
+  ]
+}

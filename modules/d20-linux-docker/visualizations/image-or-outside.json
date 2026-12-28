@@ -1,0 +1,51 @@
+{
+  "description": "Does it belong into the image, or outside?",
+  "groups": [
+    {
+      "id": "i",
+      "label": "Into the image"
+    },
+    {
+      "id": "o",
+      "label": "Outside"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The code of the app",
+      "group": "i",
+      "why": "It is the same everywhere."
+    },
+    {
+      "id": "i2",
+      "text": "The secret key",
+      "group": "o",
+      "why": "It comes from the environment."
+    },
+    {
+      "id": "i3",
+      "text": "Flask and gunicorn",
+      "group": "i",
+      "why": "The program always needs them."
+    },
+    {
+      "id": "i4",
+      "text": "The database with the tickets",
+      "group": "o",
+      "why": "It belongs into a volume."
+    },
+    {
+      "id": "i5",
+      "text": "The right version of Python",
+      "group": "i",
+      "why": "This is the reason for the image."
+    },
+    {
+      "id": "i6",
+      "text": "The address of the message service of the client",
+      "group": "o",
+      "why": "It is different for each client."
+    }
+  ]
+}

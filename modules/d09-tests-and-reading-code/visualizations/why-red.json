@@ -1,0 +1,21 @@
+{
+  "question": "Why should you see the test fail before you write the function?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Because it proves that the test can fail",
+      "why": "A test that is always green checks nothing.",
+      "correct": true
+    },
+    {
+      "id": "o2",
+      "text": "Because Python needs an error first",
+      "why": "Python does not need this."
+    },
+    {
+      "id": "o3",
+      "text": "Because the function becomes faster",
+      "why": "The speed does not change."
+    }
+  ]
+}

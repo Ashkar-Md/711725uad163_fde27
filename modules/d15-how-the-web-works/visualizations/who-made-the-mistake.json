@@ -1,0 +1,59 @@
+{
+  "description": "Which status code fits?",
+  "groups": [
+    {
+      "id": "a",
+      "label": "200"
+    },
+    {
+      "id": "b",
+      "label": "400"
+    },
+    {
+      "id": "c",
+      "label": "404"
+    },
+    {
+      "id": "d",
+      "label": "500"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The list of tickets is shown.",
+      "group": "a",
+      "why": "It worked."
+    },
+    {
+      "id": "i2",
+      "text": "The ticket 999 does not exist.",
+      "group": "c",
+      "why": "The address leads to nothing."
+    },
+    {
+      "id": "i3",
+      "text": "The new ticket has no title.",
+      "group": "b",
+      "why": "The data of the client is wrong."
+    },
+    {
+      "id": "i4",
+      "text": "The program has a KeyError.",
+      "group": "d",
+      "why": "The mistake is in the server."
+    },
+    {
+      "id": "i5",
+      "text": "The search finds no ticket, but it works.",
+      "group": "a",
+      "why": "An empty list is a good answer."
+    },
+    {
+      "id": "i6",
+      "text": "The path /tikets has a typing mistake.",
+      "group": "c",
+      "why": "This address does not exist."
+    }
+  ]
+}

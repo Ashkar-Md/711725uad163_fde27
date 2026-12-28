@@ -1,0 +1,726 @@
+[
+  {
+    "id": "d23-why-rag",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why not only the model?",
+    "prompt": "Why does the program first search in the rule book and not ask the model directly?",
+    "hints": [
+      "Has the model ever seen the rule book?",
+      "What does a model do when it does not know something?"
+    ],
+    "explanation": "The model brings the language, and your documents bring the facts. Together they give an answer that somebody can check.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because the model does not know these rules and would invent an answer",
+        "explanation": "The rules were never a part of its training."
+      },
+      {
+        "id": "b",
+        "text": "Because the search makes the answer longer",
+        "explanation": "A short answer is better."
+      },
+      {
+        "id": "c",
+        "text": "Because the rule book is secret",
+        "explanation": "Then you should not send it at all."
+      },
+      {
+        "id": "d",
+        "text": "Because a model cannot read English",
+        "explanation": "It reads English very well."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d23-predict-overlap",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the winner",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Write down the common words for each passage.",
+      "Small words such as `the` and `is` count too."
+    ],
+    "explanation": "Gate has `the` and `gate`. Lamp has `the` and `is`. Both have the score 2, although only one fits. So small words must not count.",
+    "language": "python",
+    "code": "passages = {\n    \"Gate\": \"the gate closes at 22:00\",\n    \"Lamp\": \"the lamp in the hall is new\",\n}\nwords = set(\"when is the gate open\".split())\nfor name, text in passages.items():\n    print(name, len(words & set(text.split())))\n",
+    "expected_output": "Gate 2\nLamp 2"
+  },
+  {
+    "id": "d23-chunks",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Cut at the paragraphs",
+    "prompt": "Write `chunks(text, limit)`. Paragraphs are separated by an empty line (`\"\\n\\n\"`).\n\n- Join neighboring paragraphs with an empty line as long as the chunk has at most `limit` signs.\n- A paragraph that is longer than the limit becomes its own chunk. Do not cut it.\n- Skip empty paragraphs, and remove spaces at the ends.",
+    "hints": [
+      "Keep the present chunk in a variable, and try to add the next paragraph.",
+      "If it does not fit, save the present chunk and start a new one.",
+      "Do not forget the last chunk after the loop."
+    ],
+    "explanation": "The last chunk is the classic mistake, because it is saved only after the loop. Cutting at paragraphs keeps each thought together, and this helps the search and the model.",
+    "language": "python",
+    "starter_code": "def chunks(text, limit):\n    return [text]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "chunks(\"aaaa\\n\\nbbbb\\n\\ncccc\", 10) gives ['aaaa\\n\\nbbbb', 'cccc']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = chunks(\"aaaa\\n\\nbbbb\\n\\ncccc\", 10)\nassert got == ['aaaa\\n\\nbbbb', 'cccc'], 'chunks(\"aaaa\\\\n\\\\nbbbb\\\\n\\\\ncccc\", 10) should be [\\'aaaa\\\\n\\\\nbbbb\\', \\'cccc\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "chunks(\"aaaa\\n\\nbbbb\", 9) gives ['aaaa', 'bbbb']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = chunks(\"aaaa\\n\\nbbbb\", 9)\nassert got == ['aaaa', 'bbbb'], 'chunks(\"aaaa\\\\n\\\\nbbbb\", 9) should be [\\'aaaa\\', \\'bbbb\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "chunks(\"a\" * 12 + \"\\n\\nb\", 10) gives ['aaaaaaaaaaaa', 'b']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = chunks(\"a\" * 12 + \"\\n\\nb\", 10)\nassert got == ['aaaaaaaaaaaa', 'b'], 'chunks(\"a\" * 12 + \"\\\\n\\\\nb\", 10) should be [\\'aaaaaaaaaaaa\\', \\'b\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "chunks(\"\\n\\n  \\n\\n\", 10) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = chunks(\"\\n\\n  \\n\\n\", 10)\nassert got == [], 'chunks(\"\\\\n\\\\n  \\\\n\\\\n\", 10) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-score",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Rare words count more",
+    "prompt": "Write two functions:\n\n- `words(text)` returns the set of all words in small letters. Only letters and digits belong to a word. Words from `SMALL` are left out.\n- `score(question, text, all_texts)` adds `1 / n` for each common word. Here `n` is the number of texts in `all_texts` that contain this word. Round to 2 digits.",
+    "hints": [
+      "`re.findall(\"[a-z0-9]+\", text.lower())` gives all words.",
+      "Remove the small words with a minus between two sets.",
+      "Count the texts that contain the word, and add `1 / n`."
+    ],
+    "explanation": "The word `gate` is in one text, so it counts 1. The word `late` is in two texts, so it counts only a half. Famous search engines use the same idea with a more careful formula.",
+    "language": "python",
+    "starter_code": "import re\n\nSMALL = {\"the\", \"a\", \"is\", \"at\", \"for\", \"to\", \"when\", \"who\"}\n\ndef words(text):\n    pass\n\ndef score(question, text, all_texts):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "sorted(words(\"When is the Gate open, please?\")) gives ['gate', 'open', 'please']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = sorted(words(\"When is the Gate open, please?\"))\nassert got == ['gate', 'open', 'please'], 'sorted(words(\"When is the Gate open, please?\")) should be [\\'gate\\', \\'open\\', \\'please\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "score(\"gate late\", texts[0], texts) gives 1.5",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "texts = [\"The gate closes late\", \"Late food is cold\", \"Pay for the window\"]\ngot = score(\"gate late\", texts[0], texts)\nassert got == 1.5, 'score(\"gate late\", texts[0], texts) should be 1.5, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "score(\"gate late\", texts[1], texts) gives 0.5",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "texts = [\"The gate closes late\", \"Late food is cold\", \"Pay for the window\"]\ngot = score(\"gate late\", texts[1], texts)\nassert got == 0.5, 'score(\"gate late\", texts[1], texts) should be 0.5, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "score(\"weather\", texts[2], texts) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "texts = [\"The gate closes late\", \"Late food is cold\", \"Pay for the window\"]\ngot = score(\"weather\", texts[2], texts)\nassert got == 0, 'score(\"weather\", texts[2], texts) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-cosine",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Compare two directions",
+    "prompt": "An embedding is a list of numbers. Write `cosine(a, b)`:\n\n1. Multiply the numbers at the same place, and add the results.\n2. Divide by the length of `a` times the length of `b`. The length is the square root of the sum of all squares.\n\nIf one length is 0, return 0. Round to 2 digits.",
+    "hints": [
+      "`zip(a, b)` gives the pairs of numbers.",
+      "`math.sqrt` gives the square root.",
+      "Check for 0 before you divide."
+    ],
+    "explanation": "The lists `[1, 2, 3]` and `[2, 4, 6]` have the same direction, so the result is 1, although the second one is longer. Real embeddings have hundreds of numbers, but the calculation is the same.",
+    "language": "python",
+    "starter_code": "import math\n\ndef cosine(a, b):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "cosine([1, 0], [1, 0]) gives 1.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cosine([1, 0], [1, 0])\nassert got == 1.0, 'cosine([1, 0], [1, 0]) should be 1.0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "cosine([1, 0], [0, 1]) gives 0.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cosine([1, 0], [0, 1])\nassert got == 0.0, 'cosine([1, 0], [0, 1]) should be 0.0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "cosine([1, 2, 3], [2, 4, 6]) gives 1.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cosine([1, 2, 3], [2, 4, 6])\nassert got == 1.0, 'cosine([1, 2, 3], [2, 4, 6]) should be 1.0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "cosine([3, 4], [4, 3]) gives 0.96",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cosine([3, 4], [4, 3])\nassert got == 0.96, 'cosine([3, 4], [4, 3]) should be 0.96, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "cosine([0, 0], [1, 1]) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cosine([0, 0], [1, 1])\nassert got == 0, 'cosine([0, 0], [1, 1]) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-step-search",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 23: ClientDesk knows the house rules",
+    "prompt": "Complete the new file `search.py`. The rules are ready in `rules.py` as a list of dictionaries with `title` and `text`.\n\n1. `words(text)` returns the set of words, as in the last exercise.\n2. `search(question, docs, k=2)` returns at most `k` documents, the best one first. The score adds `1 / n` for each common word, and the words of the title also count. Documents with the score 0 are left out. Equal scores keep the order of `docs`.\n3. `answer(model, question, docs)` returns a dictionary with `text` and `sources`.\n   - If the search finds nothing, it returns `{\"text\": \"I did not find this in the house rules.\", \"sources\": []}` and does **not** call the model.\n   - Otherwise it builds a prompt with the question and the found documents, numbered `[1]`, `[2]`. It returns the answer of the model and the list of the titles.",
+    "hints": [
+      "Make the word sets of all documents once: `bags = [words(doc[\"title\"] + \" \" + doc[\"text\"]) for doc in docs]`.",
+      "Collect pairs of score and document. Sort them with `scored.sort(key=lambda pair: pair[0], reverse=True)`.",
+      "`enumerate(found, start=1)` gives the numbers for the sources."
+    ],
+    "explanation": "A sort keeps the order of equal scores, so the result is always the same. The program does not ask the model when nothing was found. This saves money, and no invented answer is possible.",
+    "learn": "Find first, and ask the model only when there is something to read.",
+    "project": "clientdesk",
+    "step": 23,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The search finds the right rule",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from rules import RULES\nfrom search import search, words\nassert words(\"When is the Gate open?\") == {\"gate\", \"open\"}, \"words gave \" + repr(words(\"When is the Gate open?\"))\nfor question, title in [(\"When does the gate close?\", \"Gate\"), (\"My tap is leaking\", \"Water\"), (\"until when can guests stay\", \"Guests\")]:\n    got = [d[\"title\"] for d in search(question, RULES)]\n    assert got and got[0] == title, \"For the question \" + repr(question) + \", the first rule should be \" + title + \", but the search gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Rare words count more, and nothing is sometimes the right result",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from search import search\ndocs = [{\"title\": \"A\", \"text\": \"ticket\"}, {\"title\": \"B\", \"text\": \"ticket\"}, {\"title\": \"C\", \"text\": \"valve\"}, {\"title\": \"D\", \"text\": \"ticket\"}]\ngot = [d[\"title\"] for d in search(\"ticket valve\", docs)]\nassert got == [\"C\", \"A\"], \"The rare word valve should win, and then the first equal document. The search gave \" + repr(got)\nassert search(\"weather tomorrow\", docs) == [], \"Without a common word, the result should be empty.\"\nassert len(search(\"ticket\", docs, k=1)) == 1, \"Return at most k documents.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The model gets the passages and the question",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from rules import RULES\nfrom search import answer\nprompts = []\ndef model(prompt):\n    prompts.append(prompt)\n    return \"At 22:00 [1].\"\ngot = answer(model, \"When does the gate close?\", RULES)\nassert got[\"text\"] == \"At 22:00 [1].\" and got[\"sources\"][0] == \"Gate\", \"answer gave \" + repr(got)\nassert \"[1]\" in prompts[0] and \"22:00\" in prompts[0] and \"When does the gate close?\" in prompts[0], \"The prompt needs the numbered passages and the question.\"\nassert \"Breakfast\" not in prompts[0], \"Send only the passages that fit.\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "Without a source, the model is not asked",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from rules import RULES\nfrom search import answer\ndef model(prompt):\n    raise AssertionError(\"Do not call the model when nothing was found.\")\ngot = answer(model, \"Will tomorrow be sunny?\", RULES)\nassert got == {\"text\": \"I did not find this in the house rules.\", \"sources\": []}, \"answer gave \" + repr(got)\n"
+      }
+    ],
+    "files": {
+      "rules.py": "RULES = [\n    {\"title\": \"Gate\", \"text\": \"The gate closes at 22:00. Late students call the guard.\"},\n    {\"title\": \"Damage\", \"text\": \"Who breaks something pays for it. Write a ticket on the same day.\"},\n    {\"title\": \"Food\", \"text\": \"Breakfast is from 7:00 to 9:00, and dinner is from 19:00 to 21:00.\"},\n    {\"title\": \"Water\", \"text\": \"For a leaking tap, close the valve below the sink and write a ticket. For water on the floor, call the guard at once.\"},\n    {\"title\": \"Guests\", \"text\": \"Guests may stay until 20:00. They sign the book of the guard.\"},\n]\n",
+      "search.py": "\"\"\"Find passages, and answer only from them.\"\"\"\nimport re\n\nSMALL = {\"a\", \"and\", \"at\", \"can\", \"do\", \"does\", \"for\", \"from\", \"i\", \"in\", \"is\", \"it\", \"may\", \"my\", \"of\", \"on\", \"the\", \"to\", \"what\", \"when\", \"who\"}\n\n\ndef words(text):\n    return set()\n\n\ndef search(question, docs, k=2):\n    return []\n\n\ndef answer(model, question, docs):\n    return {\"text\": \"\", \"sources\": []}\n"
+    }
+  },
+  {
+    "id": "d23-fix-source-check",
+    "type": "debugging",
+    "version": 1,
+    "title": "Invented sources",
+    "prompt": "The answer of the model says `[3]`, but only two passages were sent. `check_sources(text, count)` should return `True` only if the text names at least one source and all named numbers are from 1 to `count`. Now it only looks for a bracket. Repair it.",
+    "hints": [
+      "`re.findall(r\"\\[([0-9]+)\\]\", text)` gives the numbers between square brackets.",
+      "`all(...)` is true when each number is good.",
+      "An empty list also makes `all` true, so check the length too."
+    ],
+    "explanation": "`all` of an empty list is `True`, and this surprises many people. So the text without a source needs its own check. An answer that fails the check is not shown, and the student gets the found rules instead.",
+    "language": "python",
+    "starter_code": "import re\n\ndef check_sources(text, count):\n    return \"[\" in text\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "check_sources(\"At 22:00 [1].\", 2) gives True",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_sources(\"At 22:00 [1].\", 2)\nassert got == True, 'check_sources(\"At 22:00 [1].\", 2) should be True, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "check_sources(\"At 22:00 [1][3].\", 2) gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_sources(\"At 22:00 [1][3].\", 2)\nassert got == False, 'check_sources(\"At 22:00 [1][3].\", 2) should be False, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "check_sources(\"At 22:00.\", 2) gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_sources(\"At 22:00.\", 2)\nassert got == False, 'check_sources(\"At 22:00.\", 2) should be False, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "check_sources(\"See [the book].\", 2) gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_sources(\"See [the book].\", 2)\nassert got == False, 'check_sources(\"See [the book].\", 2) should be False, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "check_sources(\"Pay it [0]\", 2) gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_sources(\"Pay it [0]\", 2)\nassert got == False, 'check_sources(\"Pay it [0]\", 2) should be False, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-fix-permissions",
+    "type": "debugging",
+    "version": 1,
+    "title": "The wrong reader",
+    "prompt": "`find(user_role, question, docs)` searches in all documents and removes the forbidden ones after that. With `k=1`, a student often gets nothing, because a secret document had the best score. Even worse, the message tells how many secret documents fit. Repair it: search only in the documents that the role may read, and return only the list of titles.",
+    "hints": [
+      "Filter by the role in the first line of the function.",
+      "Also leave out documents with the score 0."
+    ],
+    "explanation": "The filter must stand before the search. Otherwise secret texts can reach the prompt, and the model can repeat them. Even the sentence that something secret exists is too much.",
+    "language": "python",
+    "starter_code": "def score(question, text):\n    return len(set(question.lower().split()) & set(text.lower().split()))\n\ndef find(user_role, question, docs, k=1):\n    best = sorted(docs, key=lambda d: score(question, d[\"text\"]), reverse=True)[:k]\n    allowed = [d[\"title\"] for d in best if user_role in d[\"roles\"]]\n    hidden = len(best) - len(allowed)\n    if hidden:\n        allowed.append(f\"{hidden} secret documents also fit\")\n    return allowed\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A student gets the best allowed document",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "docs = [\n    {\"title\": \"Salaries\", \"text\": \"cost of the guard and salary of the guard\", \"roles\": [\"manager\"]},\n    {\"title\": \"Night\", \"text\": \"call the guard at night\", \"roles\": [\"student\", \"manager\"]},\n    {\"title\": \"Food\", \"text\": \"dinner at eight\", \"roles\": [\"student\"]},\n]\ngot = find(\"student\", \"guard salary\", docs)\nassert got == [\"Night\"], \"A student got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A manager gets the secret one",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "docs = [\n    {\"title\": \"Salaries\", \"text\": \"cost of the guard and salary of the guard\", \"roles\": [\"manager\"]},\n    {\"title\": \"Night\", \"text\": \"call the guard at night\", \"roles\": [\"student\", \"manager\"]},\n    {\"title\": \"Food\", \"text\": \"dinner at eight\", \"roles\": [\"student\"]},\n]\ngot = find(\"manager\", \"guard salary\", docs)\nassert got == [\"Salaries\"], \"A manager got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Nothing about secret documents is told",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "docs = [\n    {\"title\": \"Salaries\", \"text\": \"cost of the guard and salary of the guard\", \"roles\": [\"manager\"]},\n    {\"title\": \"Night\", \"text\": \"call the guard at night\", \"roles\": [\"student\", \"manager\"]},\n    {\"title\": \"Food\", \"text\": \"dinner at eight\", \"roles\": [\"student\"]},\n]\ngot = find(\"student\", \"salary\", docs, k=3)\nassert got == [], \"A student got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-test-the-search",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: test the search with real questions",
+    "prompt": "Test your search with questions that real people would ask.",
+    "hints": [
+      "Questions of other people use other words than your documents. This is the interesting part.",
+      "A small list of words with the same meaning, such as tap and faucet, can help a lot."
+    ],
+    "explanation": "Usually, the first number is lower than expected, because people do not use the words of the book. Good repairs are a list of synonyms, better documents, or a search by meaning. Without the numbers, you would only guess.",
+    "instructions": "1. Collect ten documents of your own college or hostel, with two to five sentences each. You may also write realistic ones. Use nothing private.\n2. Ask three people for three questions each. They must not see the documents.\n3. Write down the right document for each question.\n4. Run your function `search` from `search.py` with all questions. For how many questions is the right document in the first place? For how many is it among the first two?\n5. Look at the wrong ones. Give each one a reason: other words, bad document, no document, or wrong order.\n6. Repair the most common reason, and measure again.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The two numbers before and after the repair, and the list of reasons."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The questions come from other people",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Both numbers are given, before and after",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "Each wrong question has a reason",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The repair fits the most common reason",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d23-two-truths",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: two documents disagree",
+    "prompt": "The house rules say that the gate closes at 22:00. An email from last month says 22:30. The program sometimes says one time, and sometimes the other.",
+    "hints": [
+      "Can a better model know which time is right?",
+      "Which fact about the email would help the program?"
+    ],
+    "explanation": "No model can decide which time is valid, because this is a question for the client. AI projects often bring such old conflicts to the light. A document needs a date, an owner and a status, and then the search can prefer the valid one.",
+    "instructions": "1. Is this a mistake of the search, of the model, or of the documents? Explain it in one sentence.\n2. What should the program answer until this is clear? Write the exact text.\n3. Which fields should each document get, so that this happens less often?\n4. Write the message to Meera with at most 60 words. Ask for one decision, and suggest who keeps the rules up to date.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The four answers."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The documents disagree, so the client must decide",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The text for the students names both sources or a person who can help",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The fields contain a date and a responsible person or a status",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The message asks for one clear decision",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "Somebody is responsible in the future",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d23-q-not-found",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Nothing fits",
+    "prompt": "A shop has a RAG system for its products. A customer asks about a product that does not exist. What is the best behavior?",
+    "hints": [
+      "Is there any passage that can support an answer?",
+      "What helps the customer now?"
+    ],
+    "explanation": "An honest \"I did not find this\" is a feature, and not a weakness. It keeps the trust of the customers.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The program sends all documents to the model",
+        "explanation": "This costs much, and the answer is still not there."
+      },
+      {
+        "id": "b",
+        "text": "The model describes a similar product as if it were this one",
+        "explanation": "The customer gets a wrong promise."
+      },
+      {
+        "id": "c",
+        "text": "The program shows an error page",
+        "explanation": "Nothing is broken, so this is not an error."
+      },
+      {
+        "id": "d",
+        "text": "The program says that it found nothing, and offers a contact",
+        "explanation": "This is honest and helpful."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d23-q-predict-sets",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the common words",
+    "prompt": "What does this program print?",
+    "hints": [
+      "An empty set counts as false.",
+      "`max` with a key takes the name with the most common words."
+    ],
+    "explanation": "Returns has two common words, and Sizes has one. Pay has none, so it is not in the list.",
+    "language": "python",
+    "code": "q = {\"return\", \"shoes\", \"days\"}\ndocs = {\"Returns\": {\"return\", \"days\", \"bill\"}, \"Sizes\": {\"shoes\", \"size\"}, \"Pay\": {\"card\"}}\nfound = [name for name, w in docs.items() if q & w]\nprint(found)\nprint(max(docs, key=lambda n: len(q & docs[n])))\n",
+    "expected_output": "['Returns', 'Sizes']\nReturns"
+  },
+  {
+    "id": "d23-q-rag-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "Two of them are about numbers.",
+      "One of them is the whole method."
+    ],
+    "explanation": "Documents become chunks, chunks become embeddings, and the cosine finds the best ones for RAG.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Chunk"
+      },
+      {
+        "id": "l2",
+        "text": "Embedding"
+      },
+      {
+        "id": "l3",
+        "text": "Cosine similarity"
+      },
+      {
+        "id": "l4",
+        "text": "RAG"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "A list of numbers for the meaning of a text"
+      },
+      {
+        "id": "r1",
+        "text": "A passage of a document"
+      },
+      {
+        "id": "r3",
+        "text": "A number for how similar two directions are"
+      },
+      {
+        "id": "r4",
+        "text": "Find passages first, and then answer from them"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d23-q-order-rag",
+    "type": "ordering",
+    "version": 1,
+    "title": "Build a RAG system",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Old documents give old answers, so begin there.",
+      "The last step is a check with normal code."
+    ],
+    "explanation": "The first step is often forgotten, and it decides more than the choice of the model.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Cut them into chunks with their source"
+      },
+      {
+        "id": "i3",
+        "text": "Find the best allowed chunks for a question"
+      },
+      {
+        "id": "i4",
+        "text": "Let the model answer only from these chunks"
+      },
+      {
+        "id": "i5",
+        "text": "Check that the named sources exist"
+      },
+      {
+        "id": "i1",
+        "text": "Collect the documents, and ask which ones are valid"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d23-q-fix-cut",
+    "type": "debugging",
+    "version": 1,
+    "title": "Half sentences",
+    "prompt": "`cut(text, limit)` cuts a manual into pieces. It cuts in the middle of words. Repair it: each piece holds whole sentences. A sentence ends with a period and a space. Add sentences as long as the piece has at most `limit` signs. A longer sentence stands alone.",
+    "hints": [
+      "`text.replace(\". \", \".|\").split(\"|\")` gives the sentences with their period.",
+      "Collect sentences as you collected paragraphs before."
+    ],
+    "explanation": "Half a sentence has half a meaning, and this confuses both the search and the model. Real texts have harder cases, such as \"Rs. 500\", so test with real documents.",
+    "language": "python",
+    "starter_code": "def cut(text, limit):\n    return [text[i:i + limit] for i in range(0, len(text), limit)]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "cut(\"Press A. Wait. Press B now.\", 15) gives ['Press A. Wait.', 'Press B now.']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cut(\"Press A. Wait. Press B now.\", 15)\nassert got == ['Press A. Wait.', 'Press B now.'], 'cut(\"Press A. Wait. Press B now.\", 15) should be [\\'Press A. Wait.\\', \\'Press B now.\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "cut(\"Press the large red button. Ok.\", 10) gives ['Press the large red button.', 'Ok.']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cut(\"Press the large red button. Ok.\", 10)\nassert got == ['Press the large red button.', 'Ok.'], 'cut(\"Press the large red button. Ok.\", 10) should be [\\'Press the large red button.\\', \\'Ok.\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "cut(\"One. Two.\", 50) gives ['One. Two.']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cut(\"One. Two.\", 50)\nassert got == ['One. Two.'], 'cut(\"One. Two.\", 50) should be [\\'One. Two.\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "cut(\"\", 10) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cut(\"\", 10)\nassert got == [], 'cut(\"\", 10) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-q-synonyms",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Other words, same meaning",
+    "prompt": "Customers write `phone`, but the documents say `mobile`. Write `expand(words, groups)`. `words` is a set. `groups` is a list of sets with words of the same meaning. Return a new set with all words and all words of each group that has at least one common word. Do not change the given set.",
+    "hints": [
+      "`set(words)` makes a copy.",
+      "`result |= group` adds all words of the group."
+    ],
+    "explanation": "Such a small list is easy to explain and to repair, and the client can write it. Often it helps as much as an expensive model.",
+    "language": "python",
+    "starter_code": "def expand(words, groups):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "sorted(expand({\"phone\", \"red\"}, [{\"phone\", \"mobile\"}, {\"bag\", \"case\"}])) gives ['mobile', 'phone', 'red']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = sorted(expand({\"phone\", \"red\"}, [{\"phone\", \"mobile\"}, {\"bag\", \"case\"}]))\nassert got == ['mobile', 'phone', 'red'], 'sorted(expand({\"phone\", \"red\"}, [{\"phone\", \"mobile\"}, {\"bag\", \"case\"}])) should be [\\'mobile\\', \\'phone\\', \\'red\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "sorted(expand({\"tea\"}, [])) gives ['tea']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = sorted(expand({\"tea\"}, []))\nassert got == ['tea'], 'sorted(expand({\"tea\"}, [])) should be [\\'tea\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "The given set does not change",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "w = {\"phone\"}\nexpand(w, [{\"phone\", \"mobile\"}])\nassert w == {\"phone\"}, \"The given set was changed to \" + repr(w)\n"
+      }
+    ]
+  },
+  {
+    "id": "d23-q-top",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The best products",
+    "prompt": "Write `top(question, products, k)`. `products` is a dictionary with names and embeddings. `question` is also an embedding. The score is the sum of the products of the numbers at the same place. Return the names of the `k` best ones with a score above 0, the best first. Equal scores are ordered by the name.",
+    "hints": [
+      "Collect pairs of score and name.",
+      "With a negative score in the pair, a normal sort puts the best first and orders equal ones by the name."
+    ],
+    "explanation": "The trick with the minus sign sorts the scores down and the names up. When all embeddings have the length 1, this sum is exactly the cosine similarity.",
+    "language": "python",
+    "starter_code": "def top(question, products, k):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "top([1, 0], {\"lamp\": [0.9, 0.1], \"rope\": [0.2, 0.9], \"book\": [0, 1]}, 2) gives ['lamp', 'rope']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = top([1, 0], {\"lamp\": [0.9, 0.1], \"rope\": [0.2, 0.9], \"book\": [0, 1]}, 2)\nassert got == ['lamp', 'rope'], 'top([1, 0], {\"lamp\": [0.9, 0.1], \"rope\": [0.2, 0.9], \"book\": [0, 1]}, 2) should be [\\'lamp\\', \\'rope\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "top([1, 1], {\"b\": [1, 0], \"a\": [0, 1], \"c\": [1, 1]}, 3) gives ['c', 'a', 'b']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = top([1, 1], {\"b\": [1, 0], \"a\": [0, 1], \"c\": [1, 1]}, 3)\nassert got == ['c', 'a', 'b'], 'top([1, 1], {\"b\": [1, 0], \"a\": [0, 1], \"c\": [1, 1]}, 3) should be [\\'c\\', \\'a\\', \\'b\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "top([1, 0], {\"x\": [-1, 0]}, 5) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = top([1, 0], {\"x\": [-1, 0]}, 5)\nassert got == [], 'top([1, 0], {\"x\": [-1, 0]}, 5) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

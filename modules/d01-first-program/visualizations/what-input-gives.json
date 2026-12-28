@@ -1,0 +1,21 @@
+{
+  "question": "The user types 7. What does input() + input() give when the user types 7 again?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "14",
+      "why": "This would need integers, but input() gives strings."
+    },
+    {
+      "id": "o2",
+      "text": "77",
+      "why": "Both values are strings, so + joins them.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "An error",
+      "why": "Python can join two strings without any problem."
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+[
+  {
+    "id": "d8-class-or-object",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Plan or thing?",
+    "prompt": "Which sentence is right?",
+    "hints": [
+      "Think about the plan and the houses.",
+      "What do the brackets do?"
+    ],
+    "explanation": "The class describes, and the object exists. You write the class once and build many objects.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A class can have only one object",
+        "explanation": "One plan can make as many objects as you like."
+      },
+      {
+        "id": "b",
+        "text": "All objects of a class share the same values",
+        "explanation": "Each object keeps its own values."
+      },
+      {
+        "id": "c",
+        "text": "`Ticket` is the class, and `Ticket(\"Tap\", 30)` builds an object",
+        "explanation": "The brackets build a new object from the plan."
+      },
+      {
+        "id": "d",
+        "text": "`Ticket` is an object, and each title is a class",
+        "explanation": "The plan is the class, and a title is a value."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d8-two-objects",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Two objects",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Each object starts with its own `n`.",
+      "Count the calls for `a` and for `b`."
+    ],
+    "explanation": "`a` counted two times and `b` one time. Each object has its own value `n`.",
+    "language": "python",
+    "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n\n    def add(self):\n        self.n += 1\n\na = Counter()\nb = Counter()\na.add()\na.add()\nb.add()\nprint(a.n)\nprint(b.n)\n",
+    "expected_output": "2\n1"
+  },
+  {
+    "id": "d8-first-class",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Build a Hostel class",
+    "prompt": "Write a class `Hostel`. You build it with a name and a number of beds, such as `Hostel(\"Lotus\", 40)`. It remembers both as `name` and `beds`. The method `free(students)` returns how many beds are free.",
+    "hints": [
+      "Store both values in `self` inside `__init__`.",
+      "Inside `free`, you need `self.beds`, and not only `beds`."
+    ],
+    "explanation": "`self.beds` stays with the object, while the parameter `beds` disappears when `__init__` ends. If you forget `self.`, the method cannot find the value later.",
+    "language": "python",
+    "starter_code": "class Hostel:\n    def __init__(self, name, beds):\n        pass\n\n    def free(self, students):\n        pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Hostel(\"Lotus\", 40).name gives 'Lotus'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = Hostel(\"Lotus\", 40).name\nassert got == 'Lotus', 'Hostel(\"Lotus\", 40).name should be \\'Lotus\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Hostel(\"Lotus\", 40).free(31) gives 9",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = Hostel(\"Lotus\", 40).free(31)\nassert got == 9, 'Hostel(\"Lotus\", 40).free(31) should be 9, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Hostel(\"Lily\", 10).free(10) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = Hostel(\"Lily\", 10).free(10)\nassert got == 0, 'Hostel(\"Lily\", 10).free(10) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d8-fill-class",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the class",
+    "prompt": "The class counts the keys at the gate. Fill in the gaps.",
+    "hints": [
+      "The second gap has two underscores on each side.",
+      "The last line calls the only other method."
+    ],
+    "explanation": "`class` starts the plan, `__init__` prepares the object, and `self` is the object itself. In the call `box.take()`, the object `box` becomes `self`.",
+    "template": "{{word}} KeyBox:\n    def {{start}}(self, keys):\n        self.keys = keys\n\n    def take(self):\n        {{me}}.keys -= 1\n\nbox = KeyBox(12)\nbox.{{act}}()",
+    "blanks": [
+      {
+        "id": "word",
+        "accepted": [
+          "class"
+        ],
+        "case_sensitive": true,
+        "explanation": "`class` starts the plan."
+      },
+      {
+        "id": "start",
+        "accepted": [
+          "__init__"
+        ],
+        "case_sensitive": true,
+        "explanation": "This method runs when the object is built."
+      },
+      {
+        "id": "me",
+        "accepted": [
+          "self"
+        ],
+        "case_sensitive": true,
+        "explanation": "`self` is this object."
+      },
+      {
+        "id": "act",
+        "accepted": [
+          "take"
+        ],
+        "case_sensitive": true,
+        "explanation": "The call uses the name of the method."
+      }
+    ]
+  },
+  {
+    "id": "d8-fix-self",
+    "type": "debugging",
+    "version": 1,
+    "title": "The value is not saved",
+    "prompt": "The program should print 2. It prints 0, because the method does not change the object. Repair the class.",
+    "hints": [
+      "Where does the method store the new value?",
+      "A name without `self.` is only a local variable."
+    ],
+    "explanation": "`value` was a local variable of the method, so it was lost at the end. Only `self.value` belongs to the object. Python shows no error, because both lines are allowed.",
+    "language": "python",
+    "starter_code": "class Meter:\n    def __init__(self):\n        self.value = 0\n\n    def up(self):\n        value = self.value + 1\n\nm = Meter()\nm.up()\nm.up()\nprint(m.value)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The meter shows 2",
+        "expected": {
+          "stdout": "2"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d8-guard-rule",
+    "type": "code-editor",
+    "version": 1,
+    "title": "An object that says no",
+    "prompt": "Write a class `Wallet`. It starts with `amount = 0`.\n\n- `add(rupees)` adds the money.\n- `pay(rupees)` takes the money out. If there is not enough money, it raises a `ValueError` with the text `Not enough money`, and the amount stays the same.",
+    "hints": [
+      "Check first, and change the amount after the check.",
+      "Use `raise ValueError(\"Not enough money\")`."
+    ],
+    "explanation": "The check comes before the change, so a refused payment leaves the wallet as it was. If you change first, the object is wrong when the error appears.",
+    "language": "python",
+    "starter_code": "class Wallet:\n    def __init__(self):\n        self.amount = 0\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Adding and paying",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "w = Wallet()\nw.add(100)\nw.pay(30)\nassert w.amount == 70, \"100 minus 30 is 70, but the wallet has \" + repr(w.amount)\nw.pay(70)\nassert w.amount == 0, \"You can pay everything that is in the wallet.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Paying too much is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "w = Wallet()\nw.add(10)\ntry:\n    w.pay(11)\n    message = None\nexcept ValueError as e:\n    message = str(e)\nassert message == \"Not enough money\", \"pay(11) should raise ValueError with the text Not enough money, but the text was \" + repr(message)\nassert w.amount == 10, \"The amount must stay 10 after a refused payment.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d8-step-class",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 8: A Ticket class",
+    "prompt": "The rules of a ticket move into the new file `ticket.py`. Complete the class `Ticket`:\n\n1. `Ticket(id, title, hostel, hours, status=\"open\")` remembers the five values.\n2. `priority()` returns `High`, `Medium` or `Low` with the known limits 48 and 24.\n3. `label()` returns text such as `#1 [Medium] Tap is leaking (Lotus)`.\n4. `close()` changes the status to `done`. If the ticket is already `done`, it raises a `ValueError`.\n5. `to_dict()` returns a dictionary with the five values.\n\nYour program in `app.py` can stay as it is. You will use the class in the next days.",
+    "hints": [
+      "Write five lines with `self.… = …` in `__init__`.",
+      "A method calls another method with `self.priority()`.",
+      "In `close`, check the status before you change it."
+    ],
+    "explanation": "All rules of a ticket now stand in one file. `label` asks `priority` through `self`. `to_dict` turns the object back into simple data, which is easy to save as JSON.",
+    "learn": "The methods use the values of the object: `self.hours`, `self.title` and so on.",
+    "project": "clientdesk",
+    "step": 8,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The ticket knows its priority and its label",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ticket import Ticket\nassert Ticket(1, \"Tap\", \"Lotus\", 48).priority() == \"High\", \"48 hours should be High.\"\nassert Ticket(1, \"Tap\", \"Lotus\", 24).priority() == \"Medium\", \"24 hours should be Medium.\"\nassert Ticket(1, \"Tap\", \"Lotus\", 23).priority() == \"Low\", \"23 hours should be Low.\"\ngot = Ticket(7, \"No Wi-Fi\", \"Lily\", 60).label()\nassert got == \"#7 [High] No Wi-Fi (Lily)\", \"The label was \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A ticket can be closed only once",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ticket import Ticket\nt = Ticket(1, \"Tap\", \"Lotus\", 5)\nassert t.status == \"open\", \"A new ticket should be open.\"\nt.close()\nassert t.status == \"done\", \"close() should change the status to done.\"\ntry:\n    t.close()\n    refused = False\nexcept ValueError:\n    refused = True\nassert refused, \"Closing a second time should raise a ValueError.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "to_dict gives all five values",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ticket import Ticket\ngot = Ticket(2, \"Fan\", \"Lily\", 9, \"done\").to_dict()\nassert got == {\"id\": 2, \"title\": \"Fan\", \"hostel\": \"Lily\", \"hours\": 9, \"status\": \"done\"}, \"to_dict gave \" + repr(got)\n"
+      }
+    ],
+    "files": {
+      "ticket.py": "class Ticket:\n    def __init__(self, id, title, hostel, hours, status=\"open\"):\n        self.id = id\n        # Remember the other four values too.\n\n    # Add the methods priority, label, close and to_dict.\n"
+    }
+  },
+  {
+    "id": "d8-virtual-environment",
+    "type": "practical-task",
+    "version": 1,
+    "title": "A clean room for your project",
+    "prompt": "Each project should have its own Python packages. Make a virtual environment for ClientDesk on your own computer.",
+    "hints": [
+      "If PowerShell refuses to run the script, type `Set-ExecutionPolicy -Scope Process RemoteSigned`, and try again.",
+      "Names that begin with a dot are normal names for settings files."
+    ],
+    "explanation": "Two projects can need two different versions of the same package. An environment keeps them apart. You save only the short list `requirements.txt`, because everybody can install the packages from it.",
+    "instructions": "1. Move into your folder `clientdesk` in the terminal.\n2. Make the environment with `python -m venv .venv`. On Linux, use `python3`.\n3. Switch it on. On Windows: `.venv\\Scripts\\Activate.ps1`. On Linux: `source .venv/bin/activate`.\n4. Look at the start of the line in your terminal. It now shows `(.venv)`.\n5. Install a package with `pip install flask`. You will use it in week 3.\n6. Save the list of packages with `pip freeze > requirements.txt`.\n7. Make a file with the name `.gitignore` and the single line `.venv/`. Then Git does not save the environment.\n8. Copy your new project files into the folder, and make a commit.\n9. Paste the output of `git status` and `pip list` here.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The output of `git status` and `pip list`, and one sentence about why `.venv` is not in Git."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "pip list shows Flask",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "git status does not show the folder .venv",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "requirements.txt is in the commit",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The sentence says that everybody can build the environment again from requirements.txt",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d8-fix-shared-values",
+    "type": "debugging",
+    "version": 1,
+    "title": "All rooms have the same guests",
+    "prompt": "Each room should have its own list of guests. The program should print `['Asha']` and `[]`. Both rooms show Asha. Repair the class.",
+    "hints": [
+      "Where is the list made: once for the plan, or once for each object?",
+      "Make the list inside `__init__`."
+    ],
+    "explanation": "A value directly under `class` belongs to the plan, so all objects share it. A list that you make in `__init__` is new for each object.",
+    "language": "python",
+    "starter_code": "class Room:\n    guests = []\n\n    def __init__(self, number):\n        self.number = number\n\n    def add(self, name):\n        self.guests.append(name)\n\na = Room(1)\nb = Room(2)\na.add(\"Asha\")\nprint(a.guests)\nprint(b.guests)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Only room 1 has a guest",
+        "expected": {
+          "stdout": "['Asha']\n[]"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d8-shelf-class",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: a small key desk",
+    "prompt": "Write a class `KeyDesk` for the keys of the rooms. You build it with a list of room numbers: `KeyDesk([1, 2, 3])`.\n\n- `take(room, name)` gives the key to a person. It raises a `ValueError` if the room does not exist, or if somebody already has the key.\n- `give_back(room)` brings the key back. It raises a `ValueError` if nobody has the key.\n- `who(room)` returns the name of the person with the key, or `None`.\n- `free()` returns a list of all rooms whose key is at the desk, in the original order.",
+    "hints": [
+      "The dictionary `taken` can hold the room as the key and the name as the value.",
+      "`del self.taken[room]` removes a key from a dictionary.",
+      "`self.taken.get(room)` gives `None` when the room is not there."
+    ],
+    "explanation": "The dictionary answers both questions: is the key taken, and who has it? Each method checks first and changes the data after that. The desk never reaches a state that makes no sense.",
+    "language": "python",
+    "starter_code": "class KeyDesk:\n    def __init__(self, rooms):\n        self.rooms = rooms\n        self.taken = {}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Taking and giving back",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "d = KeyDesk([1, 2, 3])\nd.take(2, \"Asha\")\nassert d.who(2) == \"Asha\", \"Asha has key 2.\"\nassert d.who(1) is None, \"Nobody has key 1.\"\nassert d.free() == [1, 3], \"The free keys are 1 and 3, but it gave \" + repr(d.free())\nd.give_back(2)\nassert d.free() == [1, 2, 3], \"All keys are back.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Wrong actions are refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "d = KeyDesk([1])\nd.take(1, \"Asha\")\ndef refused(action):\n    try:\n        action()\n    except ValueError:\n        return True\n    return False\nassert refused(lambda: d.take(1, \"Ravi\")), \"Key 1 is already taken.\"\nassert d.who(1) == \"Asha\", \"A refused take must not change the name.\"\nassert refused(lambda: d.take(9, \"Ravi\")), \"Room 9 does not exist.\"\nd.give_back(1)\nassert refused(lambda: d.give_back(1)), \"Nobody has key 1 any more.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d8-objects-from-rows",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Mix it: from rows to objects",
+    "prompt": "The class `Ticket` is ready. Write `load(rows)`. It gets a list of dictionaries with the strings `title` and `hours`, and returns a list of `Ticket` objects. Skip every row whose hours are not a number.\n\nThen write `late(tickets)`. It returns the titles of all tickets for which `is_late()` is true.",
+    "hints": [
+      "Convert the hours inside `try`.",
+      "`late` asks each object. It does not need to know the limit."
+    ],
+    "explanation": "`load` turns text into objects and handles bad data. `late` only asks `t.is_late()`, so the limit stands in one place.",
+    "language": "python",
+    "starter_code": "class Ticket:\n    def __init__(self, title, hours):\n        self.title = title\n        self.hours = hours\n\n    def is_late(self):\n        return self.hours >= 48\n\ndef load(rows):\n    pass\n\ndef late(tickets):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "One of three rows is late",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"title\": \"Tap\", \"hours\": \"50\"}, {\"title\": \"Fan\", \"hours\": \"x\"}, {\"title\": \"Door\", \"hours\": \"3\"}]\ngot = late(load(rows))\nassert got == ['Tap'], \"late(load(rows)) should be ['Tap'], but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The bad row is skipped",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"title\": \"Tap\", \"hours\": \"50\"}, {\"title\": \"Fan\", \"hours\": \"x\"}]\ngot = len(load(rows))\nassert got == 1, 'len(load(rows)) should be 1, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "late([]) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = late([])\nassert got == [], 'late([]) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d8-q-self",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What is self?",
+    "prompt": "`car.drive(10)` calls `def drive(self, km):`. What is `self`?",
+    "hints": [
+      "Look at what stands before the dot.",
+      "The method has two parameters, but the call has only one value in brackets."
+    ],
+    "explanation": "Python puts the object before the dot into `self`, and the value 10 into `km`.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The class `Car`",
+        "explanation": "The class is the plan, and not the object."
+      },
+      {
+        "id": "b",
+        "text": "The number 10",
+        "explanation": "The number 10 becomes km."
+      },
+      {
+        "id": "c",
+        "text": "The object `car`",
+        "explanation": "The object before the dot becomes self."
+      },
+      {
+        "id": "d",
+        "text": "A new, empty object",
+        "explanation": "No new object is built here."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d8-q-bus",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the bus",
+    "prompt": "What does this program print?",
+    "hints": [
+      "8 people fit into 10 seats.",
+      "When `enter` returns False, does the number change?"
+    ],
+    "explanation": "The first group fits. The second group would make 13, so the method returns False and changes nothing.",
+    "language": "python",
+    "code": "class Bus:\n    def __init__(self, seats):\n        self.seats = seats\n        self.people = 0\n\n    def enter(self, n):\n        if self.people + n > self.seats:\n            return False\n        self.people += n\n        return True\n\nbus = Bus(10)\nprint(bus.enter(8))\nprint(bus.enter(5))\nprint(bus.people)\n",
+    "expected_output": "True\nFalse\n8"
+  },
+  {
+    "id": "d8-q-fill-module",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the module",
+    "prompt": "The line at the end should run only when you start the file directly. Fill in the gaps.",
+    "hints": [
+      "The second gap has two underscores on each side.",
+      "The last gap is the name of the function."
+    ],
+    "explanation": "When another file imports this module, `__name__` is the name of the module, so the last lines do not run.",
+    "template": "def price(km):\n    {{give}} km * 12\n\nif {{name}} == \"__main__\":\n    print({{call}}(5))",
+    "blanks": [
+      {
+        "id": "give",
+        "accepted": [
+          "return"
+        ],
+        "case_sensitive": true,
+        "explanation": "The function gives a value back."
+      },
+      {
+        "id": "name",
+        "accepted": [
+          "__name__"
+        ],
+        "case_sensitive": true,
+        "explanation": "This variable tells how the file was started."
+      },
+      {
+        "id": "call",
+        "accepted": [
+          "price"
+        ],
+        "case_sensitive": true,
+        "explanation": "The program calls its own function."
+      }
+    ]
+  },
+  {
+    "id": "d8-q-order-class",
+    "type": "ordering",
+    "version": 1,
+    "title": "Build the class",
+    "prompt": "Put the lines in order.",
+    "hints": [
+      "The plan comes before the object.",
+      "`self.price` stands inside `__init__`."
+    ],
+    "explanation": "First you write the plan, then you build the object, and then you use it.",
+    "items": [
+      {
+        "id": "i5",
+        "text": "print(taxi.price)"
+      },
+      {
+        "id": "i2",
+        "text": "    def __init__(self, price):"
+      },
+      {
+        "id": "i1",
+        "text": "class Taxi:"
+      },
+      {
+        "id": "i3",
+        "text": "        self.price = price"
+      },
+      {
+        "id": "i4",
+        "text": "taxi = Taxi(12)"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "language": "python"
+  },
+  {
+    "id": "d8-q-fix-taxi",
+    "type": "debugging",
+    "version": 1,
+    "title": "The taxi forgets the kilometres",
+    "prompt": "The program should print 30. It stops with an error, because the method cannot find the value. Repair the class.",
+    "hints": [
+      "To whom does `km` belong?",
+      "Write `self.` before both names."
+    ],
+    "explanation": "The value belongs to the object, so you need `self.km` on both sides.",
+    "language": "python",
+    "starter_code": "class Taxi:\n    def __init__(self):\n        self.km = 0\n\n    def drive(self, n):\n        km = km + n\n\nt = Taxi()\nt.drive(10)\nt.drive(20)\nprint(t.km)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The taxi drove 30 kilometres",
+        "expected": {
+          "stdout": "30"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d8-q-battery",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A battery class",
+    "prompt": "Write a class `Battery`. It starts with `level = 100`. `use(n)` lowers the level by `n`, but never below 0. `is_low()` returns True when the level is below 20.",
+    "hints": [
+      "Set the start value in `__init__`.",
+      "Correct the level when it falls below 0."
+    ],
+    "explanation": "The class protects its rule: the level is never negative.",
+    "language": "python",
+    "starter_code": "class Battery:\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The level goes down",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "b = Battery()\nb.use(30)\nassert b.level == 70, \"100 minus 30 is 70.\"\nassert b.is_low() is False, \"70 is not low.\"\nb.use(51)\nassert b.is_low() is True, \"19 is low.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The level never goes below 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "b = Battery()\nb.use(150)\nassert b.level == 0, \"The level was \" + repr(b.level)\n"
+      },
+      {
+        "id": "t3",
+        "name": "20 is not low",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "b = Battery()\nb.use(80)\nassert b.is_low() is False, \"The level 20 is not below 20.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d8-q-playlist",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A playlist",
+    "prompt": "Write a class `Playlist`. It starts empty. `add(title, minutes)` adds a song. `length()` returns the sum of all minutes. `titles()` returns a list of the titles in order.",
+    "hints": [
+      "Make an empty list in `__init__`.",
+      "Each song can be a dictionary or a pair."
+    ],
+    "explanation": "The list belongs to the object, so two playlists never mix.",
+    "language": "python",
+    "starter_code": "class Playlist:\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two songs",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = Playlist()\np.add(\"A\", 3)\np.add(\"B\", 4)\nassert p.length() == 7, \"3 and 4 give 7.\"\nassert p.titles() == [\"A\", \"B\"], \"The titles were \" + repr(p.titles())\n"
+      },
+      {
+        "id": "t2",
+        "name": "Two playlists are separate",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = Playlist()\nq = Playlist()\np.add(\"A\", 3)\nassert q.length() == 0, \"The second playlist should be empty.\"\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "id": "d16-checkpoint",
+  "title": "Day 16 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d16-q-redirect",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d16-q-predict-flask",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d16-q-flask-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d16-q-fill-route",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d16-q-fix-order",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d16-q-price-route",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d16-q-feedback",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

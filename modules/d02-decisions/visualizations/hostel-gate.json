@@ -1,0 +1,153 @@
+{
+  "description": "The gate needs an ID card and a time before 9 PM.",
+  "alt": "A student stands before a hostel gate. The gate is raised only when the student has a card and it is before nine.",
+  "height": 280,
+  "scene": "night",
+  "guess": {
+    "question": "The student has a card, but it is 10 PM. Does the gate open?",
+    "after": "Try all combinations. How many of them open the gate?",
+    "options": [
+      {
+        "text": "Yes, because one answer is true"
+      },
+      {
+        "text": "No, because and needs both",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "card",
+      "label": "ID card (0 = no, 1 = yes)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    },
+    {
+      "id": "time",
+      "label": "Time of day",
+      "min": 18,
+      "max": 23,
+      "step": 1,
+      "value": 22,
+      "unit": "h"
+    }
+  ],
+  "values": [
+    {
+      "id": "open",
+      "formula": "and(card == 1, time < 21)"
+    },
+    {
+      "id": "turn",
+      "formula": "if(open, 1.35, 0)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "moon",
+      "x": 590,
+      "y": 70,
+      "h": 50
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 520,
+      "y": 235,
+      "h": 140
+    },
+    {
+      "kind": "object",
+      "name": "student",
+      "x": 150,
+      "y": 235,
+      "h": 130
+    },
+    {
+      "kind": "object",
+      "name": "bank_card",
+      "x": 215,
+      "y": 160,
+      "h": 32,
+      "when": "round(card) == 1"
+    },
+    {
+      "kind": "rect",
+      "x": 330,
+      "y": 130,
+      "w": 16,
+      "h": 105,
+      "fill": "dark"
+    },
+    {
+      "kind": "line",
+      "x1": 338,
+      "y1": 140,
+      "x2": "338 + 100 * cos(turn)",
+      "y2": "140 - 100 * sin(turn)",
+      "stroke": "red",
+      "width": 9
+    },
+    {
+      "kind": "text",
+      "x": 110,
+      "y": 40,
+      "text": "has card: {card}",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "text",
+      "x": 300,
+      "y": 40,
+      "text": "time: {time}:00",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 80,
+      "text": "The gate is open",
+      "size": 20,
+      "fill": "white",
+      "when": "open"
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 80,
+      "text": "The gate is closed",
+      "size": 20,
+      "fill": "white",
+      "when": "not(open)"
+    }
+  ],
+  "messages": [
+    {
+      "when": "open",
+      "text": "Both answers are true, so the gate opens.",
+      "tone": "success"
+    },
+    {
+      "when": "and(card == 1, time >= 21)",
+      "text": "The card is there, but it is too late.",
+      "tone": "danger"
+    },
+    {
+      "when": "time < 21",
+      "text": "The time is fine, but the card is missing.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Both answers are false.",
+      "tone": "danger"
+    }
+  ]
+}

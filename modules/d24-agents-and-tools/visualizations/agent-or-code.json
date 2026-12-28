@@ -1,0 +1,51 @@
+{
+  "description": "An agent or normal code?",
+  "groups": [
+    {
+      "id": "a",
+      "label": "An agent can help"
+    },
+    {
+      "id": "c",
+      "label": "Normal code"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Send the report every Monday at 8",
+      "group": "c",
+      "why": "The steps are always the same."
+    },
+    {
+      "id": "i2",
+      "text": "Find out why one student has five open tickets",
+      "group": "a",
+      "why": "The way depends on what it finds."
+    },
+    {
+      "id": "i3",
+      "text": "Compare two lists of students",
+      "group": "c",
+      "why": "You built this on day 14."
+    },
+    {
+      "id": "i4",
+      "text": "Collect everything about one unclear complaint from three systems",
+      "group": "a",
+      "why": "The next step depends on the last result."
+    },
+    {
+      "id": "i5",
+      "text": "Save a form into the database",
+      "group": "c",
+      "why": "This needs no decision."
+    },
+    {
+      "id": "i6",
+      "text": "Calculate the rent of 1,200 students",
+      "group": "c",
+      "why": "It must be exact and always the same."
+    }
+  ]
+}

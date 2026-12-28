@@ -1,0 +1,21 @@
+{
+  "question": "app.run(debug=True) shows the full error on the page. When is this right?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Only on your own computer",
+      "why": "The error page shows your code, and it can even run commands.",
+      "correct": true
+    },
+    {
+      "id": "o2",
+      "text": "Always, because errors are easier to repair",
+      "why": "Visitors would also see your code and your secrets."
+    },
+    {
+      "id": "o3",
+      "text": "Only for the manager",
+      "why": "The server cannot know who opens the page."
+    }
+  ]
+}

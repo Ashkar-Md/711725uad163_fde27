@@ -1,0 +1,97 @@
+{
+  "description": "A weak version answers 7 of 10 cases right. How sure is your test?",
+  "alt": "A gauge shows the chance that the weak version passes all test cases by luck. With 3 cases it is about a third, and with 20 cases it is almost zero.",
+  "height": 220,
+  "guess": {
+    "question": "A version is right in 70 percent of the cases. How often does it pass a test with 3 cases without any mistake?",
+    "after": "Add cases until luck is almost impossible.",
+    "options": [
+      {
+        "text": "Never"
+      },
+      {
+        "text": "About one time in three",
+        "correct": true
+      },
+      {
+        "text": "Always"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Number of test cases",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "luck",
+      "formula": "round(100 * 0.7 ^ round(n))"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "50 + 36 * (k % 15)",
+      "y": "60 + 42 * floor(k / 15)",
+      "h": 28,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 30
+        }
+      ],
+      "when": "k < n",
+      "fill": "yellow"
+    },
+    {
+      "kind": "rect",
+      "x": 60,
+      "y": 130,
+      "w": 520,
+      "h": 40,
+      "fill": "light",
+      "round": 8
+    },
+    {
+      "kind": "rect",
+      "x": 60,
+      "y": 130,
+      "w": "2 + 518 * luck / 100",
+      "h": 40,
+      "fill": "red",
+      "round": 8
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 200,
+      "text": "The weak version looks perfect in {luck} of 100 tests",
+      "size": 20
+    }
+  ],
+  "messages": [
+    {
+      "when": "n < 6",
+      "text": "Luck alone can make this version look perfect.",
+      "tone": "danger"
+    },
+    {
+      "when": "n < 13",
+      "text": "Luck is still possible.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "If a version passes this many cases, it is probably really better.",
+      "tone": "success"
+    }
+  ]
+}

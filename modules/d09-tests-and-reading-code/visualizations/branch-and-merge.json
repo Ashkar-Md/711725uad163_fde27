@@ -1,0 +1,158 @@
+{
+  "description": "A new feature grows on its own branch.",
+  "nodes": [
+    {
+      "id": "main",
+      "label": "main: always works",
+      "icon": "branch",
+      "x": 14,
+      "y": 30
+    },
+    {
+      "id": "work",
+      "label": "Branch: new-limit",
+      "icon": "branch",
+      "x": 50,
+      "y": 75
+    },
+    {
+      "id": "review",
+      "label": "Review by a friend",
+      "icon": "person",
+      "x": 86,
+      "y": 30
+    }
+  ],
+  "links": [
+    {
+      "id": "start",
+      "from": "main",
+      "to": "work"
+    },
+    {
+      "id": "ask",
+      "from": "work",
+      "to": "review"
+    },
+    {
+      "id": "merge",
+      "from": "review",
+      "to": "main"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "The review is good",
+      "steps": [
+        {
+          "caption": "git switch -c new-limit starts a branch.",
+          "flows": [
+            {
+              "link": "start",
+              "label": "copy"
+            }
+          ],
+          "focus": [
+            "work"
+          ]
+        },
+        {
+          "caption": "You commit on the branch. main does not change.",
+          "focus": [
+            "work"
+          ],
+          "nodes": {
+            "work": {
+              "status": "busy"
+            },
+            "main": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "A friend reads your changes.",
+          "flows": [
+            {
+              "link": "ask",
+              "label": "changes"
+            }
+          ],
+          "focus": [
+            "review"
+          ]
+        },
+        {
+          "caption": "git merge new-limit brings the work into main.",
+          "flows": [
+            {
+              "link": "merge",
+              "label": "new limit",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "main"
+          ],
+          "nodes": {
+            "work": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "The review finds a mistake",
+      "steps": [
+        {
+          "caption": "You commit on the branch.",
+          "focus": [
+            "work"
+          ],
+          "nodes": {
+            "work": {
+              "status": "busy"
+            },
+            "main": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "A friend reads it and finds a wrong limit.",
+          "flows": [
+            {
+              "link": "ask",
+              "label": "changes"
+            }
+          ],
+          "focus": [
+            "review"
+          ],
+          "nodes": {
+            "review": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "caption": "You repair the branch. main was safe all the time.",
+          "focus": [
+            "work"
+          ],
+          "nodes": {
+            "work": {
+              "status": "ok"
+            },
+            "review": {
+              "status": "idle"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

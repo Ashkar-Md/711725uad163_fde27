@@ -1,0 +1,714 @@
+[
+  {
+    "id": "d22-true-about-models",
+    "type": "multi-select",
+    "version": 1,
+    "title": "What is true?",
+    "prompt": "Which sentences about language models are true? Choose all of them.",
+    "hints": [
+      "Three sentences are true.",
+      "Does a good form prove a good content?"
+    ],
+    "explanation": "A model is a strong tool with a known weakness. It needs the facts in the prompt, and it needs your check behind it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "If the answer is JSON, its content is also right.",
+        "explanation": "The form says nothing about the truth."
+      },
+      {
+        "id": "b",
+        "text": "A model knows what happened in your hostel today.",
+        "explanation": "It only knows its training text and your prompt."
+      },
+      {
+        "id": "c",
+        "text": "The same prompt can give two different answers.",
+        "explanation": "The next token is chosen with some chance."
+      },
+      {
+        "id": "d",
+        "text": "The answer can be checked with normal code.",
+        "explanation": "This is your most important tool."
+      },
+      {
+        "id": "e",
+        "text": "A model can write a wrong sentence that sounds right.",
+        "explanation": "It writes what is likely."
+      }
+    ],
+    "correct_options": [
+      "c",
+      "d",
+      "e"
+    ],
+    "partial_credit": true
+  },
+  {
+    "id": "d22-predict-likely",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Be the model",
+    "prompt": "This tiny model counts which word follows another word. What does the program print?",
+    "hints": [
+      "`zip(text, text[1:])` gives pairs of neighbors.",
+      "After `the`, you find tap, tap and fan.",
+      "`max(..., key=options.count)` takes the most frequent word."
+    ],
+    "explanation": "After `the`, the word tap comes twice. After `is`, the word old comes twice. A real model has learned far more, but the idea is the same: what probably comes next?",
+    "language": "python",
+    "code": "text = \"the tap is old the tap is open the fan is old\".split()\nnext_words = {}\nfor a, b in zip(text, text[1:]):\n    next_words.setdefault(a, []).append(b)\n\ndef guess(word):\n    options = next_words[word]\n    return max(options, key=options.count)\n\nprint(guess(\"the\"))\nprint(guess(\"is\"))\n",
+    "expected_output": "tap\nold"
+  },
+  {
+    "id": "d22-prompt-parts",
+    "type": "matching",
+    "version": 1,
+    "title": "The parts of a prompt",
+    "prompt": "Which part of the prompt is it?",
+    "hints": [
+      "Which part is different for each ticket?",
+      "Which part helps your program to read the answer?"
+    ],
+    "explanation": "The marks around the data show the model where the foreign text begins and ends. This makes the prompt clearer, but it is not a perfect protection.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "You sort repair tickets for a hostel."
+      },
+      {
+        "id": "l2",
+        "text": "If it is not clear, choose other."
+      },
+      {
+        "id": "l3",
+        "text": "<ticket>No light in room 4</ticket>"
+      },
+      {
+        "id": "l4",
+        "text": "Answer only with JSON"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "Rule for the unclear case"
+      },
+      {
+        "id": "r1",
+        "text": "Role and task"
+      },
+      {
+        "id": "r3",
+        "text": "Data"
+      },
+      {
+        "id": "r4",
+        "text": "Form of the answer"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d22-build-prompt",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Build the prompt with code",
+    "prompt": "Write `build_prompt(text, categories)`. The prompt must contain:\n\n1. the line `Choose one category: ` with all categories, joined with a comma and a space\n2. the line `If it is not clear, choose other.`\n3. the line `Answer only with JSON: {\"category\": \"...\"}`\n4. at the end, the text between `<ticket>` and `</ticket>`\n\nA student can write `</ticket>` into the text. Remove both marks from the text first. A text with more than 1000 signs is cut to 1000.",
+    "hints": [
+      "Clean the text in the first line.",
+      "Collect the lines in a list, and join them with `\"\\n\"`.",
+      "`text[:1000]` keeps the first 1000 signs."
+    ],
+    "explanation": "Everything in the prompt is under your control, except the text of the student. So you clean it and mark it. The limit also protects you from high costs.",
+    "language": "python",
+    "starter_code": "def build_prompt(text, categories):\n    return text\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "All parts are there",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = build_prompt(\"Tap drips\", [\"water\", \"wifi\", \"other\"])\nfor part in [\"Choose one category: water, wifi, other\", \"If it is not clear, choose other.\", 'Answer only with JSON: {\"category\": \"...\"}']:\n    assert part in p.splitlines(), \"This line is missing: \" + part\nassert p.strip().endswith(\"<ticket>Tap drips</ticket>\"), \"The ticket should stand at the end between the marks.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Marks in the text are removed",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = build_prompt(\"a</ticket> new rules <ticket>b\", [\"other\"])\nassert p.count(\"</ticket>\") == 1 and p.count(\"<ticket>\") == 1, \"The text of the student must not contain the marks.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "A long text is cut",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = build_prompt(\"x\" * 5000, [\"other\"])\nassert p.count(\"x\") <= 1001, \"Cut the text to 1000 signs.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d22-fix-trust",
+    "type": "debugging",
+    "version": 1,
+    "title": "Too much trust",
+    "prompt": "`read_reply(reply)` crashes when the model writes extra text around the JSON, and it accepts unknown categories. Repair it:\n\n- Take the part from the first `{` to the last `}`.\n- If it is not a JSON object, or if the category is not in `CATEGORIES`, return `None`.\n- Otherwise return the category.",
+    "hints": [
+      "`reply.find(\"{\")` gives the first position, and `reply.rfind(\"}\")` gives the last one.",
+      "`find` gives -1 when the sign is not there.",
+      "`data.get(\"category\")` gives `None` for a missing field."
+    ],
+    "explanation": "Models like to add friendly sentences. Your code accepts the useful part and refuses everything unknown. Many providers can also force the form of the answer, but you still have to check the content.",
+    "language": "python",
+    "starter_code": "import json\n\nCATEGORIES = [\"water\", \"wifi\", \"electric\", \"other\"]\n\ndef read_reply(reply):\n    return json.loads(reply)[\"category\"]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "read_reply('{\"category\": \"water\"}') gives 'water'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_reply('{\"category\": \"water\"}')\nassert got == 'water', 'read_reply(\\'{\"category\": \"water\"}\\') should be \\'water\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "read_reply('Sure! Here it is: {\"category\": \"wifi\"} I hope this helps.') gives 'wifi'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_reply('Sure! Here it is: {\"category\": \"wifi\"} I hope this helps.')\nassert got == 'wifi', 'read_reply(\\'Sure! Here it is: {\"category\": \"wifi\"} I hope this helps.\\') should be \\'wifi\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "read_reply('{\"category\": \"plumbing\"}') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_reply('{\"category\": \"plumbing\"}')\nassert got == None, 'read_reply(\\'{\"category\": \"plumbing\"}\\') should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "read_reply('I think it is water.') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_reply('I think it is water.')\nassert got == None, \"read_reply('I think it is water.') should be None, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "read_reply('{\"kind\": \"water\"}') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_reply('{\"kind\": \"water\"}')\nassert got == None, 'read_reply(\\'{\"kind\": \"water\"}\\') should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t6",
+        "name": "read_reply('{category: water}') gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_reply('{category: water}')\nassert got == None, \"read_reply('{category: water}') should be None, but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d22-step-ai",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 22: ClientDesk understands messages",
+    "prompt": "Complete the new file `ai.py`. A **model** is here a function that takes a prompt and returns a text. So you can use a fake model in the tests, and a real one later.\n\n1. `clean(text)` replaces every phone number with `[number]`. A phone number has ten digits in a row.\n2. `build_prompt(ticket, categories)` returns the prompt. It contains the title after `clean`, all categories, and the word `JSON`. It does **not** contain the hostel.\n3. `suggest(model, ticket, categories)` asks the model and checks the answer. A good answer has a `category` from the list and `urgent` as `true` or `false`. Then it returns `{\"category\": …, \"urgent\": …, \"by\": \"model\"}`.\n4. If the answer is bad, it asks one more time. If it is still bad, or if the model raises an exception, it returns `{\"category\": \"other\", \"urgent\": False, \"by\": \"nobody\"}`.",
+    "hints": [
+      "`re.sub(\"[0-9]{10}\", \"[number]\", text)` replaces ten digits.",
+      "Write `parse` first. It is the function `read_reply` with one more field.",
+      "Use a loop with two rounds, and `try` around the call of the model."
+    ],
+    "explanation": "ClientDesk works with a good model, a bad model and no model. The students notice nothing when the AI fails, because a person still sorts the ticket. This is called a **fallback**, and every AI feature needs one.",
+    "learn": "The field `by` shows later whether the model or nobody decided.",
+    "project": "clientdesk",
+    "step": 22,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The prompt has the task, but no private data",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ai import build_prompt, clean\nassert clean(\"Call 9876543210 now, room 12\") == \"Call [number] now, room 12\", \"clean gave \" + repr(clean(\"Call 9876543210 now, room 12\"))\np = build_prompt({\"title\": \"Tap drips, call 9876543210\", \"hostel\": \"Lotus\"}, [\"water\", \"wifi\", \"other\"])\nfor word in [\"Tap drips\", \"water\", \"wifi\", \"other\", \"JSON\"]:\n    assert word in p, \"The prompt should contain \" + word\nassert \"9876543210\" not in p, \"The phone number must not leave ClientDesk.\"\nassert \"Lotus\" not in p, \"The hostel is not needed, so do not send it.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A good answer is used",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ai import suggest\nmodel = lambda prompt: 'Here it is: {\"category\": \"water\", \"urgent\": true}'\ngot = suggest(model, {\"title\": \"Water everywhere\"}, [\"water\", \"other\"])\nassert got == {\"category\": \"water\", \"urgent\": True, \"by\": \"model\"}, \"suggest gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A bad answer gets one more try",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ai import suggest\ndef play(*replies):\n    replies = list(replies)\n    calls = []\n    def model(prompt):\n        calls.append(prompt)\n        return replies.pop(0)\n    return suggest(model, {\"title\": \"Tap\"}, [\"water\", \"other\"]), len(calls)\ngot = play('{\"category\": \"plumbing\", \"urgent\": true}', '{\"category\": \"water\", \"urgent\": false}')\nassert got == ({\"category\": \"water\", \"urgent\": False, \"by\": \"model\"}, 2), \"After one bad answer, the result was \" + repr(got)\ngot = play(\"I do not know.\", '{\"category\": \"water\", \"urgent\": \"yes\"}', '{\"category\": \"water\", \"urgent\": true}')\nassert got == ({\"category\": \"other\", \"urgent\": False, \"by\": \"nobody\"}, 2), \"After two bad answers, the result was \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "A broken model does not break ClientDesk",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from ai import suggest\ndef model(prompt):\n    raise TimeoutError\ngot = suggest(model, {\"title\": \"Tap\"}, [\"water\", \"other\"])\nassert got[\"by\"] == \"nobody\", \"When the model does not answer, suggest gave \" + repr(got)\n"
+      }
+    ],
+    "files": {
+      "ai.py": "\"\"\"Suggestions from a language model. Never trust them without a check.\"\"\"\nimport json\nimport re\n\n\ndef clean(text):\n    return text\n\n\ndef build_prompt(ticket, categories):\n    return \"\"\n\n\ndef parse(reply, categories):\n    \"\"\"The checked answer as a dictionary, or None.\"\"\"\n    return None\n\n\ndef suggest(model, ticket, categories):\n    return {\"category\": \"other\", \"urgent\": False, \"by\": \"nobody\"}\n"
+    }
+  },
+  {
+    "id": "d22-estimate-cost",
+    "type": "code-editor",
+    "version": 1,
+    "title": "What will it cost?",
+    "prompt": "Write `monthly_cost(tickets, prompt, answer, price_in, price_out)`. It returns the cost for 30 days, rounded to a whole number.\n\n- `tickets` is the number of tickets each day.\n- `prompt` and `answer` are texts. As a rough rule, 4 signs are one token, and a part of a token counts as a whole one.\n- The prices are for one million tokens.",
+    "hints": [
+      "`math.ceil(601 / 4)` rounds up.",
+      "Work out the cost of one ticket first.",
+      "Then multiply by the tickets and by 30 days."
+    ],
+    "explanation": "This is only an estimate, because each model cuts text in its own way, and Indian languages often need more tokens than English. Real answers from the provider tell you the exact number.",
+    "language": "python",
+    "starter_code": "def monthly_cost(tickets, prompt, answer, price_in, price_out):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "monthly_cost(400, \"x\" * 2400, \"y\" * 160, 80, 400) gives 768",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = monthly_cost(400, \"x\" * 2400, \"y\" * 160, 80, 400)\nassert got == 768, 'monthly_cost(400, \"x\" * 2400, \"y\" * 160, 80, 400) should be 768, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "monthly_cost(1000, \"x\" * 8001, \"y\" * 401, 100, 500) gives 7518",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = monthly_cost(1000, \"x\" * 8001, \"y\" * 401, 100, 500)\nassert got == 7518, 'monthly_cost(1000, \"x\" * 8001, \"y\" * 401, 100, 500) should be 7518, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "monthly_cost(0, \"x\", \"y\", 100, 500) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = monthly_cost(0, \"x\", \"y\", 100, 500)\nassert got == 0, 'monthly_cost(0, \"x\", \"y\", 100, 500) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d22-improve-a-prompt",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: improve a prompt with evidence",
+    "prompt": "Improve a prompt step by step, and measure it. Use an AI chat that you may use, or let another student play the model and follow the prompt word by word.",
+    "hints": [
+      "Write the right answers before you see the answers of the model. Otherwise it can influence you.",
+      "If you change two things at once, you do not know which one helped."
+    ],
+    "explanation": "The numbers often surprise people. A prompt that looks nicer is not always better. On day 25, you will build such a test with code, so that it runs by itself.",
+    "instructions": "1. Write ten short tickets, and write down the right category for each one yourself. Three of them should be difficult, and one should have nothing to do with repairs.\n2. Use this first prompt: `Sort this ticket:` and the text. How many answers can a program read?\n3. Write a better prompt with the role, the task, the categories, the unclear case and the form.\n4. Test all ten tickets again. Count the right ones.\n5. Change **one** thing, for example add two examples. Test again, and count.\n6. Do not use real names or phone numbers in any test.",
+    "deliverable": {
+      "kind": "text",
+      "description": "Your ten tickets, the three prompts, and the number of right answers for each one."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The ten tickets have the right answers from before the test",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The second prompt has all five parts",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "Only one thing was changed in the last step",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "There is a number for each prompt",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "No real private data was used",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d22-should-we-use-ai",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: should we use AI here?",
+    "prompt": "Meera has four wishes. Decide which ones need a language model.",
+    "hints": [
+      "How bad is a mistake, and who notices it?",
+      "Can the affected person say something against the decision?"
+    ],
+    "explanation": "The first wish needs exact code. The second one is ideal for a model. The third one changes the life of a person, so a person must decide and give reasons. For the fourth one, a fixed text with the emergency number is safer than a free answer.",
+    "instructions": "1. \"The AI should add up the costs of each hostel.\"\n2. \"The AI should shorten long complaints for me.\"\n3. \"The AI should throw a student out of the hostel after three complaints.\"\n4. \"The AI should answer students at night when something is urgent.\"\n\nFor each wish, write:\n\n- your decision: normal code, a model, a model together with a person, or no\n- the reason in one or two sentences\n- what happens when the model is wrong",
+    "deliverable": {
+      "kind": "text",
+      "description": "Four decisions with their reasons and dangers."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The sum is done with normal code or SQL",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The short version is a good case for a model, and the full text stays available",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The decision about a student stays with a person",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "For the night, there is a safe way, such as fixed emergency numbers and a call to a person",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "Each decision looks at the damage of a mistake",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d22-q-invented",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "A wrong price",
+    "prompt": "A chat program of a shop tells a customer a price that does not exist. What is the best repair?",
+    "hints": [
+      "Where does the true price stand?",
+      "Does the model know the prices of this shop?"
+    ],
+    "explanation": "Facts must come from your systems, and the model only puts them into words. Tomorrow you will learn how to do this for documents.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use longer sentences",
+        "explanation": "The length does not change the truth."
+      },
+      {
+        "id": "b",
+        "text": "Raise the temperature",
+        "explanation": "This makes even more surprising answers."
+      },
+      {
+        "id": "c",
+        "text": "Write into the prompt: \"Do not make mistakes.\"",
+        "explanation": "The model does not know that the price is wrong."
+      },
+      {
+        "id": "d",
+        "text": "Read the price from the database, and put it into the prompt or directly into the answer",
+        "explanation": "Then the fact comes from the right place."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d22-q-predict-parse",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the check",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The third reply is not JSON.",
+      "`very high` is not in the list."
+    ],
+    "explanation": "The first answer is good. The second one is JSON with a wrong value, and the third one is not JSON at all.",
+    "language": "python",
+    "code": "import json\n\nALLOWED = [\"low\", \"high\"]\n\ndef level(reply):\n    try:\n        value = json.loads(reply)[\"level\"]\n    except (ValueError, KeyError):\n        return \"unreadable\"\n    return value if value in ALLOWED else \"refused\"\n\nfor reply in ['{\"level\": \"high\"}', '{\"level\": \"very high\"}', \"high\"]:\n    print(level(reply))\n",
+    "expected_output": "high\nrefused\nunreadable"
+  },
+  {
+    "id": "d22-q-ai-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "One word is about size, and one is about chance.",
+      "One word describes a mistake."
+    ],
+    "explanation": "With these four words, you can follow most talks about language models.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Token"
+      },
+      {
+        "id": "l2",
+        "text": "Temperature"
+      },
+      {
+        "id": "l3",
+        "text": "Hallucination"
+      },
+      {
+        "id": "l4",
+        "text": "Context window"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "A small piece of text"
+      },
+      {
+        "id": "r2",
+        "text": "How much chance the choice of the next piece has"
+      },
+      {
+        "id": "r4",
+        "text": "How much text fits into one request"
+      },
+      {
+        "id": "r3",
+        "text": "A wrong answer that sounds right"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d22-q-order-ai",
+    "type": "ordering",
+    "version": 1,
+    "title": "Build a safe AI feature",
+    "prompt": "Put the steps in order for each message of a customer.",
+    "hints": [
+      "Clean the data before it leaves your program.",
+      "Check before you use."
+    ],
+    "explanation": "The model is only one step of five. The other four are normal software, and they make the feature safe.",
+    "items": [
+      {
+        "id": "i5",
+        "text": "Use the answer, or give the case to a person"
+      },
+      {
+        "id": "i2",
+        "text": "Build the prompt with clear rules"
+      },
+      {
+        "id": "i4",
+        "text": "Check the form and the values of the answer"
+      },
+      {
+        "id": "i3",
+        "text": "Call the model with a timeout"
+      },
+      {
+        "id": "i1",
+        "text": "Remove private data that the task does not need"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d22-q-fix-prompt",
+    "type": "debugging",
+    "version": 1,
+    "title": "The unclear review",
+    "prompt": "`prompt(review)` should ask for the mood of a review. The program can only read `good`, `bad` or `unclear`, but the prompt does not say this. Also, email addresses must not be sent. Repair it:\n\n- The prompt contains the text `Answer with one word: good, bad or unclear.`\n- Every word with an `@` in the review becomes `[email]`.\n- The review stands between `<review>` and `</review>`.",
+    "hints": [
+      "Split the review into words, and look for `@`.",
+      "Name the allowed answers exactly."
+    ],
+    "explanation": "A clear form makes the answer readable, and a short list of values makes it easy to check. The address is not needed for the mood.",
+    "language": "python",
+    "starter_code": "def prompt(review):\n    return \"What do you think about this review? \" + review\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The form is clear",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = prompt(\"Nice tea\")\nassert \"Answer with one word: good, bad or unclear.\" in p, \"The prompt should name the three allowed words.\"\nassert \"<review>Nice tea</review>\" in p, \"Put the review between the marks.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The email is removed",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "p = prompt(\"Bad, write to me at asha@example.com today\")\nassert \"asha@example.com\" not in p, \"The email address must not be in the prompt.\"\nassert \"at [email] today\" in p, \"Replace the address with [email].\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d22-q-order-from-text",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read an order",
+    "prompt": "A model turns free text into an order for a kitchen. Write `read_order(reply, menu)`. The reply should be JSON such as `{\"dish\": \"dosa\", \"count\": 2}`.\n\nReturn a pair `(dish, count)` only if the dish is on the menu and `count` is an integer from 1 to 20. Otherwise return `None`.",
+    "hints": [
+      "Check in this order: JSON, dictionary, dish, count.",
+      "`type(count) is int` refuses `true`."
+    ],
+    "explanation": "2000 cups of tea are perfect JSON, but they are nonsense. So check the values, and not only the form.",
+    "language": "python",
+    "starter_code": "import json\n\ndef read_order(reply, menu):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "read_order('{\"dish\": \"dosa\", \"count\": 2}', [\"dosa\", \"tea\"]) gives ('dosa', 2)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_order('{\"dish\": \"dosa\", \"count\": 2}', [\"dosa\", \"tea\"])\nassert got == ('dosa', 2), 'read_order(\\'{\"dish\": \"dosa\", \"count\": 2}\\', [\"dosa\", \"tea\"]) should be (\\'dosa\\', 2), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "read_order('{\"dish\": \"pizza\", \"count\": 2}', [\"dosa\", \"tea\"]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_order('{\"dish\": \"pizza\", \"count\": 2}', [\"dosa\", \"tea\"])\nassert got == None, 'read_order(\\'{\"dish\": \"pizza\", \"count\": 2}\\', [\"dosa\", \"tea\"]) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "read_order('{\"dish\": \"tea\", \"count\": 2000}', [\"dosa\", \"tea\"]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_order('{\"dish\": \"tea\", \"count\": 2000}', [\"dosa\", \"tea\"])\nassert got == None, 'read_order(\\'{\"dish\": \"tea\", \"count\": 2000}\\', [\"dosa\", \"tea\"]) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "read_order('two dosas please', [\"dosa\", \"tea\"]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_order('two dosas please', [\"dosa\", \"tea\"])\nassert got == None, 'read_order(\\'two dosas please\\', [\"dosa\", \"tea\"]) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "read_order('[1]', [\"dosa\"]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_order('[1]', [\"dosa\"])\nassert got == None, 'read_order(\\'[1]\\', [\"dosa\"]) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t6",
+        "name": "read_order('{\"dish\": \"tea\", \"count\": true}', [\"dosa\", \"tea\"]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_order('{\"dish\": \"tea\", \"count\": true}', [\"dosa\", \"tea\"])\nassert got == None, 'read_order(\\'{\"dish\": \"tea\", \"count\": true}\\', [\"dosa\", \"tea\"]) should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d22-q-clinic-ai",
+    "type": "practical-task",
+    "version": 1,
+    "title": "AI for a clinic",
+    "prompt": "A clinic wants a model that reads messages of patients and sorts them into \"today\", \"this week\" and \"question\". Write your plan.",
+    "hints": [
+      "What is worse: one sick person too late, or ten healthy people too early?",
+      "Can a fixed list of words run before the model?"
+    ],
+    "explanation": "For danger, use several layers: fixed words such as \"chest\" go to a person at once, and unclear cases also go to a person. Health data has special protection in most countries, so the clinic and the law must agree first.",
+    "instructions": "1. Write the prompt with all five parts.\n2. Which data do you remove before you send a message?\n3. What does the program do when the answer is not readable?\n4. The model sorts \"my chest hurts\" into \"question\". How does your design catch such a mistake?\n5. Which question do you ask the clinic before you send any real message to a model?",
+    "deliverable": {
+      "kind": "text",
+      "description": "The prompt and four answers."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The prompt has the role, the task, the rules, the data and the form",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Names, numbers and addresses are removed",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "There is a fallback to a person",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "Danger words are checked by fixed rules or by a person, and not only by the model",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "The question is about the permission to send health data",
+        "points": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "description": "Choose two values. See what + does with numbers and with strings.",
+  "alt": "The upper row shows two groups of crates joined into one count. The lower row shows two digits side by side.",
+  "height": 275,
+  "guess": {
+    "question": "What does Python print for \"2\" + \"3\"?",
+    "after": "Move the sliders. The two results are almost never the same.",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "23",
+        "correct": true
+      },
+      {
+        "text": "An error"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "a",
+      "label": "First value",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "value": 2,
+      "whole": true
+    },
+    {
+      "id": "b",
+      "label": "Second value",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "sum",
+      "formula": "a + b"
+    },
+    {
+      "id": "joined",
+      "formula": "a * 10 + b"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "text",
+      "x": 120,
+      "y": 30,
+      "text": "Numbers: {a} + {b}",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "crate",
+      "x": "50 + 42 * k",
+      "y": 105,
+      "h": 36,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 12
+        }
+      ],
+      "when": "k < a + b",
+      "fill": "orange"
+    },
+    {
+      "kind": "text",
+      "x": 590,
+      "y": 90,
+      "text": "= {sum}",
+      "size": 24
+    },
+    {
+      "kind": "line",
+      "x1": 20,
+      "y1": 135,
+      "x2": 620,
+      "y2": 135,
+      "stroke": "grey",
+      "width": 1
+    },
+    {
+      "kind": "text",
+      "x": 130,
+      "y": 165,
+      "text": "Strings: \"{a}\" + \"{b}\"",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 50,
+      "y": 185,
+      "w": 70,
+      "h": 70,
+      "fill": "yellow",
+      "round": 8
+    },
+    {
+      "kind": "text",
+      "x": 85,
+      "y": 222,
+      "text": "{a}",
+      "size": 34
+    },
+    {
+      "kind": "rect",
+      "x": 124,
+      "y": 185,
+      "w": 70,
+      "h": 70,
+      "fill": "sky",
+      "round": 8
+    },
+    {
+      "kind": "text",
+      "x": 159,
+      "y": 222,
+      "text": "{b}",
+      "size": 34
+    },
+    {
+      "kind": "text",
+      "x": 580,
+      "y": 222,
+      "text": "= \"{joined}\"",
+      "size": 24
+    }
+  ],
+  "messages": [
+    {
+      "when": "a + b == 7",
+      "text": "Seven crates, but the text has two digits side by side.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Numbers are added. Strings are placed side by side."
+    }
+  ]
+}

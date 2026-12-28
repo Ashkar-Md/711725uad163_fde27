@@ -1,0 +1,36 @@
+{
+  "description": "What good documentation says about one address.",
+  "layout": "flow",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "Address and method",
+      "detail": "What do I send, and to which address?",
+      "code": "POST /api/tickets"
+    },
+    {
+      "id": "p2",
+      "label": "Fields",
+      "detail": "Which fields exist, which are needed, and what may they contain?",
+      "code": "title: text, needed\nhours: whole number, 0 or more"
+    },
+    {
+      "id": "p3",
+      "label": "Example",
+      "detail": "A complete request that I can copy.",
+      "code": "curl -X POST -H \"Content-Type: application/json\" -d \"{\\\"title\\\": \\\"Tap\\\", \\\"hostel\\\": \\\"Lotus\\\"}\" https://desk.example.com/api/tickets"
+    },
+    {
+      "id": "p4",
+      "label": "Answer",
+      "detail": "What comes back when it works?",
+      "code": "201 {\"id\": 8, \"title\": \"Tap\", …}"
+    },
+    {
+      "id": "p5",
+      "label": "Errors",
+      "detail": "Which codes are possible, and what do they mean?",
+      "code": "400: a field is wrong"
+    }
+  ]
+}

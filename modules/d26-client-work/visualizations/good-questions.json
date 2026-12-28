@@ -1,0 +1,51 @@
+{
+  "description": "Is this a good question for a discovery?",
+  "groups": [
+    {
+      "id": "g",
+      "label": "Good"
+    },
+    {
+      "id": "b",
+      "label": "Not so good"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "How did you do this yesterday?",
+      "group": "g",
+      "why": "It brings real facts."
+    },
+    {
+      "id": "i2",
+      "text": "Would you like a modern app?",
+      "group": "b",
+      "why": "Everybody says yes, and you learn nothing."
+    },
+    {
+      "id": "i3",
+      "text": "Can you show me the last three cases?",
+      "group": "g",
+      "why": "Real cases show the exceptions."
+    },
+    {
+      "id": "i4",
+      "text": "Do you want PostgreSQL or SQLite?",
+      "group": "b",
+      "why": "This is your decision, and not theirs."
+    },
+    {
+      "id": "i5",
+      "text": "Who has the problem when the list is wrong?",
+      "group": "g",
+      "why": "It shows the people and the damage."
+    },
+    {
+      "id": "i6",
+      "text": "The system is bad, isn't it?",
+      "group": "b",
+      "why": "You put the answer into their mouth."
+    }
+  ]
+}

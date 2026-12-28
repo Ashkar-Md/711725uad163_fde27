@@ -1,0 +1,21 @@
+{
+  "question": "A link such as GET /tickets/5/delete deletes a ticket. A search engine visits all links of your page. What happens?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Nothing, because search engines only read",
+      "why": "They read by sending GET requests, and here a GET request deletes."
+    },
+    {
+      "id": "o2",
+      "text": "All tickets are deleted",
+      "why": "This has really happened to companies. A GET request must never change data.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "The search engine asks for permission",
+      "why": "It simply follows each link."
+    }
+  ]
+}

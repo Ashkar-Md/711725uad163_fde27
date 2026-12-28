@@ -1,0 +1,98 @@
+{
+  "id": "d06-files-and-errors",
+  "title": "Day 6: Files, and calm debugging",
+  "description": "Read and write files, exchange data as CSV and JSON, and repair errors step by step.",
+  "order": 6,
+  "estimated_minutes": 230,
+  "xp_reward": 125,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Read a text file line by line",
+    "Read CSV and write JSON",
+    "Read an error message from bottom to top",
+    "Handle an expected error with try and except"
+  ],
+  "skills": [
+    "data-shapes",
+    "debugging",
+    "tools"
+  ],
+  "prerequisites": [
+    "d05-lists-and-git"
+  ],
+  "levels": [
+    {
+      "activity": "d6-why-file",
+      "primary_skill": "data-shapes",
+      "practice_rating": 875,
+      "story": {
+        "title": "The first real file",
+        "scenario": "Meera sends an email with a file: tickets.csv. Some of its rows are strange, and your program stops at once.",
+        "context": "Files with surprises are the normal case in every client project.",
+        "task": "Read the file, repair the errors calmly, and save the result."
+      }
+    },
+    {
+      "activity": "d6-loads-type",
+      "primary_skill": "data-shapes",
+      "practice_rating": 975
+    },
+    {
+      "activity": "d6-count-lines",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1075
+    },
+    {
+      "activity": "d6-fill-csv",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1075
+    },
+    {
+      "activity": "d6-fix-traceback",
+      "primary_skill": "debugging",
+      "practice_rating": 1175
+    },
+    {
+      "activity": "d6-safe-hours",
+      "primary_skill": "debugging",
+      "practice_rating": 1275
+    },
+    {
+      "activity": "d6-step-storage",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1325,
+      "learn": "learn/01-step-storage.md"
+    },
+    {
+      "activity": "d6-run-a-script",
+      "primary_skill": "tools",
+      "practice_rating": 1375
+    },
+    {
+      "activity": "d6-fix-hidden-error",
+      "primary_skill": "debugging",
+      "practice_rating": 1575
+    },
+    {
+      "activity": "d6-import-report",
+      "primary_skill": "debugging",
+      "practice_rating": 1675,
+      "learn": "learn/02-import-report.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d6-count-lines",
+      "d6-fix-traceback",
+      "d6-safe-hours",
+      "d6-step-storage",
+      "d6-run-a-script",
+      "d6-fix-hidden-error",
+      "d6-import-report"
+    ]
+  }
+}

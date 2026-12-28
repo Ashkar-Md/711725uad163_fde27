@@ -1,0 +1,640 @@
+[
+  {
+    "id": "d3-why-loop",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why do we use a loop?",
+    "prompt": "Meera wants a list with the numbers of 40 rooms. What is the best reason to use a loop?",
+    "hints": [
+      "What happens when the hostel gets 400 rooms?",
+      "Think about how many lines you must change later."
+    ],
+    "explanation": "The work stands in one place. When something changes, you change one line. Forty copied lines would need forty changes.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Python cannot print more than ten lines without a loop",
+        "explanation": "Python can do it, but you would write 40 lines."
+      },
+      {
+        "id": "b",
+        "text": "You write the work once, and it works for 40 or 400 rooms",
+        "explanation": "Only the number in range changes."
+      },
+      {
+        "id": "c",
+        "text": "A loop always runs faster than single lines",
+        "explanation": "The speed is not the reason. The computer does the same work."
+      },
+      {
+        "id": "d",
+        "text": "A loop finds mistakes in the room numbers",
+        "explanation": "A loop repeats work. It does not check anything by itself."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d3-range-end",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the rounds",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The first value of `n` is 2.",
+      "`range(2, 5)` stops before 5.",
+      "The last line has no indentation, so it runs only once."
+    ],
+    "explanation": "The values are 2, 3 and 4, so the program prints 20, 30 and 40. The word `end` appears once, because it stands after the loop.",
+    "language": "python",
+    "code": "for n in range(2, 5):\n    print(n * 10)\nprint(\"end\")\n",
+    "expected_output": "20\n30\n40\nend"
+  },
+  {
+    "id": "d3-print-rooms",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Print the room list",
+    "prompt": "Read the number of rooms. Print one line for each room, beginning with `Room 1`.\n\nFor the input `3`, the last line is `Room 3`.",
+    "hints": [
+      "Which number must the loop start with?",
+      "`range` stops before its second number, so you need one more.",
+      "Use `range(1, rooms + 1)`."
+    ],
+    "explanation": "The range must stop one number later than the last room. With `range(1, rooms)`, the last room is missing. This is the famous \"off by one\" mistake.",
+    "language": "python",
+    "starter_code": "rooms = int(input())\n# Repeat for every room.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "3 rooms",
+        "stdin": "3\n",
+        "expected": {
+          "stdout": "Room 1\nRoom 2\nRoom 3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "1 room",
+        "stdin": "1\n",
+        "expected": {
+          "stdout": "Room 1"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "0 rooms print nothing",
+        "stdin": "0\n",
+        "expected": {
+          "stdout": ""
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-fill-total",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the total",
+    "prompt": "The program must print the sum 1 + 2 + 3 + 4. Fill in the gaps.",
+    "hints": [
+      "What is the total before the first round?",
+      "The last number must be 4, but `range` stops earlier than its second number."
+    ],
+    "explanation": "The total starts at 0 and grows in each round. `total += n` is a short form of `total = total + n`.",
+    "template": "total = {{begin}}\nfor n in range(1, {{stop}}):\n    total {{add}} n\nprint(total)",
+    "blanks": [
+      {
+        "id": "begin",
+        "accepted": [
+          "0"
+        ],
+        "case_sensitive": true,
+        "explanation": "A total starts at 0."
+      },
+      {
+        "id": "stop",
+        "accepted": [
+          "5"
+        ],
+        "case_sensitive": true,
+        "explanation": "The range stops before 5, so 4 is the last number."
+      },
+      {
+        "id": "add",
+        "accepted": [
+          "+="
+        ],
+        "case_sensitive": true,
+        "explanation": "`+=` adds to the old value."
+      }
+    ]
+  },
+  {
+    "id": "d3-fix-reset",
+    "type": "debugging",
+    "version": 1,
+    "title": "The total forgets",
+    "prompt": "The program reads 3 numbers and should print their sum. It prints only the last number. Repair it.",
+    "hints": [
+      "Follow the value of `total` round by round.",
+      "Which line should run only once?"
+    ],
+    "explanation": "The line `total = 0` stood inside the loop, so every round deleted the old sum. Lines that prepare something belong before the loop.",
+    "language": "python",
+    "starter_code": "for n in range(3):\n    total = 0\n    total += int(input())\nprint(total)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "4, 5 and 6 give 15",
+        "stdin": "4\n5\n6\n",
+        "expected": {
+          "stdout": "15"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "1, 0 and 2 give 3",
+        "stdin": "1\n0\n2\n",
+        "expected": {
+          "stdout": "3"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-count-urgent",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Count the urgent tickets",
+    "prompt": "The first input is the number of tickets. After that, each line has the waiting hours of one ticket. Print how many tickets wait 48 hours or more, such as `Urgent: 2`.",
+    "hints": [
+      "Start a counter at 0 before the loop.",
+      "Read the hours inside the loop, because each round needs a new line.",
+      "Increase the counter only inside an `if`."
+    ],
+    "explanation": "The loop reads one line in each round. The `if` decides whether the counter grows. Without tickets, the loop does not run and the answer is correctly 0.",
+    "language": "python",
+    "starter_code": "tickets = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two of four are urgent",
+        "stdin": "4\n10\n50\n48\n47\n",
+        "expected": {
+          "stdout": "Urgent: 2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "No ticket at all",
+        "stdin": "0\n",
+        "expected": {
+          "stdout": "Urgent: 0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "All are urgent",
+        "stdin": "2\n100\n60\n",
+        "expected": {
+          "stdout": "Urgent: 2"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-step-shift",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 3: Record a whole shift",
+    "prompt": "One ticket is not enough for a real office. Replace the content of `app.py` with a program for a whole shift:\n\n1. Print `ClientDesk`.\n2. Read one title after another, until somebody types `done`.\n3. Print each title with its number, such as `Ticket 1: Tap is leaking`.\n4. At the end, print the count, such as `Tickets in this shift: 2`.\n\nType three titles and `done` in the input box, and watch your list grow.",
+    "hints": [
+      "Read the title inside the loop.",
+      "Check for `done` directly after you read it, before you count.",
+      "Leave the loop with `break`."
+    ],
+    "explanation": "The program checks for `done` before it counts, so the word `done` never becomes a ticket. If you count first, the result is one too high. You removed the priority for now, and tomorrow it returns in a better form.",
+    "learn": "A loop with `while True:` runs until `break` leaves it.",
+    "project": "clientdesk",
+    "step": 3,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two tickets",
+        "stdin": "Tap is leaking\nNo Wi-Fi\ndone\n",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Tap is leaking\nTicket 2: No Wi-Fi\nTickets in this shift: 2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "An empty shift",
+        "stdin": "done\n",
+        "expected": {
+          "stdout": "ClientDesk\nTickets in this shift: 0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "One ticket",
+        "stdin": "Broken chair\ndone\n",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Broken chair\nTickets in this shift: 1"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-fix-endless",
+    "type": "debugging",
+    "version": 1,
+    "title": "The program never stops",
+    "prompt": "The program should count down from the input to 1, and then print `Go`. It never ends. Repair it.",
+    "hints": [
+      "What changes the value of `n` inside the loop?",
+      "The number must become smaller by 1 in each round."
+    ],
+    "explanation": "Nothing changed `n`, so the condition stayed true forever. Every `while` loop needs a line that moves it closer to its end.",
+    "language": "python",
+    "starter_code": "n = int(input())\nwhile n > 0:\n    print(n)\nprint(\"Go\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "From 3",
+        "stdin": "3\n",
+        "expected": {
+          "stdout": "3\n2\n1\nGo"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "From 1",
+        "stdin": "1\n",
+        "expected": {
+          "stdout": "1\nGo"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "From 0",
+        "stdin": "0\n",
+        "expected": {
+          "stdout": "Go"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-water-report",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: the water report",
+    "prompt": "The first input is the number of rooms. Then each line has the open taps of one room, starting with room 1. Print three lines:\n\n```text\nTotal: 6\nRooms with open taps: 2\nWorst room: 3\n```\n\nThis is the output for `4`, `0`, `2`, `4` and `0`. If two rooms have the same highest number, print the first one. If no tap is open, print `Worst room: none`.",
+    "hints": [
+      "Prepare four variables before the loop.",
+      "Remember the highest number so far. When a room has more, store the new number and the room.",
+      "Start with `worst = \"none\"`, and it stays like that if no room is higher than 0."
+    ],
+    "explanation": "The variable `highest` remembers the best value so far, and `worst` remembers where it was. The sign `>` keeps the first of two equal rooms. With `>=`, the last one would win.",
+    "language": "python",
+    "starter_code": "rooms = int(input())\n# You need a total, a counter, the highest number and its room.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Room 3 is the worst",
+        "stdin": "4\n0\n2\n4\n0\n",
+        "expected": {
+          "stdout": "Total: 6\nRooms with open taps: 2\nWorst room: 3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Two rooms are equal, so the first one wins",
+        "stdin": "3\n1\n5\n5\n",
+        "expected": {
+          "stdout": "Total: 11\nRooms with open taps: 3\nWorst room: 2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "No tap is open",
+        "stdin": "2\n0\n0\n",
+        "expected": {
+          "stdout": "Total: 0\nRooms with open taps: 0\nWorst room: none"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-days-to-finish",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Mix it: when is the work finished?",
+    "prompt": "The office has some open tickets. It finishes a fixed number each day. The program reads the open tickets and then the tickets per day.\n\n- If the office finishes 0 tickets per day, print `Never`.\n- Otherwise, print the number of days, such as `3 days`.\n\n20 tickets with 8 per day need 3 days.",
+    "hints": [
+      "Check for 0 before the loop begins.",
+      "Repeat while tickets are waiting, and count the days."
+    ],
+    "explanation": "The check protects the program from an endless loop, because nothing would become smaller with 0 per day. The `while` loop fits here, because the number of rounds is not known at the start.",
+    "language": "python",
+    "starter_code": "waiting = int(input())\nper_day = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "20 tickets, 8 per day",
+        "stdin": "20\n8\n",
+        "expected": {
+          "stdout": "3 days"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "16 tickets, 8 per day",
+        "stdin": "16\n8\n",
+        "expected": {
+          "stdout": "2 days"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Nobody works",
+        "stdin": "5\n0\n",
+        "expected": {
+          "stdout": "Never"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "No ticket is open",
+        "stdin": "0\n4\n",
+        "expected": {
+          "stdout": "0 days"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-q-range",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Which range is right?",
+    "prompt": "A bus has the stops 1 to 12. Which range gives all of them?",
+    "hints": [
+      "The first number is included.",
+      "The second number is not included."
+    ],
+    "explanation": "The range must begin at 1 and stop before 13. The most common mistake is to write 12 as the second number.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`range(0, 13)`",
+        "explanation": "This also includes stop 0, which does not exist."
+      },
+      {
+        "id": "b",
+        "text": "`range(1, 13)`",
+        "explanation": "This starts at 1 and stops before 13."
+      },
+      {
+        "id": "c",
+        "text": "`range(1, 12)`",
+        "explanation": "This ends at 11, so the last stop is missing."
+      },
+      {
+        "id": "d",
+        "text": "`range(12)`",
+        "explanation": "This starts at 0 and ends at 11."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d3-q-passengers",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the passengers",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The stops are 1, 2, 3 and 4.",
+      "Two of them are even."
+    ],
+    "explanation": "The stops 2 and 4 add 10 each, and the stops 1 and 3 add 1 each. The sum is 22.",
+    "language": "python",
+    "code": "people = 0\nfor stop in range(1, 5):\n    if stop % 2 == 0:\n        people += 10\n    else:\n        people += 1\nprint(people)\n",
+    "expected_output": "22"
+  },
+  {
+    "id": "d3-q-fill-while",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the bus loop",
+    "prompt": "The bus lets people in while there are fewer than 40. Each round adds 5 people. Fill in the gaps.",
+    "hints": [
+      "You do not know the number of rounds.",
+      "The last gap adds and stores at the same time."
+    ],
+    "explanation": "The loop runs while the bus has space. The number of people grows in each round, so the loop ends.",
+    "template": "{{word}} people {{sign}} 40:\n    people {{more}} 5",
+    "blanks": [
+      {
+        "id": "word",
+        "accepted": [
+          "while"
+        ],
+        "case_sensitive": true,
+        "explanation": "`while` repeats as long as the test is true."
+      },
+      {
+        "id": "sign",
+        "accepted": [
+          "<"
+        ],
+        "case_sensitive": true,
+        "explanation": "The bus stops at 40."
+      },
+      {
+        "id": "more",
+        "accepted": [
+          "+="
+        ],
+        "case_sensitive": true,
+        "explanation": "`+=` adds to the old value."
+      }
+    ]
+  },
+  {
+    "id": "d3-q-order-average",
+    "type": "ordering",
+    "version": 1,
+    "title": "Average waiting time",
+    "prompt": "Put the lines in order. The program reads 5 waiting times and prints the average.",
+    "hints": [
+      "The total must exist before the loop.",
+      "The average is printed once at the end."
+    ],
+    "explanation": "Prepare, repeat, and finish. The line that prints has no indentation, so it runs only once.",
+    "items": [
+      {
+        "id": "i1",
+        "text": "total = 0"
+      },
+      {
+        "id": "i5",
+        "text": "print(total / 5)"
+      },
+      {
+        "id": "i4",
+        "text": "    total += minutes"
+      },
+      {
+        "id": "i2",
+        "text": "for n in range(5):"
+      },
+      {
+        "id": "i3",
+        "text": "    minutes = int(input())"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "language": "python"
+  },
+  {
+    "id": "d3-q-fix-tickets",
+    "type": "debugging",
+    "version": 1,
+    "title": "One ticket is missing",
+    "prompt": "The program reads the number of passengers and prints one ticket number for each, from 1 to the last. The last ticket is missing. Repair it.",
+    "hints": [
+      "Which number does the loop reach?",
+      "The range stops before its second number."
+    ],
+    "explanation": "The second number of `range` is not included, so it must be `people + 1`.",
+    "language": "python",
+    "starter_code": "people = int(input())\nfor n in range(1, people):\n    print(f\"Seat {n}\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "3 passengers",
+        "stdin": "3\n",
+        "expected": {
+          "stdout": "Seat 1\nSeat 2\nSeat 3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "1 passenger",
+        "stdin": "1\n",
+        "expected": {
+          "stdout": "Seat 1"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-q-full-bus",
+    "type": "code-editor",
+    "version": 1,
+    "title": "How many buses?",
+    "prompt": "The program reads numbers of waiting people, one per line, until a line says `end`. Print the sum and the highest number:\n\n```text\nPeople: 60\nMost at one stop: 35\n```\n\nThis is the output for `10`, `35`, `15` and `end`.",
+    "hints": [
+      "Compare the text with `end` before you convert it.",
+      "Keep a total and the highest number."
+    ],
+    "explanation": "The program must check for `end` first, because `int(\"end\")` stops with an error. Then it updates the total and the highest value.",
+    "language": "python",
+    "starter_code": "# Read lines until \"end\".\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Three stops",
+        "stdin": "10\n35\n15\nend\n",
+        "expected": {
+          "stdout": "People: 60\nMost at one stop: 35"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "No stop",
+        "stdin": "end\n",
+        "expected": {
+          "stdout": "People: 0\nMost at one stop: 0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "The first stop has the most",
+        "stdin": "9\n3\nend\n",
+        "expected": {
+          "stdout": "People: 12\nMost at one stop: 9"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d3-q-stars",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Draw the queue",
+    "prompt": "Read a number of people for each of 3 stops. For each stop, print the stop and one star for each person, such as `Stop 1: ***`.\n\nTip: `\"*\" * 3` gives `***`.",
+    "hints": [
+      "The loop has three rounds and starts at stop 1.",
+      "Join the text and the stars with `+`."
+    ],
+    "explanation": "Each round reads a number and prints one line. A string times a number repeats the string.",
+    "language": "python",
+    "starter_code": "# Three stops, three lines.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "3, 1 and 5 people",
+        "stdin": "3\n1\n5\n",
+        "expected": {
+          "stdout": "Stop 1: ***\nStop 2: *\nStop 3: *****"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Two people everywhere",
+        "stdin": "2\n2\n2\n",
+        "expected": {
+          "stdout": "Stop 1: **\nStop 2: **\nStop 3: **"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  }
+]

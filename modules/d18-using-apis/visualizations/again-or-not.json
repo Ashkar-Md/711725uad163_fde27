@@ -1,0 +1,51 @@
+{
+  "description": "Try again, or stop and repair?",
+  "groups": [
+    {
+      "id": "a",
+      "label": "Wait and try again"
+    },
+    {
+      "id": "s",
+      "label": "Stop and repair"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "503: the service is busy",
+      "group": "a",
+      "why": "It can be better in a few seconds."
+    },
+    {
+      "id": "i2",
+      "text": "401: the key is wrong",
+      "group": "s",
+      "why": "The same key will be wrong again."
+    },
+    {
+      "id": "i3",
+      "text": "429: too many requests",
+      "group": "a",
+      "why": "Wait as long as Retry-After says."
+    },
+    {
+      "id": "i4",
+      "text": "400: the number has no country code",
+      "group": "s",
+      "why": "The data must change first."
+    },
+    {
+      "id": "i5",
+      "text": "Timeout while reading the weather",
+      "group": "a",
+      "why": "Reading twice does no harm."
+    },
+    {
+      "id": "i6",
+      "text": "404: this address does not exist",
+      "group": "s",
+      "why": "Check the address."
+    }
+  ]
+}

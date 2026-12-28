@@ -1,0 +1,653 @@
+[
+  {
+    "id": "d14-first-step",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Where do you begin?",
+    "prompt": "The hostel office says 1,240 and the accounts office says 1,187. What do you do first?",
+    "hints": [
+      "What can explain a difference of 53?",
+      "Do you need totals or rows?"
+    ],
+    "explanation": "A difference between totals is only a sign. The reason is in the rows. The difference of 53 can even hide 100 missing students on one side and 47 on the other side.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Believe the hostel office, because its number is higher",
+        "explanation": "A higher number is not a better number."
+      },
+      {
+        "id": "b",
+        "text": "Get both lists with register numbers, and compare them student by student",
+        "explanation": "Only the rows explain the difference."
+      },
+      {
+        "id": "c",
+        "text": "Take the average of both numbers",
+        "explanation": "The average belongs to no real student."
+      },
+      {
+        "id": "d",
+        "text": "Ask both offices to count again",
+        "explanation": "They would get the same two numbers."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d14-dict-compare",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the lists",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The first line looks for keys that are only in `hostel`.",
+      "The second line compares the rooms of common keys."
+    ],
+    "explanation": "Student 1 is only in the hostel list. The students 2 and 3 are in both, but only student 3 has a different room. The values are strings, so they appear in quotes.",
+    "language": "python",
+    "code": "hostel = {\"1\": 12, \"2\": 14, \"3\": 15}\naccounts = {\"2\": 14, \"3\": 51, \"4\": 20}\nprint([k for k in hostel if k not in accounts])\nprint([k for k in hostel if k in accounts and hostel[k] != accounts[k]])\n",
+    "expected_output": "['1']\n['3']"
+  },
+  {
+    "id": "d14-only-hostel",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Who is missing in accounts?",
+    "prompt": "The table `hostel_list` has `reg`, `name`, `room` and `moved_in`. The table `accounts` has `reg`, `name`, `room` and `paid`. The register number `reg` is the same in both.\n\nShow `reg`, `name` and `moved_in` of all students who are in the hostel list but not in accounts, ordered by `reg`.",
+    "hints": [
+      "Which join keeps all students of the hostel list?",
+      "Rows without a partner have NULL on the right side."
+    ],
+    "explanation": "Two students are missing, and both moved in after the 20th. This is already a good idea for the reason. A pattern in the missing rows often shows the reason.",
+    "dataset": "students",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "reg",
+        "name",
+        "moved_in"
+      ],
+      "rows": [
+        [
+          "104",
+          "Meena",
+          "2026-12-22"
+        ],
+        [
+          "107",
+          "Priya",
+          "2026-12-28"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d14-different-rooms",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Different rooms",
+    "prompt": "The table `hostel_list` has `reg`, `name`, `room` and `moved_in`. The table `accounts` has `reg`, `name`, `room` and `paid`. The register number `reg` is the same in both.\n\nShow the `reg`, the room of the hostel office as `hostel_room`, and the room of accounts as `accounts_room` for all students whose rooms are different.",
+    "hints": [
+      "You need only students who are in both tables.",
+      "Compare the two rooms in `WHERE`."
+    ],
+    "explanation": "The rooms are 14 and 41. Somebody probably typed the digits in the wrong order. A person with two similar numbers in front of them can confirm it in a second.",
+    "dataset": "students",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "reg",
+        "hostel_room",
+        "accounts_room"
+      ],
+      "rows": [
+        [
+          "102",
+          14,
+          41
+        ]
+      ]
+    },
+    "order_matters": false
+  },
+  {
+    "id": "d14-normal-key",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Make the keys equal",
+    "prompt": "The accounts office writes register numbers as `23-CS 0101`, and the hostel office writes `23cs101`. Write `key(text)`. It removes all signs that are not letters or digits, makes the letters large, and removes the zeros at the beginning of the last number.\n\nBoth texts become `23CS101`. The form is always: 2 digits, letters, digits.",
+    "hints": [
+      "A pattern with round brackets gives you the parts: `m = re.fullmatch(\"([0-9]{2})([A-Z]+)([0-9]+)\", text)`.",
+      "`m.group(3)` is the last number.",
+      "`str(int(\"0101\"))` gives `101`."
+    ],
+    "explanation": "`re.sub` replaces everything that fits the pattern. The sign `^` inside the brackets means \"not\". `int` removes the zeros at the beginning, and the zero at the end of 10 stays.",
+    "language": "python",
+    "starter_code": "import re\n\ndef key(text):\n    text = re.sub(\"[^A-Za-z0-9]\", \"\", text).upper()\n    # Split the text into its three parts, and clean the last one.\n    return text\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "key(\"23-CS 0101\") gives '23CS101'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = key(\"23-CS 0101\")\nassert got == '23CS101', 'key(\"23-CS 0101\") should be \\'23CS101\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "key(\"23cs101\") gives '23CS101'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = key(\"23cs101\")\nassert got == '23CS101', 'key(\"23cs101\") should be \\'23CS101\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "key(\"24 ME 0007\") gives '24ME7'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = key(\"24 ME 0007\")\nassert got == '24ME7', 'key(\"24 ME 0007\") should be \\'24ME7\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "key(\"24me-10\") gives '24ME10'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = key(\"24me-10\")\nassert got == '24ME10', 'key(\"24me-10\") should be \\'24ME10\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d14-fix-false-difference",
+    "type": "debugging",
+    "version": 1,
+    "title": "Differences that are none",
+    "prompt": "`different(a, b)` returns the keys with different names. It also reports `Asha ` and `asha`, although this is the same name. Repair it. Real differences must stay.",
+    "hints": [
+      "Clean both names before you compare them.",
+      "`\" \".join(name.split())` turns many spaces into one."
+    ],
+    "explanation": "A report full of false differences is not read. Clean both sides in the same way, and compare after that. The original names stay unchanged.",
+    "language": "python",
+    "starter_code": "def different(a, b):\n    result = []\n    for k in a:\n        if k in b and a[k] != b[k]:\n            result.append(k)\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "different({\"1\": \"Asha \", \"2\": \"Ravi\"}, {\"1\": \"asha\", \"2\": \"John\"}) gives ['2']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = different({\"1\": \"Asha \", \"2\": \"Ravi\"}, {\"1\": \"asha\", \"2\": \"John\"})\nassert got == ['2'], 'different({\"1\": \"Asha \", \"2\": \"Ravi\"}, {\"1\": \"asha\", \"2\": \"John\"}) should be [\\'2\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "different({\"1\": \"Asha  Kumari\"}, {\"1\": \"Asha Kumari\"}) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = different({\"1\": \"Asha  Kumari\"}, {\"1\": \"Asha Kumari\"})\nassert got == [], 'different({\"1\": \"Asha  Kumari\"}, {\"1\": \"Asha Kumari\"}) should be [], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "different({\"1\": \"Asha\"}, {\"2\": \"Asha\"}) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = different({\"1\": \"Asha\"}, {\"2\": \"Asha\"})\nassert got == [], 'different({\"1\": \"Asha\"}, {\"2\": \"Asha\"}) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d14-step-reconcile",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 14: Compare two systems",
+    "prompt": "ClientDesk helps with the comparison. Write three functions in the new file `reconcile.py`:\n\n1. `index(rows, key)` turns a list of dictionaries into one dictionary. The value of `key` becomes the key, and the whole row is the value. If the same key appears twice, it raises a `ValueError`.\n2. `compare(a, b, key, fields)` returns a dictionary with three lists:\n   - `only_a` and `only_b` hold the missing keys, in sorted order.\n   - `different` holds tuples `(key, field, value_a, value_b)`, ordered by the key and then by the order of `fields`.\n3. `summary(result)` returns a text such as `Only in A: 1. Only in B: 2. Different values: 3.`",
+    "hints": [
+      "Write `index` first, and use it for both lists in `compare`.",
+      "`sorted(k for k in a if k not in b)` gives the missing keys in order.",
+      "For the differences, use one loop over the keys and one loop over the fields."
+    ],
+    "explanation": "The double key must be an error. Otherwise the second row silently replaces the first one, and one student disappears from your comparison. `compare` works for students, tickets and bills, because the key and the fields come from outside.",
+    "learn": "First index both lists by their key. Then every comparison is one look into a dictionary.",
+    "project": "clientdesk",
+    "step": 14,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "compare finds all three kinds",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from reconcile import compare\na = [{\"reg\": \"105\", \"name\": \"John\", \"room\": 12}, {\"reg\": \"101\", \"name\": \"Asha\", \"room\": 12}, {\"reg\": \"104\", \"name\": \"Meena\", \"room\": 15}]\nb = [{\"reg\": \"101\", \"name\": \"Aasha\", \"room\": 21}, {\"reg\": \"103\", \"name\": \"Kiran\", \"room\": 9}, {\"reg\": \"105\", \"name\": \"John\", \"room\": 12}]\ngot = compare(a, b, \"reg\", [\"name\", \"room\"])\nassert got[\"only_a\"] == [\"104\"], \"only_a was \" + repr(got[\"only_a\"])\nassert got[\"only_b\"] == [\"103\"], \"only_b was \" + repr(got[\"only_b\"])\nassert got[\"different\"] == [(\"101\", \"name\", \"Asha\", \"Aasha\"), (\"101\", \"room\", 12, 21)], \"different was \" + repr(got[\"different\"])\n"
+      },
+      {
+        "id": "t2",
+        "name": "A double key is reported",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from reconcile import index\nassert index([{\"id\": 1, \"x\": 5}], \"id\") == {1: {\"id\": 1, \"x\": 5}}, \"index should use the id as the key.\"\ntry:\n    index([{\"id\": 1}, {\"id\": 1}], \"id\")\n    refused = False\nexcept ValueError:\n    refused = True\nassert refused, \"The same key twice should raise a ValueError.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The summary is one sentence for each kind",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from reconcile import summary\ngot = summary({\"only_a\": [\"1\"], \"only_b\": [\"2\", \"3\"], \"different\": []})\nassert got == \"Only in A: 1. Only in B: 2. Different values: 0.\", \"The summary was \" + repr(got)\n"
+      }
+    ],
+    "files": {
+      "reconcile.py": "def index(rows, key):\n    pass\n\n\ndef compare(a, b, key, fields):\n    pass\n\n\ndef summary(result):\n    pass\n"
+    }
+  },
+  {
+    "id": "d14-possible-matches",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Ask a person for the rest",
+    "prompt": "Write `suggest(name, others)`. It returns the name from the list `others` that is most similar, if the similarity is 0.8 or more. Otherwise it returns `None`. Capital letters make no difference. The function `similar(a, b)` is ready.",
+    "hints": [
+      "Remember the best name and its score, as you did for the highest value.",
+      "Start with a score of 0.8, so that weaker matches never win."
+    ],
+    "explanation": "The limit 0.8 is a choice, and you should test it with real names. A lower limit finds more pairs, but also more wrong ones. The function only suggests, and a person decides.",
+    "language": "python",
+    "starter_code": "from difflib import SequenceMatcher\n\ndef similar(a, b):\n    return SequenceMatcher(None, a.lower(), b.lower()).ratio()\n\ndef suggest(name, others):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "suggest(\"Asha Kumari\", [\"John Peter\", \"Asha Kumary\", \"Usha Kumar\"]) gives 'Asha Kumary'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = suggest(\"Asha Kumari\", [\"John Peter\", \"Asha Kumary\", \"Usha Kumar\"])\nassert got == 'Asha Kumary', 'suggest(\"Asha Kumari\", [\"John Peter\", \"Asha Kumary\", \"Usha Kumar\"]) should be \\'Asha Kumary\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "suggest(\"Meena\", [\"John\", \"Ravi\"]) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = suggest(\"Meena\", [\"John\", \"Ravi\"])\nassert got == None, 'suggest(\"Meena\", [\"John\", \"Ravi\"]) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "suggest(\"RAVI K\", [\"Ravi K\"]) gives 'Ravi K'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = suggest(\"RAVI K\", [\"Ravi K\"])\nassert got == 'Ravi K', 'suggest(\"RAVI K\", [\"Ravi K\"]) should be \\'Ravi K\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "suggest(\"Meena\", []) gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = suggest(\"Meena\", [])\nassert got == None, 'suggest(\"Meena\", []) should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d14-find-the-reason",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: explain the 53 students",
+    "prompt": "You compared both lists. Now find the reasons, and prepare the meeting.",
+    "hints": [
+      "1,240 minus 1,187 is 53. Which two groups change the total?",
+      "Different rooms do not change the total.",
+      "71 minus 58 students are still without an explanation."
+    ],
+    "explanation": "The first two groups explain the total, because 71 - 18 = 53. The rooms are a separate problem. 13 and 3 students have no reason yet, and it is important to say so. A daily exchange between the offices removes most of the differences, and no office did anything wrong.",
+    "instructions": "Your comparison gives these numbers:\n\n| Group | Students | What you noticed |\n|---|---|---|\n| Only in the hostel list | 71 | 58 of them moved in after 20 December |\n| Only in accounts | 18 | 15 of them moved out in November |\n| Different rooms | 34 | All 34 are in the hostel Lily |\n\nAccounts gets a list from the hostel office on the 1st of each month. In November, 34 rooms in Lily got new numbers.\n\n1. Show with a calculation that these groups explain the difference between 1,240 and 1,187.\n2. Give the most likely reason for each group. Mark what is a fact and what is a guess.\n3. Which students can you not explain yet? How will you find out?\n4. Suggest a source of truth for the room, for moving in and out, and for the payment.\n5. Suggest one change of the process, so that the difference does not come back.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The calculation, the reasons, the open cases, and your suggestions."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The calculation is right: 71 minus 18 is 53",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Each group has a likely reason, and facts and guesses are kept apart",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The 13 and the 3 unexplained students are named, with a next step",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "Each fact has one source of truth",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The change concerns the process, such as a daily list",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d14-explain-difference",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: write to both offices",
+    "prompt": "Write one message to the hostel office and the accounts office together.",
+    "hints": [
+      "Imagine that both offices read the message at the same table.",
+      "A good request is small: \"Please check these 13 students by Friday.\""
+    ],
+    "explanation": "A good first sentence is: \"The numbers are different because accounts gets the new list only once a month.\" Then each office can do something. People help you when your message is fair, short and easy to answer.",
+    "instructions": "1. Begin with the answer to the question that everybody has: why are the numbers different?\n2. Explain the groups in simple words, with their numbers.\n3. Say what you do not know yet.\n4. Ask each office for exactly one thing, with a date.\n5. Use at most 150 words, and blame nobody.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The message with at most 150 words."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The first two sentences answer why the numbers are different",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The groups have their numbers and reasons",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The unexplained cases are mentioned",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "Each office gets one clear request with a date",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "No sentence blames a person or an office",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d14-q-key",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Choose the match key",
+    "prompt": "Two shops merge their customer lists. Which value is the best match key?",
+    "hints": [
+      "Which value is different for each person?",
+      "Which value do both lists have?"
+    ],
+    "explanation": "A good key is unique and exists on both sides. A phone number needs cleaning first, because people write it in different ways.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The first name",
+        "explanation": "Many customers share a first name."
+      },
+      {
+        "id": "b",
+        "text": "The town",
+        "explanation": "Thousands of customers live in one town."
+      },
+      {
+        "id": "c",
+        "text": "The place in the list",
+        "explanation": "The order of the lists is different."
+      },
+      {
+        "id": "d",
+        "text": "The phone number, after cleaning",
+        "explanation": "It is almost always different for each customer."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d14-q-compare",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the differences",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`set(a) - set(b)` gives the values that are only in `a`.",
+      "Two items are in both."
+    ],
+    "explanation": "Tea and rice are in both. Oil is only in the shop. Only the price of tea is different.",
+    "language": "python",
+    "code": "shop = {\"tea\": 10, \"rice\": 50, \"oil\": 90}\nstore = {\"tea\": 12, \"rice\": 50, \"salt\": 20}\nboth = [k for k in shop if k in store]\nprint(len(both))\nprint(sorted(set(shop) - set(store)))\nprint([k for k in both if shop[k] != store[k]])\n",
+    "expected_output": "2\n['oil']\n['tea']"
+  },
+  {
+    "id": "d14-q-actions",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the finding and the next step",
+    "prompt": "What do you do with each finding?",
+    "hints": [
+      "One finding is not a real difference.",
+      "A pattern is a hint to one reason."
+    ],
+    "explanation": "Each kind of difference has its own next step. A pattern saves you from checking every row.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "A row is only in the old system."
+      },
+      {
+        "id": "l2",
+        "text": "The same key appears twice in one system."
+      },
+      {
+        "id": "l3",
+        "text": "All differences are in one branch."
+      },
+      {
+        "id": "l4",
+        "text": "The names differ only in capital letters."
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "Ask what changed in this branch."
+      },
+      {
+        "id": "r2",
+        "text": "Repair the doubles before you compare."
+      },
+      {
+        "id": "r1",
+        "text": "Ask whether the thing still exists."
+      },
+      {
+        "id": "r4",
+        "text": "Clean both sides, and compare again."
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d14-q-order-reconcile",
+    "type": "ordering",
+    "version": 1,
+    "title": "The order of a comparison",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Perhaps the two numbers count different things.",
+      "The decision comes after the facts."
+    ],
+    "explanation": "Many differences disappear in the first step. One office may count all beds, and the other one only paying students.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "Make the three lists of differences"
+      },
+      {
+        "id": "i5",
+        "text": "Agree with the client on the source of truth"
+      },
+      {
+        "id": "i2",
+        "text": "Get both lists with a common key"
+      },
+      {
+        "id": "i3",
+        "text": "Clean the keys and look for doubles"
+      },
+      {
+        "id": "i1",
+        "text": "Agree on what both numbers should mean"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d14-q-missing-books",
+    "type": "sql-query",
+    "version": 1,
+    "title": "Books that nobody found",
+    "prompt": "The table `shelf` lists the books that somebody counted on the shelves, and `catalogue` lists the books in the computer. Both have `code`, `title` and `place`.\n\nShow the `code` and the `title` of all books that are in the catalogue but not on a shelf, ordered by `code`.",
+    "hints": [
+      "All books of the catalogue must stay in the first step.",
+      "Then keep only those without a partner."
+    ],
+    "explanation": "The LEFT JOIN begins with the catalogue. Two books were not found on the shelves.",
+    "dataset": "library",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "code",
+        "title"
+      ],
+      "rows": [
+        [
+          "B3",
+          "History"
+        ],
+        [
+          "B5",
+          "Chemistry"
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d14-q-moved",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Books in the wrong place",
+    "prompt": "Write `moved(shelf, catalogue)`. Both are dictionaries with the code as the key and the place as the value. Return a sorted list of texts such as `B2: C7 -> C1` for each book whose real place on the shelf is different. The place from the catalogue comes first. Ignore books that are not in both.",
+    "hints": [
+      "Go through the sorted codes of the shelf.",
+      "Check that the book is in the catalogue before you compare."
+    ],
+    "explanation": "The function reports only real changes of books that both sides know. The sorted order makes the list easy to work through.",
+    "language": "python",
+    "starter_code": "def moved(shelf, catalogue):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "moved({\"B1\": \"A3\", \"B2\": \"C1\", \"B4\": \"A1\"}, {\"B1\": \"A3\", \"B2\": \"C7\", \"B3\": \"B2\"}) gives ['B2: C7 -> C1']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = moved({\"B1\": \"A3\", \"B2\": \"C1\", \"B4\": \"A1\"}, {\"B1\": \"A3\", \"B2\": \"C7\", \"B3\": \"B2\"})\nassert got == ['B2: C7 -> C1'], 'moved({\"B1\": \"A3\", \"B2\": \"C1\", \"B4\": \"A1\"}, {\"B1\": \"A3\", \"B2\": \"C7\", \"B3\": \"B2\"}) should be [\\'B2: C7 -> C1\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "moved({}, {}) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = moved({}, {})\nassert got == [], 'moved({}, {}) should be [], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "moved({\"Z\": \"1\", \"A\": \"2\"}, {\"Z\": \"3\", \"A\": \"4\"}) gives ['A: 4 -> 2', 'Z: 3 -> 1']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = moved({\"Z\": \"1\", \"A\": \"2\"}, {\"Z\": \"3\", \"A\": \"4\"})\nassert got == ['A: 4 -> 2', 'Z: 3 -> 1'], 'moved({\"Z\": \"1\", \"A\": \"2\"}, {\"Z\": \"3\", \"A\": \"4\"}) should be [\\'A: 4 -> 2\\', \\'Z: 3 -> 1\\'], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d14-q-library-message",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Tell the librarian",
+    "prompt": "The count found 120 books that are not in the catalogue, and 95 books of the catalogue were not found. 80 of the 120 books came as a gift in October. Write your message to the librarian.",
+    "hints": [
+      "120 minus 80 books have no reason yet.",
+      "The total of the catalogue changes by only 25, but 215 books are affected."
+    ],
+    "explanation": "A good message says that 80 books probably came with the gift and were never entered. It also says that 40 books and the 95 missing books are still open. The small difference of 25 in the totals would have hidden all this.",
+    "instructions": "1. Say in one sentence what you found.\n2. Name one likely reason, and mark it as likely.\n3. Say what is still open.\n4. Suggest one next step.\n5. Use at most 100 words.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The message with at most 100 words."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "Both numbers, 120 and 95, are in the message",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The gift is named as a likely reason, and not as a sure one",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The open cases are named, such as 40 books or the 95 books",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "There is one next step, and nobody is blamed",
+        "points": 1
+      }
+    ]
+  }
+]

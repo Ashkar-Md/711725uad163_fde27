@@ -1,0 +1,132 @@
+{
+  "description": "How often do you try again?",
+  "alt": "Drops on a time line show the tries. The gaps between them are 1, 2, 4, 8 and 16 seconds.",
+  "height": 215,
+  "guess": {
+    "question": "The waits are 1, 2 and 4 seconds. How long is the next one?",
+    "after": "Move to five retries. How long did you wait all together?",
+    "options": [
+      {
+        "text": "5 seconds"
+      },
+      {
+        "text": "8 seconds",
+        "correct": true
+      },
+      {
+        "text": "4 seconds"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Number of retries",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "n1",
+      "formula": "round(n) + 1"
+    },
+    {
+      "id": "total",
+      "formula": "2 ^ round(n) - 1"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": 30,
+      "y1": 130,
+      "x2": 620,
+      "y2": 130,
+      "stroke": "ink",
+      "width": 4
+    },
+    {
+      "kind": "circle",
+      "x": "40 + 18 * (2 ^ k - 1)",
+      "y": 130,
+      "r": 9,
+      "fill": "red",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k <= n"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "40 + 18 * (2 ^ k - 1)",
+      "y": 105,
+      "h": 24,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k <= n",
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": "40 + 18 * (2 ^ k - 1)",
+      "y": 160,
+      "text": "{s}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k <= n",
+      "let": [
+        {
+          "id": "s",
+          "formula": "2 ^ k - 1"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "{n1} tries in {total} seconds",
+      "size": 22
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 195,
+      "text": "seconds after the first try",
+      "size": 16
+    }
+  ],
+  "messages": [
+    {
+      "when": "n == 0",
+      "text": "Only one try. A short problem already becomes an error."
+    },
+    {
+      "when": "n >= 5",
+      "text": "Half a minute is long for a user. Do this work in the background.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The other server gets more and more time to recover.",
+      "tone": "success"
+    }
+  ]
+}

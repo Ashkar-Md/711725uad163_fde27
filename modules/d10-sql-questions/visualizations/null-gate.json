@@ -1,0 +1,142 @@
+{
+  "description": "Move the limit. Which tickets pass the test hours > limit?",
+  "alt": "Five tickets stand before a gate. Four have hours, and one has a question mark. The ticket with the question mark never passes.",
+  "height": 260,
+  "guess": {
+    "question": "The hours of one ticket are NULL. The test is hours > 0. Does it pass?",
+    "after": "Set the limit to 0. One ticket still stays outside.",
+    "options": [
+      {
+        "text": "Yes, because NULL is something"
+      },
+      {
+        "text": "No, because the answer is unknown",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "limit",
+      "label": "Limit",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "value": 24,
+      "unit": "h"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 34,
+      "text": "WHERE hours > {limit}",
+      "size": 24
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 80,
+      "y": "if(5 > limit, 215, 120)",
+      "h": 44,
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 80,
+      "y": "if(5 > limit, 235, 140)",
+      "text": "5",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 200,
+      "y": "if(24 > limit, 215, 120)",
+      "h": 44,
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 200,
+      "y": "if(24 > limit, 235, 140)",
+      "text": "24",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 320,
+      "y": "if(30 > limit, 215, 120)",
+      "h": 44,
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": "if(30 > limit, 235, 140)",
+      "text": "30",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 440,
+      "y": "if(52 > limit, 215, 120)",
+      "h": 44,
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 440,
+      "y": "if(52 > limit, 235, 140)",
+      "text": "52",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 560,
+      "y": 120,
+      "h": 44,
+      "fill": "grey"
+    },
+    {
+      "kind": "text",
+      "x": 560,
+      "y": 140,
+      "text": "NULL",
+      "size": 18,
+      "fill": "red"
+    },
+    {
+      "kind": "line",
+      "x1": 20,
+      "y1": 158,
+      "x2": 620,
+      "y2": 158,
+      "stroke": "green",
+      "width": 5
+    },
+    {
+      "kind": "text",
+      "x": 585,
+      "y": 180,
+      "text": "kept",
+      "size": 16,
+      "fill": "green"
+    }
+  ],
+  "messages": [
+    {
+      "when": "limit == 0",
+      "text": "All known tickets pass. The unknown one still stays outside, and nobody tells you.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "Unknown compared with a number is still unknown, so the row is dropped."
+    }
+  ]
+}

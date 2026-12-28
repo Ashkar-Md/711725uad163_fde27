@@ -1,0 +1,570 @@
+[
+  {
+    "id": "d5-choose-shape",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Choose the right shape",
+    "prompt": "One ticket has an ID, a title, a hostel and a status. What is the best way to keep it?",
+    "hints": [
+      "Imagine that you read the program again after three months.",
+      "Which form explains itself?"
+    ],
+    "explanation": "A dictionary names each value. The code `ticket[\"hostel\"]` is clear, but `ticket[2]` is not. For many tickets, you put these dictionaries in a list.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A list such as `[1, \"Tap\", \"Lotus\", \"open\"]`",
+        "explanation": "It works, but nobody knows what index 2 means."
+      },
+      {
+        "id": "b",
+        "text": "A dictionary with a key for each value",
+        "explanation": "The keys explain the values."
+      },
+      {
+        "id": "c",
+        "text": "Four separate variables for every ticket",
+        "explanation": "With 30 tickets, you would need 120 variables."
+      },
+      {
+        "id": "d",
+        "text": "One long string with all values",
+        "explanation": "You would have to cut it apart every time."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d5-list-steps",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Follow the list",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The first index is 0.",
+      "`append` puts the new value at the end."
+    ],
+    "explanation": "The list is `[12, 7, 30, 5]` after `append`. The index 0 gives 12, the index -1 gives the last value 5, and the length is 4.",
+    "language": "python",
+    "code": "rooms = [12, 7, 30]\nrooms.append(5)\nprint(rooms[0])\nprint(rooms[-1])\nprint(len(rooms))\n",
+    "expected_output": "12\n5\n4"
+  },
+  {
+    "id": "d5-longest-wait",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Find the longest wait",
+    "prompt": "Write `longest(hours)`. It gets a list of numbers and returns the highest one. For an empty list, it returns 0. Use a loop.",
+    "hints": [
+      "You used the same idea for the worst room on day 3.",
+      "Go through the list directly with `for h in hours:`."
+    ],
+    "explanation": "The loop remembers the highest value so far. For an empty list, the loop does not run, and the function returns the start value 0. Python also has a ready function `max`, but it stops with an error for an empty list.",
+    "language": "python",
+    "starter_code": "def longest(hours):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "longest([5, 40, 12]) gives 40",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = longest([5, 40, 12])\nassert got == 40, 'longest([5, 40, 12]) should be 40, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "longest([]) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = longest([])\nassert got == 0, 'longest([]) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "longest([7]) gives 7",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = longest([7])\nassert got == 7, 'longest([7]) should be 7, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d5-terminal-walk",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Your first walk in the terminal",
+    "prompt": "Make a folder for this course and move around in it, using only the terminal.",
+    "hints": [
+      "If `cd` fails, use `ls` to see the real name of the folder.",
+      "Python must run in the same folder where the file is. Check it with `pwd`."
+    ],
+    "explanation": "Most problems of beginners in the terminal come from being in the wrong folder. The commands `pwd` and `ls` answer this question in two seconds.",
+    "instructions": "1. Open the terminal and type `pwd`. Read where you are.\n2. Type `mkdir clientdesk` and then `cd clientdesk`.\n3. Type `mkdir notes` and then `ls`.\n4. Move into `notes`, and check with `pwd`. Then go one folder up.\n5. Open this folder in Visual Studio Code with `code .` (the dot means \"this folder\").\n6. Make a file `hello.py` with one `print` line, and save it.\n7. Back in the terminal, run it with `python hello.py`. On Linux, use `python3 hello.py`.\n8. Copy everything from the terminal and paste it here.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The commands and their answers from the terminal."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The answer of pwd shows the folder clientdesk",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "ls shows the folder notes",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The program hello.py printed its line in the terminal",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d5-fix-keyerror",
+    "type": "debugging",
+    "version": 1,
+    "title": "A ticket without a room",
+    "prompt": "The program should print the room of each ticket. When the room is missing, it should print `unknown`. It stops with a KeyError. Repair it.",
+    "hints": [
+      "Which ticket has no key `room`?",
+      "`get` takes the key and a second choice."
+    ],
+    "explanation": "`ticket[\"room\"]` needs the key. `ticket.get(\"room\", \"unknown\")` gives the second value when the key is missing. Real data has missing values almost every day.",
+    "language": "python",
+    "starter_code": "tickets = [\n    {\"title\": \"Tap\", \"room\": 12},\n    {\"title\": \"No Wi-Fi\"},\n    {\"title\": \"Door\", \"room\": 7},\n]\nfor ticket in tickets:\n    print(ticket[\"room\"])\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints 12, unknown and 7",
+        "expected": {
+          "stdout": "12\nunknown\n7"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d5-filter-hostel",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Tickets of one hostel",
+    "prompt": "Write `titles_of(tickets, hostel)`. It returns a list with the titles of all tickets of this hostel, in the same order.",
+    "hints": [
+      "Begin with an empty list.",
+      "For each ticket, compare its hostel.",
+      "Append only the title, and return the list after the loop."
+    ],
+    "explanation": "This is the filter pattern. The empty list is prepared before the loop, and `return` stands after the loop.",
+    "language": "python",
+    "starter_code": "def titles_of(tickets, hostel):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Lotus has two tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"title\": \"Tap\", \"hostel\": \"Lotus\"}, {\"title\": \"Fan\", \"hostel\": \"Lily\"}, {\"title\": \"Door\", \"hostel\": \"Lotus\"}]\ngot = titles_of(data, \"Lotus\")\nassert got == ['Tap', 'Door'], 'titles_of(data, \"Lotus\") should be [\\'Tap\\', \\'Door\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "A hostel without tickets gives an empty list",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"title\": \"Tap\", \"hostel\": \"Lotus\"}]\ngot = titles_of(data, \"Orchid\")\nassert got == [], 'titles_of(data, \"Orchid\") should be [], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "titles_of([], \"Lotus\") gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = titles_of([], \"Lotus\")\nassert got == [], 'titles_of([], \"Lotus\") should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d5-step-list",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 5: Show all open tickets",
+    "prompt": "ClientDesk now gets many tickets. Change `app.py`:\n\n1. Keep the function `priority(hours)`.\n2. Make a list `TICKETS` with at least three dictionaries. Each one has the keys `id`, `title`, `hostel`, `hours` and `status`. At least one status is `open`, and one is `done`.\n3. Change `format_ticket` so that it gets one ticket: `format_ticket(ticket)` returns text such as `#1 [Medium] Tap is leaking (Lotus)`.\n4. Write `open_tickets(tickets)`. It returns a list of the tickets with the status `open`.\n5. Print `ClientDesk`, and then one line for each open ticket.\n\nYou will see only the tickets that still need work.",
+    "hints": [
+      "Inside an f-string with double quotes, write the key with single quotes: `{ticket['id']}`.",
+      "`open_tickets` is the filter pattern from the lesson.",
+      "At the end, loop over `open_tickets(TICKETS)` and print `format_ticket(ticket)`."
+    ],
+    "explanation": "The data and the functions are now separate. You can change the list without touching the functions. Tomorrow the list will come from a file, and the functions stay the same.",
+    "learn": "A list of dictionaries is a table. A filter keeps only some of its rows.",
+    "project": "clientdesk",
+    "step": 5,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "format_ticket uses all the values of a ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "t = {\"id\": 8, \"title\": \"Fan is loud\", \"hostel\": \"Lily\", \"hours\": 50, \"status\": \"open\"}\ngot = format_ticket(t)\nassert got == \"#8 [High] Fan is loud (Lily)\", \"format_ticket should give '#8 [High] Fan is loud (Lily)', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "open_tickets keeps only the open ones",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"id\": 1, \"status\": \"open\"}, {\"id\": 2, \"status\": \"done\"}, {\"id\": 3, \"status\": \"open\"}]\ngot = open_tickets(data)\nassert got == [data[0], data[2]], \"open_tickets should keep the tickets 1 and 3, but it gave \" + repr(got)\nassert open_tickets([]) == [], \"An empty list should give an empty list.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "TICKETS has open and done tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert len(TICKETS) >= 3, \"TICKETS needs at least three tickets.\"\nstates = [t[\"status\"] for t in TICKETS]\nassert \"open\" in states and \"done\" in states, \"Use the status open and the status done at least once.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d5-first-commit",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Make your first commit",
+    "prompt": "Save your project folder with Git on your own computer.",
+    "hints": [
+      "`git status` is always a safe command. It changes nothing and tells you the next step.",
+      "In the output of `git diff`, a minus marks an old line and a plus marks a new line.",
+      "If a long text fills the screen, press the key `q` to leave it."
+    ],
+    "explanation": "Small commits with clear messages are a diary of your work. The message should say what changed, because later you search for it. You will use these commands every day from now on.",
+    "instructions": "1. In the terminal, move into your folder `clientdesk`.\n2. Copy your project file from KGPractica into a new file `app.py` in this folder, and run it with `python app.py`.\n3. Type `git init`. This starts Git in the folder.\n4. Type `git status`. Read which files are not saved yet.\n5. Type `git add app.py`, and then `git commit -m \"Show all open tickets\"`.\n6. If Git asks who you are, set your name and your email with the two commands that it shows, and commit again.\n7. Change one ticket title in `app.py`. Type `git diff` and look at the change. Commit it too.\n8. Type `git log --oneline`, and paste the result here.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The output of `git log --oneline`, and one sentence about what `git diff` showed."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The log shows at least two commits",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Each message says what changed, and not only \"update\"",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The sentence explains that diff shows the lines before and after the change",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d5-count-by-status",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: an overview for Meera",
+    "prompt": "Write `overview(tickets)`. It returns a dictionary with three keys:\n\n- `open`: the number of open tickets\n- `done`: the number of tickets with the status `done`\n- `hostels`: a list of all hostel names, each only once, in the order in which they first appear\n\nEvery ticket has the keys `status` and `hostel`.",
+    "hints": [
+      "You can change a value with `result[\"open\"] += 1`.",
+      "Before you append a hostel, ask whether it is already in the list with `not in`."
+    ],
+    "explanation": "A dictionary can hold numbers and lists at the same time. The test with `not in` keeps each hostel only once.",
+    "language": "python",
+    "starter_code": "def overview(tickets):\n    result = {\"open\": 0, \"done\": 0, \"hostels\": []}\n    # Go through the tickets and fill the result.\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Three tickets from two hostels",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"status\": \"open\", \"hostel\": \"Lotus\"}, {\"status\": \"done\", \"hostel\": \"Lily\"}, {\"status\": \"open\", \"hostel\": \"Lotus\"}]\ngot = overview(data)\nassert got == {'open': 2, 'done': 1, 'hostels': ['Lotus', 'Lily']}, \"overview(data) should be {'open': 2, 'done': 1, 'hostels': ['Lotus', 'Lily']}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "overview([]) gives {'open': 0, 'done': 0, 'hostels': []}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = overview([])\nassert got == {'open': 0, 'done': 0, 'hostels': []}, \"overview([]) should be {'open': 0, 'done': 0, 'hostels': []}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Only finished tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"status\": \"done\", \"hostel\": \"Lily\"}, {\"status\": \"done\", \"hostel\": \"Orchid\"}]\ngot = overview(data)\nassert got == {'open': 0, 'done': 2, 'hostels': ['Lily', 'Orchid']}, \"overview(data) should be {'open': 0, 'done': 2, 'hostels': ['Lily', 'Orchid']}, but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d5-fix-shared-list",
+    "type": "debugging",
+    "version": 1,
+    "title": "Mix it: the oldest ticket",
+    "prompt": "`oldest(tickets)` should return the title of the ticket with the most hours. It returns the wrong title when the oldest ticket is not the last one. Repair it.",
+    "hints": [
+      "With which ticket does the loop compare each time?",
+      "It should compare with the best ticket so far."
+    ],
+    "explanation": "The loop always compared with the first ticket, so a later ticket could win although it was not the oldest. The comparison must use `best`, because this value changes.",
+    "language": "python",
+    "starter_code": "def oldest(tickets):\n    best = tickets[0]\n    for ticket in tickets:\n        if ticket[\"hours\"] > tickets[0][\"hours\"]:\n            best = ticket\n    return best[\"title\"]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The oldest ticket is in the middle",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"title\": \"Tap\", \"hours\": 5}, {\"title\": \"Wi-Fi\", \"hours\": 60}, {\"title\": \"Door\", \"hours\": 9}]\ngot = oldest(data)\nassert got == 'Wi-Fi', \"oldest(data) should be 'Wi-Fi', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "There is only one ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"title\": \"Tap\", \"hours\": 5}]\ngot = oldest(data)\nassert got == 'Tap', \"oldest(data) should be 'Tap', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "The first ticket is the oldest",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"title\": \"Tap\", \"hours\": 50}, {\"title\": \"Fan\", \"hours\": 9}]\ngot = oldest(data)\nassert got == 'Tap', \"oldest(data) should be 'Tap', but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d5-q-index",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Which value comes out?",
+    "prompt": "`marks = [55, 80, 62]`. What does `marks[1]` give?",
+    "hints": [
+      "The first index is 0.",
+      "Count: index 0, index 1."
+    ],
+    "explanation": "Counting starts at 0, so the index 1 is the second value.",
+    "options": [
+      {
+        "id": "a",
+        "text": "80",
+        "explanation": "The index 1 is the second place."
+      },
+      {
+        "id": "b",
+        "text": "55",
+        "explanation": "This is the value at index 0."
+      },
+      {
+        "id": "c",
+        "text": "62",
+        "explanation": "This is the value at index 2."
+      },
+      {
+        "id": "d",
+        "text": "1",
+        "explanation": "The index is the place, and not the value."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d5-q-dictionary",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the cricket score",
+    "prompt": "What does this program print?",
+    "hints": [
+      "A new key makes the dictionary longer.",
+      "The key `wickets` does not exist."
+    ],
+    "explanation": "The runs grow to 50. The new key `team` makes three keys. `get` gives 0, because the key is missing.",
+    "language": "python",
+    "code": "player = {\"name\": \"Ravi\", \"runs\": 40}\nplayer[\"runs\"] += 10\nplayer[\"team\"] = \"Blue\"\nprint(player[\"runs\"])\nprint(len(player))\nprint(player.get(\"wickets\", 0))\n",
+    "expected_output": "50\n3\n0"
+  },
+  {
+    "id": "d5-q-fill-filter",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the filter",
+    "prompt": "The list `winners` should get the names of all players with 50 runs or more. Fill in the gaps.",
+    "hints": [
+      "What does the list look like before the loop?",
+      "The last gap is the key of the name, with quotes."
+    ],
+    "explanation": "Begin with an empty list, test each row, and append what you need.",
+    "template": "winners = {{empty}}\nfor p in players:\n    if p[\"runs\"] >= 50:\n        winners.{{put}}(p[{{key}}])",
+    "blanks": [
+      {
+        "id": "empty",
+        "accepted": [
+          "[]"
+        ],
+        "case_sensitive": true,
+        "explanation": "The filter begins with an empty list."
+      },
+      {
+        "id": "put",
+        "accepted": [
+          "append"
+        ],
+        "case_sensitive": true,
+        "explanation": "`append` puts a value at the end."
+      },
+      {
+        "id": "key",
+        "accepted": [
+          "\"name\"",
+          "'name'"
+        ],
+        "case_sensitive": true,
+        "explanation": "The key is a string."
+      }
+    ]
+  },
+  {
+    "id": "d5-q-order-git",
+    "type": "ordering",
+    "version": 1,
+    "title": "The way to a commit",
+    "prompt": "You changed a file in a folder where Git already works. Put the steps in order.",
+    "hints": [
+      "You look first, and you check at the end.",
+      "Git saves only files that you chose."
+    ],
+    "explanation": "You look, choose, save and check. If you skip `git add`, the commit does not contain your change.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Choose the file with git add"
+      },
+      {
+        "id": "i4",
+        "text": "Check the history with git log"
+      },
+      {
+        "id": "i1",
+        "text": "Look at what changed with git status"
+      },
+      {
+        "id": "i3",
+        "text": "Save it with git commit and a message"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4"
+    ]
+  },
+  {
+    "id": "d5-q-fix-last",
+    "type": "debugging",
+    "version": 1,
+    "title": "The last player is missing",
+    "prompt": "The program should print all names. The last one is missing. Repair it.",
+    "hints": [
+      "Which indexes does the loop use?",
+      "You can go through the list directly, without `range`."
+    ],
+    "explanation": "The range was one too short. A loop over the list itself cannot make this mistake.",
+    "language": "python",
+    "starter_code": "names = [\"Asha\", \"Ravi\", \"Meena\"]\nfor i in range(len(names) - 1):\n    print(names[i])\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "All three names appear",
+        "expected": {
+          "stdout": "Asha\nRavi\nMeena"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d5-q-average",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The average of a team",
+    "prompt": "Write `average(players)`. Each player is a dictionary with the key `runs`. Return the average of all runs. For an empty list, return 0.",
+    "hints": [
+      "Handle the empty list first.",
+      "Add all runs, and divide by the number of players."
+    ],
+    "explanation": "Dividing by 0 is an error, so the empty list needs its own answer. After that, it is the total pattern.",
+    "language": "python",
+    "starter_code": "def average(players):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "average([{\"runs\": 10}, {\"runs\": 20}]) gives 15.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = average([{\"runs\": 10}, {\"runs\": 20}])\nassert got == 15.0, 'average([{\"runs\": 10}, {\"runs\": 20}]) should be 15.0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "average([]) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = average([])\nassert got == 0, 'average([]) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "average([{\"runs\": 7}]) gives 7.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = average([{\"runs\": 7}])\nassert got == 7.0, 'average([{\"runs\": 7}]) should be 7.0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d5-q-update",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Change one row",
+    "prompt": "Write `set_status(tickets, id, status)`. It finds the ticket with this `id`, changes its status, and returns `True`. If no ticket has this id, it returns `False`.",
+    "hints": [
+      "Return `True` directly after you changed the ticket.",
+      "`return False` belongs after the loop."
+    ],
+    "explanation": "The loop stops at the first match. Only when the loop ends without a match do we know that the ticket does not exist.",
+    "language": "python",
+    "starter_code": "def set_status(tickets, id, status):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The right ticket changes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"id\": 1, \"status\": \"open\"}, {\"id\": 2, \"status\": \"open\"}]\nassert set_status(data, 2, \"done\") is True, \"It should return True for ticket 2.\"\nassert data[1][\"status\"] == \"done\", \"Ticket 2 should be done now.\"\nassert data[0][\"status\"] == \"open\", \"Ticket 1 should not change.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "set_status([{\"id\": 1, \"status\": \"open\"}], 9, \"done\") gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = set_status([{\"id\": 1, \"status\": \"open\"}], 9, \"done\")\nassert got == False, 'set_status([{\"id\": 1, \"status\": \"open\"}], 9, \"done\") should be False, but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "question": "Where do you make sure that the agent never deletes tickets?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "In the prompt: \"Never delete tickets.\"",
+      "why": "A hidden order can beat this sentence."
+    },
+    {
+      "id": "o2",
+      "text": "The agent gets no tool that deletes",
+      "why": "What does not exist cannot be called.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "In the name of the agent",
+      "why": "A name protects nothing."
+    }
+  ]
+}

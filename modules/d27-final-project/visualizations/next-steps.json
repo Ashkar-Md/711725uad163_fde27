@@ -1,0 +1,26 @@
+{
+  "description": "Ideas for the time after this course.",
+  "layout": "flow",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "This week",
+      "detail": "Repair the open points of ClientDesk, such as the limit for wrong logins."
+    },
+    {
+      "id": "p2",
+      "label": "This month",
+      "detail": "Solve one small, real problem for a real person."
+    },
+    {
+      "id": "p3",
+      "label": "Next",
+      "detail": "Learn more about large databases, cloud services and TypeScript."
+    },
+    {
+      "id": "p4",
+      "label": "Always",
+      "detail": "Read the code of others, write tests, and explain your work in simple words."
+    }
+  ]
+}

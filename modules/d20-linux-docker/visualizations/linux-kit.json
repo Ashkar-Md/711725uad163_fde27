@@ -1,0 +1,42 @@
+{
+  "description": "Choose a command to see what it does.",
+  "layout": "cards",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "pwd and whoami",
+      "detail": "Where am I, and who am I?",
+      "code": "$ pwd\n/home/desk\n$ whoami\ndesk"
+    },
+    {
+      "id": "p2",
+      "label": "tail -f",
+      "detail": "Show the end of a log file, and wait for new lines.",
+      "code": "tail -f app.log"
+    },
+    {
+      "id": "p3",
+      "label": "grep",
+      "detail": "Find lines with a word.",
+      "code": "grep \"500\" app.log"
+    },
+    {
+      "id": "p4",
+      "label": "| (pipe)",
+      "detail": "Give the output of one command to the next one.",
+      "code": "grep \"500\" app.log | wc -l"
+    },
+    {
+      "id": "p5",
+      "label": "ps and kill",
+      "detail": "Show running programs, and stop one by its number.",
+      "code": "ps aux | grep python\nkill 4211"
+    },
+    {
+      "id": "p6",
+      "label": "df -h",
+      "detail": "How full are the disks?",
+      "code": "df -h"
+    }
+  ]
+}

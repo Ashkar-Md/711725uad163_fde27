@@ -1,0 +1,57 @@
+{
+  "description": "Is each value a string or an integer?",
+  "groups": [
+    {
+      "id": "s",
+      "label": "String"
+    },
+    {
+      "id": "i",
+      "label": "Integer"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "\"12\"",
+      "group": "s",
+      "why": "The quotes make it a string."
+    },
+    {
+      "id": "i2",
+      "text": "12",
+      "group": "i",
+      "why": "It has no quotes."
+    },
+    {
+      "id": "i3",
+      "text": "int(\"12\")",
+      "group": "i",
+      "why": "int() turns the string into an integer."
+    },
+    {
+      "id": "i4",
+      "text": "input()",
+      "group": "s",
+      "why": "input() always gives a string."
+    },
+    {
+      "id": "i5",
+      "text": "\"Lotus\"",
+      "group": "s",
+      "why": "It is text inside quotes."
+    },
+    {
+      "id": "i6",
+      "text": "5 + 3",
+      "group": "i",
+      "why": "Adding two integers gives an integer."
+    },
+    {
+      "id": "i7",
+      "text": "\"5\" + \"3\"",
+      "group": "s",
+      "why": "Joining two strings gives a string."
+    }
+  ]
+}

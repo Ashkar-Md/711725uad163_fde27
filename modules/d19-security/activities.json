@@ -1,0 +1,700 @@
+[
+  {
+    "id": "d19-hidden-button",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "The hidden button",
+    "prompt": "Only managers see the button \"Close\". A colleague says: \"So only managers can close tickets.\" Is this right?",
+    "hints": [
+      "Remember what `curl` can do.",
+      "Where can an attacker not change anything?"
+    ],
+    "explanation": "The page is in the hands of the user, but the server is in yours. Hiding the button is friendly, but only the check in the route protects.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, because nobody can press a button that is not there",
+        "explanation": "Anybody can send the request without the button."
+      },
+      {
+        "id": "b",
+        "text": "No, the route itself must check the role",
+        "explanation": "The server must check every request."
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the button is also small",
+        "explanation": "The size changes nothing."
+      },
+      {
+        "id": "d",
+        "text": "No, the button must have another color",
+        "explanation": "The color changes nothing."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d19-predict-hash",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the comparison",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The same text always gives the same hash.",
+      "The hash has the same length for every text."
+    ],
+    "explanation": "The first two texts are equal, so their hashes are equal. One capital letter changes the whole hash. The length is always 64 signs, so it does not tell how long the password is.",
+    "language": "python",
+    "code": "import hashlib\n\ndef h(text):\n    return hashlib.sha256(text.encode()).hexdigest()\n\nprint(h(\"tea\") == h(\"tea\"))\nprint(h(\"tea\") == h(\"Tea\"))\nprint(len(h(\"tea\")) == len(h(\"a much longer text\")))\n",
+    "expected_output": "True\nFalse\nTrue"
+  },
+  {
+    "id": "d19-salted-hash",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Hash with salt",
+    "prompt": "Write two functions. The function `slow(text)` is ready.\n\n- `protect(password, salt)` returns the text `salt$hash`. The hash is `slow(salt + password)`.\n- `matches(password, saved)` returns `True` if the password belongs to the saved text. The salt stands before the sign `$`.",
+    "hints": [
+      "Join the salt, the sign `$` and the hash.",
+      "`saved.split(\"$\")[0]` gives the salt.",
+      "To compare, protect the typed password with the same salt."
+    ],
+    "explanation": "The salt is not a secret, so it may stand next to the hash. Its only job is to make every hash different. This exercise shows the idea, but in real projects you should use a tested function.",
+    "language": "python",
+    "starter_code": "import hashlib\n\ndef slow(text):\n    data = text.encode()\n    for _ in range(1000):\n        data = hashlib.sha256(data).digest()\n    return data.hex()\n\ndef protect(password, salt):\n    pass\n\ndef matches(password, saved):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The right password matches",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "saved = protect(\"lotus123\", \"x7\")\nassert saved.startswith(\"x7$\"), \"The saved text should begin with the salt and $, but it is \" + repr(saved)\nassert matches(\"lotus123\", saved) is True, \"The right password should match.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A wrong password does not match",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "saved = protect(\"lotus123\", \"x7\")\nassert matches(\"lotus124\", saved) is False, \"A wrong password must not match.\"\nassert \"lotus123\" not in saved, \"The password must not be in the saved text.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Two salts give two hashes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert protect(\"same\", \"a1\").split(\"$\")[1] != protect(\"same\", \"b2\").split(\"$\")[1], \"The salt must be a part of the hash.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d19-fix-idor",
+    "type": "debugging",
+    "version": 1,
+    "title": "The bill of another person",
+    "prompt": "The route `/bills/<id>` shows any bill to any logged-in user. Repair it:\n\n- Without a login, the answer is 401.\n- If the bill does not exist or belongs to somebody else, the answer is 404.",
+    "hints": [
+      "First check the session, then the bill, and then the owner.",
+      "Use `or` to join the test for a missing bill and the test for a wrong owner."
+    ],
+    "explanation": "The answer 404 is better than 403 here, because 403 would tell a stranger that bill 8 exists. The check of the owner must stand in every route that loads private data.",
+    "language": "python",
+    "starter_code": "from flask import Flask, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = \"test\"\nBILLS = {7: {\"owner\": \"Asha\", \"amount\": 4500}, 8: {\"owner\": \"Ravi\", \"amount\": 900}}\n\n@app.get(\"/bills/<int:id>\")\ndef bill(id):\n    return {\"amount\": BILLS[id][\"amount\"]}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The owner sees the bill",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nwith c.session_transaction() as s:\n    s[\"name\"] = \"Asha\"\nr = c.get(\"/bills/7\")\nassert (r.status_code, r.get_json()) == (200, {\"amount\": 4500}), \"The owner got \" + str(r.status_code)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Other bills and missing bills look the same",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nwith c.session_transaction() as s:\n    s[\"name\"] = \"Asha\"\ncodes = [c.get(\"/bills/8\").status_code, c.get(\"/bills/99\").status_code]\nassert codes == [404, 404], \"The codes were \" + repr(codes)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Without a login",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/bills/7\")\nassert r.status_code == 401, \"Without a login, the code was \" + str(r.status_code)\n"
+      }
+    ]
+  },
+  {
+    "id": "d19-attack-cure",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the hole and the cure",
+    "prompt": "Which cure closes which hole?",
+    "hints": [
+      "Two of them are about text that becomes code.",
+      "One of them is about the number in the address."
+    ],
+    "explanation": "Each hole has one clear cure. You do not need magic, but you need to think of it in every route.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "The title <script> runs in the page"
+      },
+      {
+        "id": "l2",
+        "text": "The search text ends the SQL text"
+      },
+      {
+        "id": "l3",
+        "text": "/bills/8 shows the bill of another person"
+      },
+      {
+        "id": "l4",
+        "text": "The database with passwords was copied"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "Use a placeholder"
+      },
+      {
+        "id": "r1",
+        "text": "Let the template escape the value"
+      },
+      {
+        "id": "r4",
+        "text": "Save only slow hashes with salt"
+      },
+      {
+        "id": "r3",
+        "text": "Compare the owner with the session"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d19-fix-login-hint",
+    "type": "debugging",
+    "version": 1,
+    "title": "The login says too much",
+    "prompt": "The login tells an attacker which names exist. For an unknown name and for a wrong password, the answer should be the same: `Name or password is wrong.` with the code 401. A good login returns `Welcome` and sets `session[\"name\"]`. Repair the route.",
+    "hints": [
+      "Join both tests in one line with `or`.",
+      "At which moment may the name go into the session?"
+    ],
+    "explanation": "There were two problems. The different messages helped an attacker to collect names. Even worse, the session was filled before the password was checked, so everybody could log in as Asha.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = \"test\"\nUSERS = {\"Asha\": \"h:tea\"}\n\ndef matches(password, saved):\n    return \"h:\" + password == saved\n\n@app.post(\"/login\")\ndef login():\n    name = request.form.get(\"name\", \"\")\n    if name not in USERS:\n        return \"This user does not exist.\", 404\n    session[\"name\"] = name\n    if not matches(request.form.get(\"password\", \"\"), USERS[name]):\n        return \"The password is wrong.\", 401\n    return \"Welcome\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A good login",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nr = c.post(\"/login\", data={\"name\": \"Asha\", \"password\": \"tea\"})\nassert r.status_code == 200, \"A good login gave \" + str(r.status_code)\nwith c.session_transaction() as s:\n    assert s.get(\"name\") == \"Asha\", \"The session should have the name.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Both mistakes look the same",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = []\nfor data in [{\"name\": \"Asha\", \"password\": \"x\"}, {\"name\": \"Nobody\", \"password\": \"x\"}, {}]:\n    r = app.test_client().post(\"/login\", data=data)\n    got.append((r.status_code, r.get_data(as_text=True)))\nassert got == [(401, \"Name or password is wrong.\")] * 3, \"The answers were \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A wrong password does not log you in",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/login\", data={\"name\": \"Asha\", \"password\": \"x\"})\nwith c.session_transaction() as s:\n    assert \"name\" not in s, \"After a wrong password, the user must not be logged in.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d19-step-auth",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 19: Logins and roles for ClientDesk",
+    "prompt": "Only staff may close tickets. The files `passwords.py` and `templates/login.html` are ready. Complete `auth.py`:\n\n1. `add_user(db, name, password, role)` saves a user with the hash of the password.\n2. `check_login(db, name, password)` returns the role when both are right, and otherwise `None`.\n3. `check_role(*roles)` stops the request with 401 when nobody is logged in, and with 403 when the role is not in `roles`.\n4. `POST /login` reads `name` and `password`. A good login saves `name` and `role` in the session and redirects to `/`. A wrong one shows `login.html` again with `Name or password is wrong.` and 401.\n\nThen change `app.py`: set `SECRET_KEY` and `SESSION_COOKIE_SAMESITE = \"Lax\"` in the configuration, register the blueprint `auth`, and add the route `POST /tickets/<int:id>/close` for the roles `worker` and `manager`. It closes the ticket and redirects to `/`, or it gives 404. At last, protect the PATCH route in `api.py` in the same way.",
+    "hints": [
+      "In `check_role`, `roles` is a tuple with all given roles. Test `session[\"role\"] not in roles`.",
+      "`check_login` first looks for the row. If there is no row, return `None`.",
+      "In a route, call `check_role(\"worker\", \"manager\")` in the first line."
+    ],
+    "explanation": "Everybody may still write a ticket, but only staff can close one. The page and the API use the same check. `session.clear()` at the login removes old data of another user. The secret key still stands in the code, and you will move it out tomorrow.",
+    "learn": "`abort(403)` stops the request at once, from any function.",
+    "project": "clientdesk",
+    "step": 19,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Passwords are saved as hashes and checked",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from auth import add_user, check_login\nfrom db import connect\ndb = connect(\"test19a.db\")\nadd_user(db, \"Meera\", \"tea-and-rain\", \"manager\")\nsaved = [list(r) for r in db.execute(\"SELECT * FROM users\")]\nassert \"tea-and-rain\" not in repr(saved), \"The password itself must not be in the database.\"\nassert check_login(db, \"Meera\", \"tea-and-rain\") == \"manager\", \"The right login should return the role.\"\nassert check_login(db, \"Meera\", \"tea\") is None, \"A wrong password should return None.\"\nassert check_login(db, \"Nobody\", \"tea\") is None, \"An unknown name should return None.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The login page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from auth import add_user\nfrom db import connect\napp.config[\"DATABASE\"] = \"test19b.db\"\ndb = connect(\"test19b.db\")\nadd_user(db, \"Meera\", \"tea-and-rain\", \"manager\")\ndb.close()\nc = app.test_client()\nr = c.post(\"/login\", data={\"name\": \"Meera\", \"password\": \"wrong\"})\nassert r.status_code == 401 and \"Name or password is wrong.\" in r.get_data(as_text=True), \"A wrong login should show the message and give 401, but the code was \" + str(r.status_code)\nr = c.post(\"/login\", data={\"name\": \"Meera\", \"password\": \"tea-and-rain\"})\nassert r.status_code in (302, 303), \"A good login should redirect, but the code was \" + str(r.status_code)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Only staff can close a ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from auth import add_user\nfrom db import connect, add_ticket, get_tickets\napp.config[\"DATABASE\"] = \"test19c.db\"\ndb = connect(\"test19c.db\")\nfor name, role in [(\"Asha\", \"student\"), (\"Kumar\", \"worker\")]:\n    add_user(db, name, \"secret\", role)\nadd_ticket(db, \"Tap\", \"Lotus\")\nadd_ticket(db, \"Fan\", \"Lily\")\nc = app.test_client()\nassert c.post(\"/tickets/1/close\").status_code == 401, \"Without a login, closing should give 401.\"\nassert c.patch(\"/api/tickets/1\", json={\"status\": \"done\"}).status_code == 401, \"The API needs the same check.\"\nc.post(\"/login\", data={\"name\": \"Asha\", \"password\": \"secret\"})\nassert c.post(\"/tickets/1/close\").status_code == 403, \"A student should get 403.\"\nassert len(get_tickets(db, \"open\")) == 2, \"A refused request must not close a ticket.\"\nc.post(\"/login\", data={\"name\": \"Kumar\", \"password\": \"secret\"})\nassert c.post(\"/tickets/1/close\").status_code in (302, 303), \"A worker may close a ticket.\"\nassert c.patch(\"/api/tickets/2\", json={\"status\": \"done\"}).status_code == 200, \"A worker may also use the API.\"\nassert c.post(\"/tickets/9/close\").status_code == 404, \"An unknown ticket should give 404.\"\nassert get_tickets(db, \"open\") == [], \"Both tickets should be closed now.\"\n"
+      }
+    ],
+    "files": {
+      "passwords.py": "\"\"\"Hashes for passwords. Nobody can read the password from them.\"\"\"\nimport hashlib\nimport hmac\nimport secrets\n\n# On your computer, Python has scrypt. The Python inside KGPractica does not\n# have it, so there we use a simple loop that is good enough for practice.\nMETHOD = \"scrypt\" if hasattr(hashlib, \"scrypt\") else \"practice\"\n\n\ndef slow(password, salt, method):\n    if method == \"scrypt\":\n        return hashlib.scrypt(password.encode(), salt=salt.encode(), n=16384, r=8, p=1).hex()\n    data = (salt + password).encode()\n    for _ in range(5000):\n        data = hashlib.sha256(data).digest()\n    return data.hex()\n\n\ndef hash_password(password):\n    salt = secrets.token_hex(16)\n    return f\"{METHOD}${salt}${slow(password, salt, METHOD)}\"\n\n\ndef password_matches(password, saved):\n    method, salt, digest = saved.split(\"$\")\n    return hmac.compare_digest(slow(password, salt, method), digest)\n",
+      "templates/login.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Log in</title>\n</head>\n<body>\n  <h1>Log in</h1>\n  {% if error %}<p role=\"alert\">{{ error }}</p>{% endif %}\n  <form method=\"post\" action=\"/login\">\n    <p><label>Name <input name=\"name\"></label></p>\n    <p><label>Password <input name=\"password\" type=\"password\"></label></p>\n    <button>Log in</button>\n  </form>\n</body>\n</html>\n",
+      "auth.py": "\"\"\"Users, logins and roles.\"\"\"\nfrom flask import Blueprint, abort, redirect, render_template, request, session\n\nfrom desk import desk\nfrom passwords import hash_password, password_matches\n\nauth = Blueprint(\"auth\", __name__)\n\nTABLE = \"CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, password TEXT NOT NULL, role TEXT NOT NULL)\"\n\n\ndef add_user(db, name, password, role):\n    db.execute(TABLE)\n\n\ndef check_login(db, name, password):\n    db.execute(TABLE)\n    return None\n\n\ndef check_role(*roles):\n    pass\n\n\n@auth.get(\"/login\")\ndef login_page():\n    return render_template(\"login.html\", error=None)\n"
+    }
+  },
+  {
+    "id": "d19-too-many-tries",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Stop the guessing",
+    "prompt": "Write the class `Guard`. After 5 wrong logins for the same name within 300 seconds, more tries are blocked.\n\n- `wrong(name, now)` remembers a wrong login.\n- `blocked(name, now)` returns `True` if there were 5 or more wrong logins in the last 300 seconds (`now - time < 300`).\n- `right(name)` forgets all wrong logins of this name.",
+    "hints": [
+      "Save a list of times for each name in the dictionary.",
+      "`self.times.setdefault(name, []).append(now)` makes the list when it is missing.",
+      "`pop(name, None)` does not fail for an unknown name."
+    ],
+    "explanation": "With 5 tries in 5 minutes, a thief needs years for a million guesses. But there is a price: an attacker can now block Asha on purpose. So real systems also look at the address of the sender, and they never block for long.",
+    "language": "python",
+    "starter_code": "class Guard:\n    def __init__(self):\n        self.times = {}\n\n    def wrong(self, name, now):\n        pass\n\n    def blocked(self, name, now):\n        return False\n\n    def right(self, name):\n        pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Five wrong logins block the name",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "g = Guard()\nstates = []\nfor t in range(5):\n    states.append(g.blocked(\"Asha\", t))\n    g.wrong(\"Asha\", t)\nassert states == [False] * 5, \"The first five tries are allowed.\"\nassert g.blocked(\"Asha\", 10) is True, \"After five wrong logins, the name should be blocked.\"\nassert g.blocked(\"Ravi\", 10) is False, \"Another name is not blocked.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The block ends",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "g = Guard()\nfor t in range(5):\n    g.wrong(\"Asha\", t)\nassert g.blocked(\"Asha\", 299) is True and g.blocked(\"Asha\", 300) is False, \"At 300 seconds, the first wrong login is too old.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "A good login resets the counter",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "g = Guard()\nfor t in range(5):\n    g.wrong(\"Asha\", t)\ng.right(\"Asha\")\nassert g.blocked(\"Asha\", 5) is False, \"After a good login, nothing is blocked.\"\ng.right(\"Nobody\")\n"
+      }
+    ]
+  },
+  {
+    "id": "d19-attack-yourself",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: attack your own program",
+    "prompt": "Start ClientDesk on your computer, and try to break it. Attack only your own program.",
+    "hints": [
+      "The login needs no real user for the attack with the quote.",
+      "The signature of the cookie no longer fits after a change. What does the server do then?",
+      "Everybody can write any number of tickets without a login."
+    ],
+    "explanation": "All five attacks should fail, because of the check, the template, the placeholders and the signature. The secret key in the code is a real problem, because everybody who has it can make a cookie with the role manager. Test only systems that belong to you or where you have written permission. Everything else is a crime in most countries.",
+    "instructions": "1. Copy the new files, and make a user with a small program that calls `add_user`.\n2. Try each attack, and write down what happens:\n   - Close a ticket with `curl` and without a login.\n   - Write a ticket with the title `<script>alert(1)</script>`.\n   - Write a ticket with the title `'); DROP TABLE tickets; --`.\n   - Log in with the name `' OR '1'='1`.\n   - Look at the cookie in the browser tools (F12, Application or Storage). Change one letter, and load the page again.\n3. Search your repository for secrets: `git grep -n -i \"secret\\|password\"`.\n4. Write down one hole that is still open, and how you would close it.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The result of each attack, the result of the search, and one open hole."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "Each of the five attacks has a result",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The reason why it failed is given for at least three attacks",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The search found the secret key in `app.py`",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "A real open hole is named, such as no limit for wrong logins or no token in the forms",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d19-explain-roles",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: who may do what?",
+    "prompt": "Meera says: \"Make everybody an admin, then nobody has to ask.\" Answer with a plan.",
+    "hints": [
+      "Does the cook of a hostel have the key for the office?",
+      "Do the old tickets of this worker disappear?"
+    ],
+    "explanation": "A good picture is the key box: each person gets the keys for the work, and not the master key. When somebody leaves, you switch the account off, but you do not delete it, because the history of the tickets still needs the name.",
+    "instructions": "1. Make a table with four roles in the lines (student, worker, manager, accounts) and at least six actions in the columns. Mark who may do what.\n2. Choose one cross that Meera would probably set and you would not. Explain why.\n3. Explain least privilege to Meera in two sentences, with an example from a hostel and without the technical name.\n4. What happens on the day when a worker leaves the company? Write the steps.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The table, the explanation and the steps."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The table has four roles and six actions, and nobody has more than the work needs",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The refused permission has a practical reason",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The example is from daily life, such as the keys of the rooms",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The steps include switching off the account on the same day and keeping the history",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d19-q-store",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Save the passwords",
+    "prompt": "A library app must save the passwords of its members. What is right?",
+    "hints": [
+      "Imagine that a thief has the whole database.",
+      "Which way makes each guess expensive?"
+    ],
+    "explanation": "A slow hash with salt is the standard. When a member forgets the password, the member chooses a new one.",
+    "options": [
+      {
+        "id": "a",
+        "text": "As a slow hash with a different salt for each member",
+        "explanation": "This protects even when the database is stolen."
+      },
+      {
+        "id": "b",
+        "text": "In a second table with a secret name",
+        "explanation": "A thief copies the whole database."
+      },
+      {
+        "id": "c",
+        "text": "As a fast hash without salt",
+        "explanation": "Lists of common passwords break this quickly."
+      },
+      {
+        "id": "d",
+        "text": "In plain text, so that the staff can help forgetful members",
+        "explanation": "The staff can set a new password, and nobody needs to read the old one."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d19-q-predict-role",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the doors",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`None` means that nobody is logged in.",
+      "A member is known, but the role is not in the tuple."
+    ],
+    "explanation": "Ravi is known but not allowed, so the answer is 403. Nobody is logged in for the second call, so it is 401. Devi may enter.",
+    "language": "python",
+    "code": "def check(user, roles):\n    if user is None:\n        return 401\n    if user[\"role\"] not in roles:\n        return 403\n    return 200\n\nstaff = (\"librarian\", \"admin\")\nprint(check({\"name\": \"Ravi\", \"role\": \"member\"}, staff))\nprint(check(None, staff))\nprint(check({\"name\": \"Devi\", \"role\": \"admin\"}, staff))\n",
+    "expected_output": "403\n401\n200"
+  },
+  {
+    "id": "d19-q-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "The first two words look similar, but they ask different questions.",
+      "One word belongs to passwords."
+    ],
+    "explanation": "The two long words are often mixed up. First comes the who, and then the may.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Authentication"
+      },
+      {
+        "id": "l2",
+        "text": "Authorization"
+      },
+      {
+        "id": "l3",
+        "text": "Salt"
+      },
+      {
+        "id": "l4",
+        "text": "Least privilege"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "Are you allowed to do this?"
+      },
+      {
+        "id": "r1",
+        "text": "Who are you?"
+      },
+      {
+        "id": "r3",
+        "text": "A random text for each password"
+      },
+      {
+        "id": "r4",
+        "text": "Only the permissions that the work needs"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d19-q-order-request-check",
+    "type": "ordering",
+    "version": 1,
+    "title": "The order of the checks",
+    "prompt": "A member wants to change a loan. Put the checks in order.",
+    "hints": [
+      "The question who it is always comes first.",
+      "Check the owner before you look at the new data."
+    ],
+    "explanation": "Each check needs the one before it. If you check the date first, a stranger already gets information about your system.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "Is the new date valid? Otherwise 400"
+      },
+      {
+        "id": "i3",
+        "text": "Does the loan belong to this member? Otherwise 404"
+      },
+      {
+        "id": "i2",
+        "text": "Does the loan exist? Otherwise 404"
+      },
+      {
+        "id": "i5",
+        "text": "Save the change"
+      },
+      {
+        "id": "i1",
+        "text": "Is somebody logged in? Otherwise 401"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d19-q-fix-library",
+    "type": "debugging",
+    "version": 1,
+    "title": "Everybody reads everything",
+    "prompt": "`GET /members/<name>/loans` shows the loans of any member. Only the member and users with the role `librarian` may see them. Without a login, the answer is 401. For other members, it is 403. Repair the route.",
+    "hints": [
+      "Two groups of people are allowed. When is a user in neither of them?",
+      "Join both conditions with `and`."
+    ],
+    "explanation": "The user is stopped only when it is not the owner and also not a librarian. A common mistake is to use `or` here, and then nearly everybody is stopped.",
+    "language": "python",
+    "starter_code": "from flask import Flask, abort, request, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = \"test\"\nLOANS = {\"Asha\": [\"Atlas\"], \"Ravi\": [\"Poems\"]}\n\n@app.get(\"/members/<name>/loans\")\ndef loans(name):\n    return {\"loans\": LOANS.get(name, [])}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The member sees the own loans",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nwith c.session_transaction() as s:\n    s.update({'name': 'Asha', 'role': 'member'})\nassert c.get(\"/members/Asha/loans\").get_json() == {\"loans\": [\"Atlas\"]}, \"Asha may see the own loans.\"\nassert c.get(\"/members/Ravi/loans\").status_code == 403, \"Asha may not see the loans of Ravi.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The librarian sees all loans",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nwith c.session_transaction() as s:\n    s.update({'name': 'Devi', 'role': 'librarian'})\nassert c.get(\"/members/Ravi/loans\").get_json() == {\"loans\": [\"Poems\"]}, \"A librarian may see all loans.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Without a login",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/members/Asha/loans\").status_code == 401, \"Without a login, the code should be 401.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d19-q-password-rules",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Good passwords",
+    "prompt": "Write `password_problem(password, name)`. It returns the first problem, or `None`:\n\n1. `at least 12 characters` when the password is shorter\n2. `do not use your name` when the name is a part of it, in small or capital letters\n3. `too common` when it is in `COMMON`, in small or capital letters",
+    "hints": [
+      "Check in the given order.",
+      "Compare with `lower()` on both sides."
+    ],
+    "explanation": "Length helps more than strange signs. Four random words are long, safe and easy to remember.",
+    "language": "python",
+    "starter_code": "COMMON = {\"passwordpassword\", \"123456789012\", \"iloveyou1234\"}\n\ndef password_problem(password, name):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "password_problem(\"tea\", \"Asha\") gives 'at least 12 characters'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = password_problem(\"tea\", \"Asha\")\nassert got == 'at least 12 characters', 'password_problem(\"tea\", \"Asha\") should be \\'at least 12 characters\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "password_problem(\"ILoveAsha2027\", \"Asha\") gives 'do not use your name'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = password_problem(\"ILoveAsha2027\", \"Asha\")\nassert got == 'do not use your name', 'password_problem(\"ILoveAsha2027\", \"Asha\") should be \\'do not use your name\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "password_problem(\"PasswordPassword\", \"Asha\") gives 'too common'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = password_problem(\"PasswordPassword\", \"Asha\")\nassert got == 'too common', 'password_problem(\"PasswordPassword\", \"Asha\") should be \\'too common\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "password_problem(\"green rain on tin roofs\", \"Asha\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = password_problem(\"green rain on tin roofs\", \"Asha\")\nassert got == None, 'password_problem(\"green rain on tin roofs\", \"Asha\") should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d19-q-review",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Review a program",
+    "prompt": "A student shows you this route of a shop. Find the holes.",
+    "hints": [
+      "Go through the route line by line, and ask: where does this value come from?",
+      "What happens when a search engine visits this address?"
+    ],
+    "explanation": "The route has at least six problems: no login, no owner, SQL injection, a GET request that deletes, a key in the log, and XSS. Begin with the injection and the missing login, because a stranger can delete all orders with one request.",
+    "instructions": "```python\n@app.get(\"/orders/<id>/cancel\")\ndef cancel(id):\n    db.execute(f\"DELETE FROM orders WHERE id = {id}\")\n    db.commit()\n    print(\"cancelled with key\", PAYMENT_KEY)\n    return f\"<p>Cancelled: {request.args['reason']}</p>\"\n```\n\n1. Find at least five problems.\n2. For each problem, say what an attacker can do or what can go wrong.\n3. Sort them: which one do you repair first?",
+    "deliverable": {
+      "kind": "text",
+      "description": "At least five problems with their effects, in the order of their importance."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "No login and no check of the owner",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "SQL injection through the f-string",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "GET changes data",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The secret key is printed into the log",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "XSS through the reason",
+        "points": 1
+      },
+      {
+        "id": "r6",
+        "criterion": "The order is explained",
+        "points": 1
+      }
+    ]
+  }
+]

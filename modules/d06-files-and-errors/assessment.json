@@ -1,0 +1,46 @@
+{
+  "id": "d6-checkpoint",
+  "title": "Day 6 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d6-q-with",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d6-q-try",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d6-q-errors",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d6-q-order-debug",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d6-q-fix-write",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d6-q-menu-total",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d6-q-settings",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

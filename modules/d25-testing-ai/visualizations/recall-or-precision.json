@@ -1,0 +1,21 @@
+{
+  "question": "The model marks urgent tickets, such as a gas smell. Which number is more important?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Recall, because a missed danger is worse than a false alarm",
+      "why": "You accept some false alarms here.",
+      "correct": true
+    },
+    {
+      "id": "o2",
+      "text": "Precision, because false alarms are annoying",
+      "why": "This is true, but a missed gas smell is much worse."
+    },
+    {
+      "id": "o3",
+      "text": "The length of the answers",
+      "why": "It says nothing about the danger."
+    }
+  ]
+}

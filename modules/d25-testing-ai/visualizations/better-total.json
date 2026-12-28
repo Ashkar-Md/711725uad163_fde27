@@ -1,0 +1,21 @@
+{
+  "question": "The new version has a better total, but it misses more urgent tickets. What do you do?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Release it, because the total is better",
+      "why": "The total hides the dangerous group."
+    },
+    {
+      "id": "o2",
+      "text": "Do not release it yet, and look at the urgent cases",
+      "why": "Some mistakes weigh more than others.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "Remove the urgent cases from the test",
+      "why": "Then you only hide the problem."
+    }
+  ]
+}

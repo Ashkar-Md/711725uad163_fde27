@@ -1,0 +1,46 @@
+{
+  "id": "d12-checkpoint",
+  "title": "Day 12 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d12-q-many",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d12-q-commit",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d12-q-fill-rules",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d12-q-order-db",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d12-q-fix-update",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d12-q-low-stock",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d12-q-buy",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

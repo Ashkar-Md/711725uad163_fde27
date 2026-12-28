@@ -1,0 +1,91 @@
+{
+  "id": "d22-language-models",
+  "title": "Day 22: Language models and prompts",
+  "description": "Understand what a language model does, ask it well, and never trust its answer blindly.",
+  "order": 22,
+  "estimated_minutes": 210,
+  "xp_reward": 205,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Explain how a language model makes a text",
+    "Write a prompt with a task, rules, data and a form",
+    "Turn an answer into checked data",
+    "Decide which work a model should not do"
+  ],
+  "skills": [
+    "ai",
+    "integration",
+    "security"
+  ],
+  "prerequisites": [
+    "d21-deploy-and-repair"
+  ],
+  "levels": [
+    {
+      "activity": "d22-true-about-models",
+      "primary_skill": "ai",
+      "practice_rating": 1115,
+      "story": {
+        "title": "The thing in the bathroom",
+        "scenario": "400 messages arrive each week, and a person sorts them by hand. Meera asks: \"Can AI do this?\"",
+        "context": "Many FDE jobs today are about bringing AI models into the real work of a company.",
+        "task": "Build a safe connection between ClientDesk and a language model."
+      }
+    },
+    {
+      "activity": "d22-predict-likely",
+      "primary_skill": "ai",
+      "practice_rating": 1215
+    },
+    {
+      "activity": "d22-prompt-parts",
+      "primary_skill": "ai",
+      "practice_rating": 1315
+    },
+    {
+      "activity": "d22-build-prompt",
+      "primary_skill": "ai",
+      "practice_rating": 1315
+    },
+    {
+      "activity": "d22-fix-trust",
+      "primary_skill": "integration",
+      "practice_rating": 1415
+    },
+    {
+      "activity": "d22-step-ai",
+      "primary_skill": "integration",
+      "practice_rating": 1515,
+      "learn": "learn/01-step-ai.md"
+    },
+    {
+      "activity": "d22-estimate-cost",
+      "primary_skill": "ai",
+      "practice_rating": 1565
+    },
+    {
+      "activity": "d22-improve-a-prompt",
+      "primary_skill": "ai",
+      "practice_rating": 1615
+    },
+    {
+      "activity": "d22-should-we-use-ai",
+      "primary_skill": "security",
+      "practice_rating": 1815
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d22-build-prompt",
+      "d22-fix-trust",
+      "d22-step-ai",
+      "d22-estimate-cost",
+      "d22-improve-a-prompt",
+      "d22-should-we-use-ai"
+    ]
+  }
+}

@@ -1,0 +1,610 @@
+[
+  {
+    "id": "d16-why-check-again",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Check twice?",
+    "prompt": "Your form has a field with `required`, so the browser does not send an empty title. Must the server also check the title?",
+    "hints": [
+      "Think of the `curl` command from yesterday.",
+      "Who controls the browser?"
+    ],
+    "explanation": "The check in the browser is a help for friendly users. The check on the server is the real protection.",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, because the database repairs empty titles",
+        "explanation": "A database can refuse them, but it cannot repair them."
+      },
+      {
+        "id": "b",
+        "text": "No, because the browser has already done it",
+        "explanation": "A request can come without your page."
+      },
+      {
+        "id": "c",
+        "text": "Yes, because anybody can send a request without the browser",
+        "explanation": "`curl` does not know your form."
+      },
+      {
+        "id": "d",
+        "text": "Only when the page is slow",
+        "explanation": "The speed has nothing to do with it."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d16-predict-routes",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the answers",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`<int:n>` accepts only digits.",
+      "A route answers only GET when you do not say anything else."
+    ],
+    "explanation": "The number 21 is doubled. The path `/double/x` fits no route, so the answer is 404. The path is right for POST, but the method is not allowed, so the answer is 405.",
+    "language": "python",
+    "code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/double/<int:n>\")\ndef double(n):\n    return str(n * 2)\n\nc = app.test_client()\nprint(c.get(\"/double/21\").get_data(as_text=True))\nprint(c.get(\"/double/x\").status_code)\nprint(c.post(\"/double/21\").status_code)\n",
+    "expected_output": "42\n404\n405"
+  },
+  {
+    "id": "d16-hostel-route",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Two routes",
+    "prompt": "Add two routes to the app:\n\n- `/hostels` returns the names, joined with a comma and a space: `Lotus, Jasmine, Lily`\n- `/hostels/<name>` returns `Lotus has 120 beds`. If the hostel does not exist, the answer is `Unknown hostel` with the status 404.",
+    "hints": [
+      "Copy the form of the route `/`, and change the path and the name of the function.",
+      "A function can return a text and a status: `return \"Unknown hostel\", 404`."
+    ],
+    "explanation": "Each function needs its own name. A second value after the comma sets the status code.",
+    "language": "python",
+    "starter_code": "from flask import Flask\n\napp = Flask(__name__)\nBEDS = {\"Lotus\": 120, \"Jasmine\": 80, \"Lily\": 150}\n\n@app.route(\"/\")\ndef home():\n    return \"ClientDesk\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The list of hostels",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/hostels\")\nassert r.status_code == 200, \"GET /hostels gave \" + str(r.status_code)\nassert r.get_data(as_text=True) == \"Lotus, Jasmine, Lily\", \"GET /hostels gave the text \" + r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t2",
+        "name": "One hostel",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/hostels/Lily\")\nassert r.get_data(as_text=True) == \"Lily has 150 beds\", \"GET /hostels/Lily gave the text \" + r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t3",
+        "name": "An unknown hostel",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/hostels/Rose\")\nassert (r.status_code, r.get_data(as_text=True)) == (404, \"Unknown hostel\"), \"GET /hostels/Rose gave \" + str(r.status_code) + \" and \" + r.get_data(as_text=True)\n"
+      }
+    ]
+  },
+  {
+    "id": "d16-fill-form-code",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the form code",
+    "prompt": "The route shows a form and also reads it. Fill in the gaps.",
+    "hints": [
+      "Which method does a form use to send data?",
+      "After saving, the browser should load another page."
+    ],
+    "explanation": "One route can handle both methods. GET shows the empty form, and POST reads it. The redirect protects from double tickets.",
+    "template": "@app.route(\"/new\", methods=[\"GET\", \"{{method}}\"])\ndef new():\n    if request.method == \"POST\":\n        title = request.{{where}}[\"title\"]\n        save(title)\n        return {{next}}(\"/\")\n    return render_template(\"new.html\")",
+    "blanks": [
+      {
+        "id": "method",
+        "accepted": [
+          "POST"
+        ],
+        "case_sensitive": true,
+        "explanation": "The form sends its values with POST."
+      },
+      {
+        "id": "where",
+        "accepted": [
+          "form"
+        ],
+        "case_sensitive": true,
+        "explanation": "It holds the values of a form."
+      },
+      {
+        "id": "next",
+        "accepted": [
+          "redirect"
+        ],
+        "case_sensitive": true,
+        "explanation": "It sends the browser to another page."
+      }
+    ]
+  },
+  {
+    "id": "d16-fix-unsafe-page",
+    "type": "debugging",
+    "version": 1,
+    "title": "The page runs foreign code",
+    "prompt": "A visitor can put HTML into the address, and the page runs it. Repair the route with `escape`, which makes the text harmless. A missing name should give `Hello guest`. Now it gives an error 400.",
+    "hints": [
+      "`request.args` works like a dictionary, so it also has `get`.",
+      "Put `escape(...)` around the name inside the f-string."
+    ],
+    "explanation": "This attack is called **cross-site scripting**, or XSS. The foreign code runs in the browser of another person and can act in their name. Templates escape all values for you, and this is one more reason to use them.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\nfrom markupsafe import escape\n\napp = Flask(__name__)\n\n@app.route(\"/hello\")\ndef hello():\n    name = request.args[\"name\"]\n    return f\"<p>Hello {name}</p>\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A normal name",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get('/hello?name=Asha').get_data(as_text=True)\nassert text == '<p>Hello Asha</p>', \"The page was \" + text\n"
+      },
+      {
+        "id": "t2",
+        "name": "Without a name",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get('/hello').get_data(as_text=True)\nassert text == '<p>Hello guest</p>', \"The page was \" + text\n"
+      },
+      {
+        "id": "t3",
+        "name": "HTML in the name is shown as text",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get('/hello?name=<b>x</b>').get_data(as_text=True)\nassert text == '<p>Hello &lt;b&gt;x&lt;/b&gt;</p>', \"The page was \" + text\n"
+      }
+    ]
+  },
+  {
+    "id": "d16-fix-template",
+    "type": "debugging",
+    "version": 1,
+    "title": "The empty page",
+    "prompt": "The page shows one line for each ticket, but all lines are empty. It should show `Tap (Lotus)`, and `No tickets` when the list is empty. Now an empty list shows nothing. Repair the template `PAGE`.",
+    "hints": [
+      "Inside the loop, each ticket has the name `ticket`. Its title is `ticket.title`.",
+      "A `for` in a template can have an `else` part. It runs when the list is empty."
+    ],
+    "explanation": "A template shows an unknown name as an empty text and gives no error. So when a page has empty places, first compare the names in the template with the names in Python.",
+    "language": "python",
+    "starter_code": "from flask import Flask, render_template_string\n\napp = Flask(__name__)\napp.config[\"TICKETS\"] = [{\"title\": \"Tap\", \"hostel\": \"Lotus\"}, {\"title\": \"Fan\", \"hostel\": \"Lily\"}]\n\nPAGE = \"\"\"<ul>\n{% for ticket in tickets %}\n<li>{{ title }} ({{ hostel }})</li>\n{% endfor %}\n</ul>\"\"\"\n\n@app.route(\"/\")\ndef home():\n    return render_template_string(PAGE, tickets=app.config[\"TICKETS\"])\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Both tickets are shown",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/\").get_data(as_text=True)\nassert \"Tap (Lotus)\" in text and \"Fan (Lily)\" in text, \"The page was \" + text\nassert \"No tickets\" not in text, \"There are two tickets, so do not show No tickets.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "An empty list",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"TICKETS\"] = []\ntext = app.test_client().get(\"/\").get_data(as_text=True)\nassert \"No tickets\" in text, \"Without tickets, the page was \" + text\n"
+      }
+    ]
+  },
+  {
+    "id": "d16-step-website",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 16: ClientDesk becomes a website",
+    "prompt": "The old print program in `app.py` has done its job. Replace the whole content of `app.py` with a Flask app. The files `desk.py` and the two templates are ready, so read them first.\n\n1. Make `app = Flask(__name__)`, set `app.config[\"DATABASE\"] = \"desk.db\"`, and call `init_app(app)` from `desk.py`.\n2. `/` shows `tickets.html` with `tickets=get_tickets(desk(), \"open\")`.\n3. `/tickets/new` shows `new.html` for GET.\n4. For POST, it reads `title` and `hostel` and removes the spaces at the ends. If one of them is empty, it shows the form again with the message `Please write a title and a hostel.` and the status 400. Otherwise it saves the ticket and redirects to `/`.\n\nGive the template `new.html` the values `error`, `title` and `hostel`. Then run the project and open the preview.",
+    "hints": [
+      "The first lines import from three places: `flask`, `db` and `desk`.",
+      "The route for the form needs `methods=[\"GET\", \"POST\"]`.",
+      "`request.form.get(\"title\", \"\")` does not fail when the value is missing."
+    ],
+    "explanation": "The route is short, because each file has its own job: the database in `db.py`, the page in the template, and the decision in the route. Your functions from day 12 work here without any change.",
+    "learn": "`desk()` gives you the database for this request.",
+    "project": "clientdesk",
+    "step": 16,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The home page shows the open tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from db import connect, add_ticket, close_ticket\napp.config[\"DATABASE\"] = \"test16a.db\"\ndb = connect(\"test16a.db\")\nadd_ticket(db, \"Tap is leaking\", \"Lotus\")\nadd_ticket(db, \"Old problem\", \"Lily\")\nclose_ticket(db, 2)\ndb.close()\nr = app.test_client().get(\"/\")\ntext = r.get_data(as_text=True)\nassert r.status_code == 200, \"GET / gave \" + str(r.status_code)\nassert \"Tap is leaking\" in text and \"Lotus\" in text, \"The open ticket is missing on the page.\"\nassert \"Old problem\" not in text, \"A closed ticket should not be on the page.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A good form saves one ticket and redirects",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"DATABASE\"] = \"test16b.db\"\nc = app.test_client()\nassert c.get(\"/tickets/new\").status_code == 200, \"GET /tickets/new should show the form.\"\nr = c.post(\"/tickets/new\", data={\"title\": \"  Fan is loud \", \"hostel\": \"Orchid\"})\nassert r.status_code in (302, 303), \"After saving, redirect to the list. The status was \" + str(r.status_code)\nassert r.headers[\"Location\"] == \"/\", \"Redirect to /, and not to \" + r.headers[\"Location\"]\ntext = c.get(\"/\").get_data(as_text=True)\nassert text.count(\"Fan is loud\") == 1, \"The new ticket should be on the home page one time.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "An empty title is refused, and the hostel stays in the form",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "app.config[\"DATABASE\"] = \"test16c.db\"\nc = app.test_client()\nr = c.post(\"/tickets/new\", data={\"title\": \"  \", \"hostel\": \"Orchid\"})\ntext = r.get_data(as_text=True)\nassert r.status_code == 400, \"An empty title should give 400, and not \" + str(r.status_code)\nassert \"Please write a title and a hostel.\" in text, \"Show the message on the page.\"\nassert 'value=\"Orchid\"' in text, \"Keep the hostel that the user typed.\"\nassert \"There are no open tickets.\" in c.get(\"/\").get_data(as_text=True), \"A refused form must not save anything.\"\nassert c.post(\"/tickets/new\", data={}).status_code == 400, \"A form without any values should also give 400.\"\n"
+      }
+    ],
+    "files": {
+      "desk.py": "\"\"\"One database connection for each request.\"\"\"\nfrom flask import current_app, g\n\nfrom db import connect\n\n\ndef desk():\n    if \"db\" not in g:\n        g.db = connect(current_app.config[\"DATABASE\"])\n    return g.db\n\n\ndef close(error=None):\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()\n\n\ndef init_app(app):\n    app.teardown_appcontext(close)\n",
+      "templates/tickets.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>ClientDesk</title>\n</head>\n<body>\n  <h1>Open tickets</h1>\n  <p><a href=\"/tickets/new\">Write a new ticket</a></p>\n  <ul>\n  {% for ticket in tickets %}\n    <li>#{{ ticket.id }} {{ ticket.title }} ({{ ticket.hostel }})</li>\n  {% else %}\n    <li>There are no open tickets.</li>\n  {% endfor %}\n  </ul>\n</body>\n</html>\n",
+      "templates/new.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>New ticket</title>\n</head>\n<body>\n  <h1>New ticket</h1>\n  {% if error %}<p role=\"alert\">{{ error }}</p>{% endif %}\n  <form method=\"post\">\n    <p><label>Title <input name=\"title\" value=\"{{ title }}\"></label></p>\n    <p><label>Hostel <input name=\"hostel\" value=\"{{ hostel }}\"></label></p>\n    <button>Send</button>\n  </form>\n</body>\n</html>\n"
+    }
+  },
+  {
+    "id": "d16-filter-page",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: a filter in the address",
+    "prompt": "Meera wants to open `/tickets?hostel=Lily&min=24`. Write the route `/tickets`. It returns the titles, one on each line.\n\n- `hostel` keeps only tickets of this hostel. Without it, all hostels stay.\n- `min` keeps only tickets with at least this many hours. Without it, the limit is 0.\n- If `min` is not a whole number, the answer is `min must be a number` with the status 400.\n- If no ticket is left, the answer is `No tickets` with the status 200.",
+    "hints": [
+      "The values are in `request.args`.",
+      "Check `min` before you use `int`.",
+      "`\"\\n\".join(titles)` puts one title on each line."
+    ],
+    "explanation": "The filter is in the address, so Meera can save it as a bookmark or send it to a worker. A wrong value is a mistake of the client, so the code is 400 and not 500.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\nTICKETS = [\n    {\"title\": \"Tap is leaking\", \"hostel\": \"Lotus\", \"hours\": 30},\n    {\"title\": \"No hot water\", \"hostel\": \"Lily\", \"hours\": 48},\n    {\"title\": \"Light is broken\", \"hostel\": \"Lily\", \"hours\": 5},\n]\n\n@app.route(\"/tickets\")\ndef tickets():\n    return \"\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Without a filter",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/tickets')\ngot = (r.status_code, r.get_data(as_text=True))\nassert got == (200, 'Tap is leaking\\nNo hot water\\nLight is broken'), \"GET /tickets gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Both filters",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/tickets?hostel=Lily&min=24')\ngot = (r.status_code, r.get_data(as_text=True))\nassert got == (200, 'No hot water'), \"GET /tickets?hostel=Lily&min=24 gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A wrong number",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/tickets?min=many')\ngot = (r.status_code, r.get_data(as_text=True))\nassert got == (400, 'min must be a number'), \"GET /tickets?min=many gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Nothing is left",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/tickets?hostel=Rose')\ngot = (r.status_code, r.get_data(as_text=True))\nassert got == (200, 'No tickets'), \"GET /tickets?hostel=Rose gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d16-run-locally",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: run the website on your computer",
+    "prompt": "Start ClientDesk on your own computer, and test it like a user and like an attacker.",
+    "hints": [
+      "If the command `flask` or the module is not found, the virtual environment is probably not active.",
+      "`127.0.0.1` always means your own computer."
+    ],
+    "explanation": "The redirect protects from double tickets, the template makes the HTML harmless, and the server refuses the empty title. The tickets survive a new start because they are in the file `desk.db`. This file holds data and not code, so it does not belong in Git.",
+    "instructions": "1. Copy all project files into your folder `clientdesk`. Keep the two templates in the folder `templates`.\n2. Make a virtual environment with `python -m venv .venv` and activate it, as you did on day 8. Then type `pip install flask`.\n3. Start the site with `python app.py`, and open `http://127.0.0.1:5000`.\n4. Write three tickets. After one of them, press F5. Is there a double ticket?\n5. Write a ticket with the title `<b>big</b>`. What do you see?\n6. Send an empty title with curl: `curl -i -X POST -d \"hostel=Lily\" http://127.0.0.1:5000/tickets/new`. In PowerShell, use `curl.exe`.\n7. Stop the server, start it again, and look whether the tickets are still there.\n8. Add `.venv/` and `desk.db` to the file `.gitignore`, and commit your work.",
+    "deliverable": {
+      "kind": "text",
+      "description": "What you saw in the steps 4, 5, 6 and 7, and the last line of `git log --oneline`."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "F5 makes no double ticket, and the reason is given",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The title with `<b>` appears as text and not in bold",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The curl command gets the status 400",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The tickets are still there after a new start",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The database and the virtual environment are not in Git",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d16-q-redirect",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Double orders",
+    "prompt": "A shop gets some orders twice, always when customers reload the page after ordering. What is missing?",
+    "hints": [
+      "What does F5 send again?",
+      "Which answer makes the browser load a new page with GET?"
+    ],
+    "explanation": "Without the redirect, the last request of the browser is the POST. F5 repeats it, and the order is saved again.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A redirect after the saved order",
+        "explanation": "The browser would then reload only the thank-you page."
+      },
+      {
+        "id": "b",
+        "text": "A GET form",
+        "explanation": "Then even a link could make an order."
+      },
+      {
+        "id": "c",
+        "text": "A faster server",
+        "explanation": "Speed does not change what F5 sends."
+      },
+      {
+        "id": "d",
+        "text": "A larger button",
+        "explanation": "The button is not the problem."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d16-q-predict-flask",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the shop",
+    "prompt": "What does this program print?",
+    "hints": [
+      "All values from the address are strings.",
+      "A missing value gets the second choice, `1`."
+    ],
+    "explanation": "The values are strings, so the plus sign puts them together. You get 23 and 51, and not 5 and 6.",
+    "language": "python",
+    "code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route(\"/sum\")\ndef add():\n    a = request.args.get(\"a\", \"1\")\n    b = request.args.get(\"b\", \"1\")\n    return a + b\n\nc = app.test_client()\nprint(c.get(\"/sum?a=2&b=3\").get_data(as_text=True))\nprint(c.get(\"/sum?a=5\").get_data(as_text=True))\n",
+    "expected_output": "23\n51"
+  },
+  {
+    "id": "d16-q-flask-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each part do?",
+    "hints": [
+      "One of them is only for tests.",
+      "One of them stands directly above a function."
+    ],
+    "explanation": "These four parts are enough for a small website.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "@app.route"
+      },
+      {
+        "id": "l2",
+        "text": "render_template"
+      },
+      {
+        "id": "l3",
+        "text": "request.form"
+      },
+      {
+        "id": "l4",
+        "text": "test_client"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "It connects an address and a function."
+      },
+      {
+        "id": "r4",
+        "text": "It sends requests without a browser."
+      },
+      {
+        "id": "r3",
+        "text": "It holds the values of a form."
+      },
+      {
+        "id": "r2",
+        "text": "It fills an HTML file with values."
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d16-q-fill-route",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the route",
+    "prompt": "The route shows one dish, and it answers 404 when the dish does not exist. Fill in the gaps.",
+    "hints": [
+      "The ID is a whole number.",
+      "The function gets the value under the same name."
+    ],
+    "explanation": "The name in the path and the name of the parameter must be the same.",
+    "template": "@app.route(\"/dishes/<{{kind}}:id>\")\ndef dish({{name}}):\n    if id not in DISHES:\n        return \"Unknown dish\", {{code}}\n    return DISHES[id]",
+    "blanks": [
+      {
+        "id": "kind",
+        "accepted": [
+          "int"
+        ],
+        "case_sensitive": true,
+        "explanation": "Only whole numbers fit."
+      },
+      {
+        "id": "name",
+        "accepted": [
+          "id"
+        ],
+        "case_sensitive": true,
+        "explanation": "The name is the same as in the path."
+      },
+      {
+        "id": "code",
+        "accepted": [
+          "404"
+        ],
+        "case_sensitive": true,
+        "explanation": "The address leads to nothing."
+      }
+    ]
+  },
+  {
+    "id": "d16-q-fix-order",
+    "type": "debugging",
+    "version": 1,
+    "title": "Repair the order form",
+    "prompt": "The route `/order` should save the item and redirect to `/`. It answers 405, and it also saves empty items. For an empty item, it should answer 400. Repair it.",
+    "hints": [
+      "Which methods does a route accept when you do not say anything?",
+      "Check the item before you append it."
+    ],
+    "explanation": "The route needs `methods=[\"POST\"]`. The check must come before the line that saves.",
+    "language": "python",
+    "starter_code": "from flask import Flask, redirect, request\n\napp = Flask(__name__)\nORDERS = []\n\n@app.route(\"/order\")\ndef order():\n    ORDERS.append(request.form.get(\"item\", \"\"))\n    return redirect(\"/\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A good order",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/order\", data={\"item\": \"tea\"})\nassert r.status_code in (302, 303), \"A good order gave \" + str(r.status_code)\nassert ORDERS == [\"tea\"], \"The orders are \" + repr(ORDERS)\n"
+      },
+      {
+        "id": "t2",
+        "name": "An empty order",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/order\", data={\"item\": \" \"})\nassert r.status_code == 400, \"An empty order gave \" + str(r.status_code)\nassert ORDERS == [], \"An empty order must not be saved.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d16-q-price-route",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A price page",
+    "prompt": "Write the route `/price/<item>`. It returns the price as text, such as `40`. With `?n=3` in the address, it returns the price for 3 pieces. An unknown item gives 404. If `n` is not a whole number, the answer is 400.",
+    "hints": [
+      "The item comes from the path, and `n` comes from `request.args`.",
+      "A route must return a text, so use `str`."
+    ],
+    "explanation": "The path names the thing, and the query string gives a detail. Both come from outside, so both need a check.",
+    "language": "python",
+    "starter_code": "from flask import Flask, redirect, request\n\napp = Flask(__name__)\nPRICES = {\"tea\": 10, \"dosa\": 40}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "One piece",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/price/dosa')\nassert r.status_code == 200, \"GET /price/dosa gave \" + str(r.status_code)\nassert r.get_data(as_text=True) == '40', \"GET /price/dosa gave the text \" + r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Three pieces",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/price/tea?n=3')\nassert r.status_code == 200, \"GET /price/tea?n=3 gave \" + str(r.status_code)\nassert r.get_data(as_text=True) == '30', \"GET /price/tea?n=3 gave the text \" + r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t3",
+        "name": "An unknown item",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/price/pizza')\nassert r.status_code == 404, \"GET /price/pizza gave \" + str(r.status_code)\n"
+      },
+      {
+        "id": "t4",
+        "name": "A wrong number",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get('/price/tea?n=two')\nassert r.status_code == 400, \"GET /price/tea?n=two gave \" + str(r.status_code)\n"
+      }
+    ]
+  },
+  {
+    "id": "d16-q-feedback",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A form for feedback",
+    "prompt": "Write the route `/feedback` for POST. The form has `stars` and `text`.\n\n- `stars` must be a whole number from 1 to 5. Otherwise the answer is 400.\n- Append the dictionary `{\"stars\": 4, \"text\": \"Good\"}` to `FEEDBACK`, with `stars` as an integer. The text may be empty.\n- Then redirect to `/thanks`.",
+    "hints": [
+      "The stars arrive as a string.",
+      "You can test whether the string is in a list of five good strings."
+    ],
+    "explanation": "A list of allowed values is the safest check. Everything else is refused, also strange values that you did not think of.",
+    "language": "python",
+    "starter_code": "from flask import Flask, redirect, request\n\napp = Flask(__name__)\nFEEDBACK = []\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Good feedback",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/feedback\", data={\"stars\": \"4\", \"text\": \"Good\"})\nassert r.status_code in (302, 303) and r.headers[\"Location\"] == \"/thanks\", \"Redirect to /thanks after saving.\"\nassert FEEDBACK == [{\"stars\": 4, \"text\": \"Good\"}], \"FEEDBACK is \" + repr(FEEDBACK)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Wrong stars",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor data in [{\"stars\": \"6\"}, {\"stars\": \"many\"}, {}, {\"stars\": \"0\"}]:\n    assert c.post(\"/feedback\", data=data).status_code == 400, \"The form \" + repr(data) + \" should give 400.\"\nassert FEEDBACK == [], \"Wrong feedback must not be saved.\"\n"
+      }
+    ]
+  }
+]

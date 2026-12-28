@@ -1,0 +1,125 @@
+{
+  "description": "Send the question to the server, and bring the answer back.",
+  "alt": "Three phones on the left and one server on the right. A letter travels from a phone to the server and back.",
+  "height": 265,
+  "guess": {
+    "question": "Nobody sends a request. What does the server send to the phones?",
+    "after": "Move the slider slowly from the question to the answer.",
+    "options": [
+      {
+        "text": "The newest tickets"
+      },
+      {
+        "text": "Nothing at all",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "t",
+      "label": "Way of the message",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "value": 0,
+      "whole": true,
+      "play": 6
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "phone",
+      "x": 70,
+      "y": "95 + 80 * k",
+      "h": 66,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "kind": "object",
+      "name": "server",
+      "x": 560,
+      "y": 240,
+      "h": 180
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "120 + 185 * t",
+      "y": "140 - 20 * t",
+      "h": 36,
+      "when": "and(t > 0.05, t < 2)",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "490 - 185 * (t - 2)",
+      "y": "160 + 0 * t",
+      "h": 36,
+      "when": "and(t >= 2, t < 3.95)",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "The phone waits.",
+      "size": 20,
+      "when": "round(t) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "GET /tickets",
+      "size": 22,
+      "when": "round(t) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "The server works.",
+      "size": 20,
+      "when": "round(t) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "200 OK, with the tickets",
+      "size": 22,
+      "when": "round(t) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "The phone shows the page.",
+      "size": 20,
+      "when": "round(t) == 4"
+    }
+  ],
+  "messages": [
+    {
+      "when": "t == 0",
+      "text": "Without a question, there is no answer."
+    },
+    {
+      "when": "t == 4",
+      "text": "One question, one answer. Then the connection is over.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The request travels to the server, and the response travels back."
+    }
+  ]
+}

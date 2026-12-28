@@ -1,0 +1,628 @@
+[
+  {
+    "id": "d9-what-test-says",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What does a green test prove?",
+    "prompt": "All your five tests are green. What do you know now?",
+    "hints": [
+      "What did the computer really check?",
+      "Could there be a sixth case?"
+    ],
+    "explanation": "Tests prove that certain cases work. They cannot prove that no mistake exists. That is why the choice of the cases is so important.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The client will be happy",
+        "explanation": "The tests do not know the wishes of the client."
+      },
+      {
+        "id": "b",
+        "text": "You never need to test again",
+        "explanation": "The next change can break something."
+      },
+      {
+        "id": "c",
+        "text": "The program has no mistakes",
+        "explanation": "Tests check only the cases that you wrote."
+      },
+      {
+        "id": "d",
+        "text": "The five cases work as you expected",
+        "explanation": "This is exactly what the tests checked."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d9-assert-line",
+    "type": "predict-output",
+    "version": 1,
+    "title": "What does the check do?",
+    "prompt": "`assert` stops the program when something is not true. What does this program print?",
+    "hints": [
+      "`double(3)` gives 6.",
+      "What happens when the test after `assert` is false?"
+    ],
+    "explanation": "The first check is true, so the program goes on. The second check compares 6 with 9, so it raises an AssertionError. Here the test itself is wrong, and this happens in real life too.",
+    "language": "python",
+    "code": "def double(n):\n    return n + n\n\nassert double(2) == 4\nprint(\"first is fine\")\ntry:\n    assert double(3) == 9\n    print(\"second is fine\")\nexcept AssertionError:\n    print(\"second failed\")\n",
+    "expected_output": "first is fine\nsecond failed"
+  },
+  {
+    "id": "d9-write-checks",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Write your own checks",
+    "prompt": "`fee(days)` should be 0 for up to 7 days, and after that 5 rupees for each extra day. Write the function `check_fee(fee)`. It gets any version of the function `fee` and returns `True` only when all three cases are right: 7 days cost 0, 8 days cost 5, and 10 days cost 15.",
+    "hints": [
+      "Call the function with each number and compare the results.",
+      "All three comparisons must be true, so join them with `and`."
+    ],
+    "explanation": "You can give a function to another function, as you did with `sorted`. A wrong function must fail at least one check. This is the whole idea of testing.",
+    "language": "python",
+    "starter_code": "def check_fee(fee):\n    # Test the three cases, and return True or False.\n    return True\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The right function passes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def good(d):\n    return 0 if d <= 7 else (d - 7) * 5\nassert check_fee(good) is True, \"A right function should give True.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A wrong limit is found",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def bad(d):\n    return 0 if d <= 8 else (d - 7) * 5\nassert check_fee(bad) is False, \"This function is wrong for 8 days, so check_fee should give False.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "A wrong price is found",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def bad(d):\n    return 0 if d <= 7 else 5\nassert check_fee(bad) is False, \"This function is wrong for 10 days, so check_fee should give False.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d9-tdd-priority",
+    "type": "tdd",
+    "version": 1,
+    "title": "Test the priority rule",
+    "prompt": "Write tests for `priority(hours)`, and then write the function.",
+    "hints": [
+      "The rule has two limits. Which values are directly at a limit?",
+      "Test 48 and 24. Each one needs its own line with `assertEqual`.",
+      "Also test one value below 24."
+    ],
+    "explanation": "The tests at 48 and 24 catch the wrong sign. The test at 100 cannot do this, because both versions give the same answer there.",
+    "language": "python",
+    "specification": "`priority(hours)` returns `\"High\"` from 48 hours, `\"Medium\"` from 24 hours, and `\"Low\"` below 24 hours.",
+    "starter_tests": "import unittest\nfrom solution import priority\n\n\nclass TestPriority(unittest.TestCase):\n    def test_long_wait(self):\n        self.assertEqual(priority(100), \"High\")\n\n    # Add tests for the values at both limits.\n",
+    "starter_code": "def priority(hours):\n    pass\n",
+    "reference_solution": "def priority(hours):\n    if hours >= 48:\n        return \"High\"\n    if hours >= 24:\n        return \"Medium\"\n    return \"Low\"\n",
+    "mutants": [
+      {
+        "id": "high-strict",
+        "description": "The value 48 is not High",
+        "code": "def priority(hours):\n    if hours > 48:\n        return \"High\"\n    if hours >= 24:\n        return \"Medium\"\n    return \"Low\"\n"
+      },
+      {
+        "id": "medium-strict",
+        "description": "The value 24 is not Medium",
+        "code": "def priority(hours):\n    if hours >= 48:\n        return \"High\"\n    if hours > 24:\n        return \"Medium\"\n    return \"Low\"\n"
+      },
+      {
+        "id": "always-high",
+        "description": "Every ticket is High",
+        "code": "def priority(hours):\n    return \"High\"\n"
+      }
+    ],
+    "hidden_tests": "import unittest\nfrom solution import priority\n\nclass TestHidden(unittest.TestCase):\n    def test_limits(self):\n        self.assertEqual(priority(48), \"High\")\n        self.assertEqual(priority(47), \"Medium\")\n        self.assertEqual(priority(24), \"Medium\")\n        self.assertEqual(priority(23), \"Low\")\n"
+  },
+  {
+    "id": "d9-read-old-code",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Explain the old billing code",
+    "prompt": "The other company left this function. There is no documentation, and the names are bad.",
+    "hints": [
+      "Follow the loop with the two pairs. The second number of a pair is compared with 30.",
+      "200 * 1.1 is 220.",
+      "The number 30 may be days, but the code does not say it."
+    ],
+    "explanation": "The function adds amounts, and an amount with more than 30 gets 10 percent more. For `S`, the sum is 20 percent lower, and at the end `c` is subtracted. It may be a bill with a late fee, a student discount and a payment. This is only a guess, so you ask the client.",
+    "instructions": "```text\ndef f(a, b, c=0):\n    x = 0\n    for i in a:\n        if i[1] > 30:\n            x += i[0] * 1.1\n        else:\n            x += i[0]\n    if b == \"S\":\n        x = x * 0.8\n    return round(x - c, 2)\n```\n\n1. Work out by hand what `f([(100, 10), (200, 40)], \"N\")` returns.\n2. Work out what `f([(100, 10)], \"S\", 5)` returns.\n3. Describe what the function does, in two or three sentences. Say what you know for sure and what you only guess.\n4. Suggest a better name for the function and for `a`, `b` and `c`.\n5. Write two questions that you would ask the client before you change it.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The two results, the description, the names and the questions."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The first result is 320.0",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The second result is 75.0",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The description names the extra 10 percent above 30, the 20 percent off for S, and the subtraction of c",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "Facts and guesses are kept apart",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The questions ask about the meaning, such as what S or 30 stands for",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d9-fix-with-tests",
+    "type": "debugging",
+    "version": 1,
+    "title": "Let the test lead you",
+    "prompt": "The tests at the end of the program show that `late_fee` has a mistake. Read the message, and repair the function. Do not change the tests.",
+    "hints": [
+      "Which of the three tests fails?",
+      "The rule says \"up to 30 days\". Does 30 belong to the free days?"
+    ],
+    "explanation": "The words \"up to 30 days\" include 30, so the fee begins above 30. The test named the exact case, so you did not have to search in the whole program.",
+    "language": "python",
+    "starter_code": "def late_fee(amount, days):\n    \"\"\"No fee for up to 30 days. After that, 10 percent of the amount.\"\"\"\n    if days >= 30:\n        return amount / 10\n    return 0\n\nassert late_fee(500, 31) == 50, \"31 days should cost 50\"\nassert late_fee(500, 5) == 0, \"5 days should cost nothing\"\nassert late_fee(500, 30) == 0, \"30 days should cost nothing\"\nprint(\"All tests are green.\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints that all tests are green",
+        "expected": {
+          "stdout": "All tests are green."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "late_fee(200, 30) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = late_fee(200, 30)\nassert got == 0, 'late_fee(200, 30) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "late_fee(200, 31) gives 20.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = late_fee(200, 31)\nassert got == 20.0, 'late_fee(200, 31) should be 20.0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d9-step-tests",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 9: Tests for your Ticket class",
+    "prompt": "ClientDesk gets its first safety net. Write tests in the new file `test_ticket.py`:\n\n1. Test `priority()` at the limits 48 and 24, and just below them.\n2. Test that `close()` changes the status to `done`.\n3. Test that closing a second time raises a `ValueError`.\n\nWrite at least three test methods. KGPractica runs your tests with your real class, and also with three broken classes. Your tests must be green for the real one and red for each broken one.",
+    "hints": [
+      "Build a ticket with `Ticket(1, \"Tap\", \"Lotus\", 48)`, and compare its `priority()`.",
+      "For the error, write `with self.assertRaises(ValueError):` and call `ticket.close()` in the lines below it.",
+      "Each test method needs a name that begins with `test_`."
+    ],
+    "explanation": "Your tests describe the rules of a ticket. If somebody changes a limit by mistake, a test becomes red at once. A test that cannot find a broken class has no value, so KGPractica checked this too.",
+    "learn": "`with self.assertRaises(ValueError):` checks that an error appears.",
+    "project": "clientdesk",
+    "step": 9,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Your tests are green for your real class",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import unittest, test_ticket\nresult = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromModule(test_ticket).run(result)\nassert result.testsRun >= 3, \"Write at least three test methods. There are \" + str(result.testsRun)\nproblems = [str(t) for t, _ in result.failures + result.errors]\nassert not problems, \"These tests are red for your real class: \" + \", \".join(problems)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Your tests find a wrong limit at 48",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import unittest, test_ticket\nfrom ticket import Ticket\nclass Broken(Ticket):\n    def priority(self):\n        return \"High\" if self.hours > 48 else (\"Medium\" if self.hours >= 24 else \"Low\")\ntest_ticket.Ticket = Broken\nresult = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromModule(test_ticket).run(result)\nassert not result.wasSuccessful(), \"No test was red when 48 hours was not High. Add a test for exactly 48.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Your tests find a wrong limit at 24",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import unittest, test_ticket\nfrom ticket import Ticket\nclass Broken(Ticket):\n    def priority(self):\n        return \"High\" if self.hours >= 48 else (\"Medium\" if self.hours > 24 else \"Low\")\ntest_ticket.Ticket = Broken\nresult = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromModule(test_ticket).run(result)\nassert not result.wasSuccessful(), \"No test was red when 24 hours was not Medium. Add a test for exactly 24.\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "Your tests find a ticket that closes twice",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import unittest, test_ticket\nfrom ticket import Ticket\nclass Broken(Ticket):\n    def close(self):\n        self.status = \"done\"\ntest_ticket.Ticket = Broken\nresult = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromModule(test_ticket).run(result)\nassert not result.wasSuccessful(), \"No test was red when a ticket could be closed twice. Add a test with assertRaises.\"\n"
+      }
+    ],
+    "files": {
+      "test_ticket.py": "import unittest\n\nfrom ticket import Ticket\n\n\nclass TestTicket(unittest.TestCase):\n    def test_new_ticket_is_open(self):\n        ticket = Ticket(1, \"Tap\", \"Lotus\", 5)\n        self.assertEqual(ticket.status, \"open\")\n\n    # Add your tests here.\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+    }
+  },
+  {
+    "id": "d9-branch-task",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Your first branch",
+    "prompt": "Add your tests to the project on your own computer, on a separate branch.",
+    "hints": [
+      "Commit everything before you switch the branch.",
+      "`git branch` shows all branches, and a star marks the one where you are."
+    ],
+    "explanation": "Git changes the files in your folder when you switch the branch. Nothing is lost, because each branch keeps its commits. Teams use one branch for each piece of work.",
+    "instructions": "1. Copy `ticket.py` and `test_ticket.py` into your folder `clientdesk`.\n2. Start a branch with `git switch -c add-tests`.\n3. Run the tests with `python -m unittest`. Read the last line of the output.\n4. Commit both files on the branch.\n5. Break the class on purpose: change `>= 48` to `> 48`. Run the tests, and copy the red message. Then repair the class.\n6. Go back with `git switch main`, and look with `ls`. The test file is not here.\n7. Bring the work over with `git merge add-tests`, and look again.\n8. Paste the red message and the output of `git log --oneline` here.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The message of the red test, and the output of `git log --oneline`."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The red message shows the expected value and the real value",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The log shows the commit with the tests on main",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "You describe in one sentence what changed in the folder when you switched the branch",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d9-split-bill",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: a safe change to old code",
+    "prompt": "The old function works, but nobody can read it. Write a new function `bill(items, kind, paid=0)` with the same results and clear names.\n\nEach item is a pair with the amount and the days:\n\n- An amount with more than 30 days costs 10 percent more.\n- For the kind `S`, the sum is 20 percent lower.\n- At the end, the paid money is subtracted, and the result is rounded to 2 places.\n\nThen fix one mistake of the old function: the result must never be lower than 0.",
+    "hints": [
+      "Go through the pairs with `for amount, days in items:`.",
+      "Keep the order of the steps: extra cost, discount, paid money, rounding.",
+      "Handle the negative result at the very end."
+    ],
+    "explanation": "The old function is the test for the new one, because both must agree. Only after this comparison, you change the behaviour in one place. This is how engineers replace old code without a surprise on Monday.",
+    "language": "python",
+    "starter_code": "def old(a, b, c=0):\n    x = 0\n    for i in a:\n        if i[1] > 30:\n            x += i[0] * 1.1\n        else:\n            x += i[0]\n    if b == \"S\":\n        x = x * 0.8\n    return round(x - c, 2)\n\n\ndef bill(items, kind, paid=0):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The new function agrees with the old one",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "for items, kind, paid in [([(100, 10), (200, 40)], \"N\", 0), ([(100, 30)], \"S\", 5), ([], \"N\", 0), ([(333, 31), (50, 1)], \"S\", 20)]:\n    a, b = old(items, kind, paid), bill(items, kind, paid)\n    assert a == b, \"For \" + repr((items, kind, paid)) + \" the old function gives \" + repr(a) + \", but bill gives \" + repr(b)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The result is never lower than 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = bill([(100, 1)], \"N\", 150)\nassert got == 0, 'bill([(100, 1)], \"N\", 150) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d9-tdd-unique",
+    "type": "tdd",
+    "version": 1,
+    "title": "Mix it: test the cleaning",
+    "prompt": "Write tests for `unique(names)`, and then write the function.",
+    "hints": [
+      "Read the specification sentence by sentence. Each sentence needs at least one test.",
+      "For the order, use names that are not in alphabetical order.",
+      "Do not forget an empty name in the list."
+    ],
+    "explanation": "Each sentence of the specification became a test. The test for the order needs names such as Orchid before Lily. Otherwise a sorted list gives the same result, and the mistake stays hidden.",
+    "language": "python",
+    "specification": "`unique(names)` returns a list of the names without doubles, in the order of their first appearance. Spaces at the ends and capital letters make no difference. Each result is cleaned with `strip()` and `title()`. Empty names are left out.",
+    "starter_tests": "import unittest\nfrom solution import unique\n\n\nclass TestUnique(unittest.TestCase):\n    def test_no_doubles(self):\n        self.assertEqual(unique([\"Lotus\", \"Lily\"]), [\"Lotus\", \"Lily\"])\n\n    # Which other cases does the specification name?\n",
+    "starter_code": "def unique(names):\n    pass\n",
+    "reference_solution": "def unique(names):\n    result = []\n    for name in names:\n        name = name.strip().title()\n        if name != \"\" and name not in result:\n            result.append(name)\n    return result\n",
+    "mutants": [
+      {
+        "id": "exact-only",
+        "description": "Only exact doubles are found",
+        "code": "def unique(names):\n    result = []\n    for name in names:\n        if name.strip() != \"\" and name not in result:\n            result.append(name)\n    return result\n"
+      },
+      {
+        "id": "sorted",
+        "description": "The order is lost",
+        "code": "def unique(names):\n    return sorted(set(n.strip().title() for n in names if n.strip()))\n"
+      },
+      {
+        "id": "keeps-empty",
+        "description": "Empty names stay",
+        "code": "def unique(names):\n    result = []\n    for name in names:\n        name = name.strip().title()\n        if name not in result:\n            result.append(name)\n    return result\n"
+      }
+    ],
+    "hidden_tests": "import unittest\nfrom solution import unique\n\nclass TestHidden(unittest.TestCase):\n    def test_mixed(self):\n        self.assertEqual(unique([\" lotus\", \"Lotus\", \"\", \"LILY\"]), [\"Lotus\", \"Lily\"])\n        self.assertEqual(unique([]), [])\n"
+  },
+  {
+    "id": "d9-q-limit",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Choose the best test",
+    "prompt": "Children under 5 years travel for free. Which two ages are the best tests?",
+    "hints": [
+      "Where does the answer change?",
+      "Take one value on each side."
+    ],
+    "explanation": "Under 5 is free, so 4 is free and 5 pays. These two values catch a wrong sign.",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 and 90",
+        "explanation": "Both are far away from the limit."
+      },
+      {
+        "id": "b",
+        "text": "4 and 5",
+        "explanation": "They are directly at both sides of the limit."
+      },
+      {
+        "id": "c",
+        "text": "3 and 4",
+        "explanation": "Both are on the same side."
+      },
+      {
+        "id": "d",
+        "text": "5 and 50",
+        "explanation": "Both are on the same side."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d9-q-first-fail",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the test run",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Work out `add_tax` for each price.",
+      "Only one case is different."
+    ],
+    "explanation": "The first two cases agree. For 200, the function gives 210, but the test expects 220. Perhaps the tax should be 10 percent.",
+    "language": "python",
+    "code": "def add_tax(p):\n    return p + 10\n\ncases = [(0, 10), (90, 100), (200, 220)]\nfor price, expected in cases:\n    got = add_tax(price)\n    if got == expected:\n        print(\"ok\")\n    else:\n        print(price, got, expected)\n",
+    "expected_output": "ok\nok\n200 210 220"
+  },
+  {
+    "id": "d9-q-git-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the Git words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "One of them needs a second person.",
+      "Which one is only a single save point?"
+    ],
+    "explanation": "You commit on a branch, somebody reviews it, and then you merge it.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Commit"
+      },
+      {
+        "id": "l2",
+        "text": "Branch"
+      },
+      {
+        "id": "l3",
+        "text": "Merge"
+      },
+      {
+        "id": "l4",
+        "text": "Review"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "Bringing one line of work into another"
+      },
+      {
+        "id": "r1",
+        "text": "A saved version with a message"
+      },
+      {
+        "id": "r4",
+        "text": "Another person reads your changes"
+      },
+      {
+        "id": "r2",
+        "text": "A separate line of work"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d9-q-order-old-code",
+    "type": "ordering",
+    "version": 1,
+    "title": "Change old code safely",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "The test must exist before the change.",
+      "The merge is the last step."
+    ],
+    "explanation": "The test records the old behaviour. After the change, it tells you whether something else broke.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Write a test for what it does now"
+      },
+      {
+        "id": "i4",
+        "text": "Run all tests again"
+      },
+      {
+        "id": "i3",
+        "text": "Make the change on a branch"
+      },
+      {
+        "id": "i5",
+        "text": "Merge the branch"
+      },
+      {
+        "id": "i1",
+        "text": "Run the code with a small example"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d9-q-fix-test",
+    "type": "debugging",
+    "version": 1,
+    "title": "The test is always green",
+    "prompt": "`check(discount)` should return False for a wrong discount function. It always returns True. Repair the check. A price from 1000 gets 10 percent off, and other prices stay the same.",
+    "hints": [
+      "What happens with the results of the two comparisons?",
+      "Return them, joined with `and`."
+    ],
+    "explanation": "A comparison alone does nothing. Its result must be returned or asserted. This is why you should see each test fail once.",
+    "language": "python",
+    "starter_code": "def check(discount):\n    discount(1000) == 900\n    discount(999) == 999\n    return True\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A right function passes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert check(lambda p: p * 0.9 if p >= 1000 else p) is True, \"A right function should pass.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A wrong function fails",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert check(lambda p: p) is False, \"This function gives no discount, so the check should return False.\"\nassert check(lambda p: p * 0.9) is False, \"This function always gives a discount, so the check should return False.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d9-q-tdd-parking",
+    "type": "tdd",
+    "version": 1,
+    "title": "Test the parking price",
+    "prompt": "Write tests for `parking(hours)`, and then write the function.",
+    "hints": [
+      "The rule has two limits: 2 hours and 100 rupees.",
+      "Test 2, 3 and a very long time."
+    ],
+    "explanation": "The test with 3 hours finds the wrong start, and the test with a long time finds the missing highest price.",
+    "language": "python",
+    "specification": "`parking(hours)` returns the price. The first 2 hours are free. After that, each hour costs 20 rupees. The price is never higher than 100.",
+    "starter_tests": "import unittest\nfrom solution import parking\n\n\nclass TestParking(unittest.TestCase):\n    def test_free(self):\n        self.assertEqual(parking(1), 0)\n",
+    "starter_code": "def parking(hours):\n    pass\n",
+    "reference_solution": "def parking(hours):\n    if hours <= 2:\n        return 0\n    return min(100, (hours - 2) * 20)\n",
+    "mutants": [
+      {
+        "id": "no-limit",
+        "description": "There is no highest price",
+        "code": "def parking(hours):\n    return 0 if hours <= 2 else (hours - 2) * 20\n"
+      },
+      {
+        "id": "counts-all",
+        "description": "All hours are paid after hour 2",
+        "code": "def parking(hours):\n    return 0 if hours <= 2 else min(100, hours * 20)\n"
+      }
+    ],
+    "hidden_tests": "import unittest\nfrom solution import parking\n\nclass H(unittest.TestCase):\n    def test_more(self):\n        self.assertEqual(parking(2), 0)\n        self.assertEqual(parking(5), 60)\n        self.assertEqual(parking(30), 100)\n"
+  },
+  {
+    "id": "d9-q-find-case",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Find the breaking case",
+    "prompt": "`f` should return the larger of two numbers, but some versions are wrong. Write `find_mistake(f)`. It tries all pairs of the numbers 0 to 5, and returns the first pair `(a, b)` for which `f(a, b)` is wrong. Try `a` in the outer loop and `b` in the inner loop. If there is no mistake, return `None`.",
+    "hints": [
+      "Use one loop inside the other.",
+      "Work out the right answer yourself, and compare it."
+    ],
+    "explanation": "The computer can try many cases faster than you can think of them. When you find a breaking case, it becomes a new test.",
+    "language": "python",
+    "starter_code": "def find_mistake(f):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A function that always gives the first number",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = find_mistake(lambda a, b: a)\nassert got == (0, 1), 'find_mistake(lambda a, b: a) should be (0, 1), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The right function has no mistake",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = find_mistake(max)\nassert got == None, 'find_mistake(max) should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A function that is wrong only for 3",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = find_mistake(lambda a, b: 5 if a == 3 else max(a, b))\nassert got == (3, 0), 'find_mistake(lambda a, b: 5 if a == 3 else max(a, b)) should be (3, 0), but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

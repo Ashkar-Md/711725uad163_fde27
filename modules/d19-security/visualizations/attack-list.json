@@ -1,0 +1,36 @@
+{
+  "description": "Choose an attack to see its cure.",
+  "layout": "cards",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "SQL injection",
+      "detail": "Text of the user becomes SQL. Cure: placeholders.",
+      "code": "db.execute(\"… WHERE id = ?\", (id,))"
+    },
+    {
+      "id": "p2",
+      "label": "XSS",
+      "detail": "Text of the user becomes code in a page. Cure: templates that escape it.",
+      "code": "{{ title }}"
+    },
+    {
+      "id": "p3",
+      "label": "IDOR",
+      "detail": "A user changes the number in the address. Cure: check the owner.",
+      "code": "if bill[\"owner\"] != session[\"name\"]: abort(404)"
+    },
+    {
+      "id": "p4",
+      "label": "CSRF",
+      "detail": "Another website sends a form in your name. Cure: a cookie with SameSite, and a secret token in forms.",
+      "code": "SESSION_COOKIE_SAMESITE = \"Lax\""
+    },
+    {
+      "id": "p5",
+      "label": "Stolen keys",
+      "detail": "A key is in Git or in a log. Cure: keep it in the environment, and replace it.",
+      "code": "os.environ[\"SECRET_KEY\"]"
+    }
+  ]
+}

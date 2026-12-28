@@ -1,0 +1,92 @@
+{
+  "description": "Collect changes before you release. How many places must you search when it breaks?",
+  "alt": "Boxes on a truck, one for each change. One of them has a bug. The more boxes there are, the longer the search takes.",
+  "height": 225,
+  "guess": {
+    "question": "You release 20 changes at once, and the program breaks. How many changes can be the reason?",
+    "after": "Release one change alone. How long is the search now?",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "20",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Changes in one release",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "value": 20,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "m",
+      "formula": "round(n)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "truck",
+      "x": 110,
+      "y": 205,
+      "h": 110
+    },
+    {
+      "kind": "object",
+      "name": "box",
+      "x": "210 + 42 * (k % 10)",
+      "y": "125 + 62 * floor(k / 10)",
+      "h": 38,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 20
+        }
+      ],
+      "when": "k < n",
+      "fill": "sand"
+    },
+    {
+      "kind": "object",
+      "name": "bug",
+      "x": "210 + 42 * ((ceil(n * 0.7) - 1) % 10)",
+      "y": "105 + 62 * floor((ceil(n * 0.7) - 1) / 10)",
+      "h": 26
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 35,
+      "text": "Places to search: {m}",
+      "size": 24
+    }
+  ],
+  "messages": [
+    {
+      "when": "n <= 2",
+      "text": "You know at once which change it was.",
+      "tone": "success"
+    },
+    {
+      "when": "n > 10",
+      "text": "Many changes, many people, and a long evening.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Each extra change makes the search longer."
+    }
+  ]
+}

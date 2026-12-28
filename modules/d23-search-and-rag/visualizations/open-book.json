@@ -1,0 +1,107 @@
+{
+  "description": "Give the model the right page of the rule book.",
+  "alt": "A robot with an empty thought gives a wrong time. When the book lies in front of it, it answers with the right time and the page number.",
+  "height": 250,
+  "guess": {
+    "question": "The model has never seen the rule book. What does it answer to: when does the gate close?",
+    "after": "Move the page to the model, and read the answer again.",
+    "options": [
+      {
+        "text": "Nothing, because it notices that it does not know"
+      },
+      {
+        "text": "Often a time that sounds right but is invented",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "page",
+      "label": "0 = no page, 1 = page 12",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "robot",
+      "x": 200,
+      "y": 230,
+      "h": 150
+    },
+    {
+      "kind": "object",
+      "name": "book",
+      "x": "560 - 230 * page",
+      "y": 235,
+      "h": 90
+    },
+    {
+      "kind": "rect",
+      "x": 290,
+      "y": 20,
+      "w": 330,
+      "h": 90,
+      "fill": "white",
+      "round": 14
+    },
+    {
+      "kind": "text",
+      "x": 455,
+      "y": 50,
+      "text": "The gate closes at 23:30.",
+      "size": 20,
+      "when": "round(page) == 0",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 455,
+      "y": 82,
+      "text": "(invented)",
+      "size": 16,
+      "when": "round(page) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 455,
+      "y": 50,
+      "text": "The gate closes at 22:00.",
+      "size": 20,
+      "when": "round(page) == 1",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 455,
+      "y": 82,
+      "text": "(rule book, page 12)",
+      "size": 16,
+      "when": "round(page) == 1"
+    },
+    {
+      "kind": "object",
+      "name": "student",
+      "x": 70,
+      "y": 230,
+      "h": 130
+    }
+  ],
+  "messages": [
+    {
+      "when": "page == 1",
+      "text": "The answer comes from your document, and the student can check it.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The sentence is friendly and clear, and it is wrong.",
+      "tone": "danger"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "description": "Change the design of the page. Which reader still works?",
+  "alt": "Three designs of a page. A person reads all of them. A program that reads the page finds the number only in the first design. A program that uses the API always finds it.",
+  "height": 200,
+  "guess": {
+    "question": "The page gets a new design. Which program breaks?",
+    "after": "Move through the three designs, and watch the two robots.",
+    "options": [
+      {
+        "text": "The one that reads the HTML",
+        "correct": true
+      },
+      {
+        "text": "The one that uses the API"
+      },
+      {
+        "text": "Both"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "design",
+      "label": "Design of the page",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "n",
+      "formula": "round(design)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "laptop",
+      "x": 110,
+      "y": 150,
+      "h": 120
+    },
+    {
+      "kind": "text",
+      "x": 110,
+      "y": 178,
+      "text": "The page, design {n}",
+      "size": 16
+    },
+    {
+      "kind": "object",
+      "name": "robot",
+      "x": 330,
+      "y": 130,
+      "h": 85,
+      "when": "round(design) == 1",
+      "fill": "green"
+    },
+    {
+      "kind": "object",
+      "name": "robot",
+      "x": 330,
+      "y": 130,
+      "h": 85,
+      "when": "design > 1",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 155,
+      "text": "reads the page",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 25,
+      "text": "7 tickets",
+      "size": 18,
+      "when": "round(design) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 25,
+      "text": "???",
+      "size": 22,
+      "when": "design > 1",
+      "fill": "red"
+    },
+    {
+      "kind": "object",
+      "name": "robot",
+      "x": 540,
+      "y": 130,
+      "h": 85,
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 540,
+      "y": 155,
+      "text": "uses the API",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 540,
+      "y": 25,
+      "text": "open: 7",
+      "size": 20
+    },
+    {
+      "kind": "line",
+      "x1": 180,
+      "y1": 95,
+      "x2": 280,
+      "y2": 95,
+      "stroke": "grey",
+      "width": 3
+    }
+  ],
+  "messages": [
+    {
+      "when": "design == 1",
+      "text": "Both programs work today. The weak one breaks at the first change."
+    },
+    {
+      "when": "1",
+      "text": "The page is made for eyes, so it may change. The API keeps its form.",
+      "tone": "warning"
+    }
+  ]
+}

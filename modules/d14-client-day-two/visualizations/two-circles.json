@@ -1,0 +1,120 @@
+{
+  "description": "Move the number of students that both systems know.",
+  "alt": "Two overlapping circles, one for the hostel system and one for accounts. Each has 100 students. The overlap changes with the slider.",
+  "height": 285,
+  "guess": {
+    "question": "Both systems have exactly 100 students. Do they agree?",
+    "after": "Lower the number in both. The totals stay equal the whole time.",
+    "options": [
+      {
+        "text": "Yes, because the totals are equal"
+      },
+      {
+        "text": "Not surely, because the students can be different",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "both",
+      "label": "Students in both systems",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "value": 85
+    }
+  ],
+  "values": [
+    {
+      "id": "a",
+      "formula": "100 - both"
+    },
+    {
+      "id": "b",
+      "formula": "both"
+    },
+    {
+      "id": "diff",
+      "formula": "2 * (100 - both)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "circle",
+      "x": "210 + both * 0.7",
+      "y": 145,
+      "r": 105,
+      "fill": "teal",
+      "opacity": 0.6
+    },
+    {
+      "kind": "circle",
+      "x": "430 - both * 0.7",
+      "y": 145,
+      "r": 105,
+      "fill": "orange",
+      "opacity": 0.6
+    },
+    {
+      "kind": "text",
+      "x": 100,
+      "y": 24,
+      "text": "Hostel: 100",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 540,
+      "y": 24,
+      "text": "Accounts: 100",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": "150 + both * 0.55",
+      "y": 145,
+      "text": "{a}",
+      "size": 24
+    },
+    {
+      "kind": "text",
+      "x": "490 - both * 0.55",
+      "y": 145,
+      "text": "{a}",
+      "size": 24
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 145,
+      "text": "{b}",
+      "size": 28,
+      "when": "both > 10"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 268,
+      "text": "{diff} students need an explanation",
+      "size": 18
+    }
+  ],
+  "messages": [
+    {
+      "when": "both == 100",
+      "text": "Now the systems really agree.",
+      "tone": "success"
+    },
+    {
+      "when": "both < 50",
+      "text": "The totals are equal, but most students are different.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Some students are only in one system. The totals do not show it.",
+      "tone": "warning"
+    }
+  ]
+}

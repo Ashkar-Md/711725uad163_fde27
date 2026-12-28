@@ -1,0 +1,667 @@
+[
+  {
+    "id": "d27-read-the-client",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Understand Fresh Kitchen",
+    "prompt": "Farah answered your questions. Turn the answers into a plan.",
+    "hints": [
+      "Which two lists has nobody ever compared?",
+      "When must Farah know about a difference so that a second trip is still possible?"
+    ],
+    "explanation": "The core is a comparison, as on day 14. A list at 11:00 would let a driver bring the missing 40 meals in time. AI can write a friendly summary, but it does not find the difference.",
+    "instructions": "Farah writes:\n\n> \"Yesterday, Garden School got 160 meals, but it needed 200. River School got 95 and needed 80. The orders come at 7:00 as a CSV file from the schools. The names are written differently every day. The drivers type into their app how many meals they leave. Sometimes a driver goes two times to the same school. Nobody compares the two lists. I notice it when a school calls me.\"\n\n1. Write the problem in one sentence with a number.\n2. Write the smallest useful result for today.\n3. Write three tests with yes or no.\n4. Write three things that you will not do today.\n5. Is AI needed? Explain it in two sentences.\n6. Plan the day from 9:00 to 17:00, with at least one hour of reserve.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The six answers on one page."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The problem is that nobody compares the orders with the deliveries before a school calls",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The result is small, such as a list of all differences at a fixed time",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "Two trips to one school are handled in the plan or in a test",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "AI is at most a small addition at the end",
+        "points": 1
+      },
+      {
+        "id": "r5",
+        "criterion": "The plan has a reserve and a time for the practice of the demo",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d27-clean-orders",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The orders file",
+    "prompt": "Write `read_orders(text)`. The CSV text has the columns `school,day,meals`. Return a pair: a dictionary and a list of problems.\n\n- The key of the dictionary is the clean name: single spaces, and each word with a capital letter, such as `Hill School`. The value is the number of meals.\n- If a school appears twice, the last line counts, because schools correct their orders.\n- A line without a name or without a whole number of 0 or more becomes a problem, such as `line 3: bad meals` or `line 4: no school`. The heading is line 1. A missing school is checked first.",
+    "hints": [
+      "`csv.DictReader(io.StringIO(text))` reads the text like a file.",
+      "`enumerate(..., start=2)` gives the right number of the line.",
+      "`\" \".join(name.split()).title()` cleans the name."
+    ],
+    "explanation": "Everything here is from the days 6 and 13. The problems have the number of the line, so the school can repair its file. In real life, a code for each school would be better than a name, and this is a good suggestion for Farah.",
+    "language": "python",
+    "starter_code": "import csv\nimport io\n\ndef read_orders(text):\n    orders, problems = {}, []\n    return orders, problems\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Different names, a correction and two problems",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = \"school,day,meals\\nhill  school,2027-01-11,120\\nRiver School,2027-01-11,many\\n ,2027-01-11,5\\nHILL SCHOOL ,2027-01-11,125\\n\"\ngot = read_orders(text)\nassert got == ({'Hill School': 125}, ['line 3: bad meals', 'line 4: no school']), \"read_orders(text) should be ({'Hill School': 125}, ['line 3: bad meals', 'line 4: no school']), but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "read_orders(\"school,day,meals\\n\") gives ({}, [])",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_orders(\"school,day,meals\\n\")\nassert got == ({}, []), 'read_orders(\"school,day,meals\\\\n\") should be ({}, []), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "read_orders(\"school,day,meals\\nLake School,2027-01-11,-5\\nLake School,2027-01-11 gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = read_orders(\"school,day,meals\\nLake School,2027-01-11,-5\\nLake School,2027-01-11, 50 \\n\")\nassert got == ({'Lake School': 50}, ['line 2: bad meals']), 'read_orders(\"school,day,meals\\\\nLake School,2027-01-11,-5\\\\nLake School,2027-01-11, 50 \\\\n\") should be ({\\'Lake School\\': 50}, [\\'line 2: bad meals\\']), but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-find-differences",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Orders against deliveries",
+    "prompt": "The drivers' app gives a list of deliveries. Write `differences(orders, deliveries, limit)`.\n\n- `orders` is a dictionary such as `{\"Hill School\": 120}`.\n- `deliveries` is a list of pairs `(school, meals)`. The same school can appear several times, and then the meals are added.\n- Return a list of dictionaries with `school`, `ordered`, `delivered` and `missing` (ordered minus delivered) for all schools with a difference of at least `limit`, up or down. A school that is only in one list counts with 0 in the other one.\n- The largest `missing` comes first. Equal values are ordered by the name.",
+    "hints": [
+      "Add the deliveries for each school first.",
+      "`set(a) | set(b)` gives all names from both.",
+      "`abs(x)` gives the distance to 0, so it works in both directions."
+    ],
+    "explanation": "Hill School had two trips, and without the sum it would look like a mistake. Lake School got nothing at all, and it is only visible because you also look at missing schools.",
+    "language": "python",
+    "starter_code": "def differences(orders, deliveries, limit):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "differences({\"Hill\": 120, \"River\": 80, \"Garden\": 200, \"Lake\": 50}, [(\"Hill\", 100 gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = differences({\"Hill\": 120, \"River\": 80, \"Garden\": 200, \"Lake\": 50}, [(\"Hill\", 100), (\"Hill\", 20), (\"River\", 95), (\"Garden\", 160)], 5)\nassert got == [{'school': 'Lake', 'ordered': 50, 'delivered': 0, 'missing': 50}, {'school': 'Garden', 'ordered': 200, 'delivered': 160, 'missing': 40}, {'school': 'River', 'ordered': 80, 'delivered': 95, 'missing': -15}], 'differences({\"Hill\": 120, \"River\": 80, \"Garden\": 200, \"Lake\": 50}, [(\"Hill\", 100), (\"Hill\", 20), (\"River\", 95), (\"Garden\", 160)], 5) should be [{\\'school\\': \\'Lake\\', \\'ordered\\': 50, \\'delivered\\': 0, \\'missing\\': 50}, {\\'school\\': \\'Garden\\', \\'ordered\\': 200, \\'delivered\\': 160, \\'missing\\': 40}, {\\'school\\': \\'River\\', \\'ordered\\': 80, \\'delivered\\': 95, \\'missing\\': -15}], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "differences({\"A\": 10}, [(\"A\", 8), (\"B\", 6)], 3) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = differences({\"A\": 10}, [(\"A\", 8), (\"B\", 6)], 3)\nassert got == [{'school': 'B', 'ordered': 0, 'delivered': 6, 'missing': -6}], 'differences({\"A\": 10}, [(\"A\", 8), (\"B\", 6)], 3) should be [{\\'school\\': \\'B\\', \\'ordered\\': 0, \\'delivered\\': 6, \\'missing\\': -6}], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "differences({}, [], 1) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = differences({}, [], 1)\nassert got == [], 'differences({}, [], 1) should be [], but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-kitchen-report",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The report for each area",
+    "prompt": "The tables are:\n\n- `schools` with `code`, `name` and `area`\n- `orders` with `school` (the code), `day` and `meals`\n- `deliveries` with `school`, `day` and `meals`. A school can have several rows for one day.\n\nShow for the day `2027-01-11` each `area` with the sum of ordered meals as `ordered`, and the sum of delivered meals as `delivered`, ordered by `area`. A school without a delivery counts with 0.",
+    "hints": [
+      "Hill School has two deliveries. If you join them directly, its order counts twice.",
+      "First add the deliveries in a subquery: `(SELECT school, day, SUM(meals) AS total FROM deliveries GROUP BY school, day) d`.",
+      "Use a LEFT JOIN with this subquery, and `COALESCE(d.total, 0)`."
+    ],
+    "explanation": "This query has the trap of day 11: a join multiplies rows. The subquery brings each school to one row per day, and only then you join. Check it with your head: North ordered 200 and got 215.",
+    "dataset": "kitchen",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "area",
+        "ordered",
+        "delivered"
+      ],
+      "rows": [
+        [
+          "North",
+          200,
+          215
+        ],
+        [
+          "South",
+          250,
+          160
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d27-kitchen-api",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The kitchen screen",
+    "prompt": "The screen in the kitchen reads the differences every five minutes. Write the route `GET /api/differences`.\n\n1. The header `X-Key` must be equal to `app.config[\"SCREEN_KEY\"]`. Otherwise the answer is 401. Use `hmac.compare_digest`.\n2. The query value `limit` is a whole number from 1 on, and 5 if it is missing. A wrong value gives 400 with an `error`.\n3. The answer is `{\"differences\": [...]}` with all rows from `ROWS` whose `missing` is at least `limit` up or down.",
+    "hints": [
+      "Check the key first, and the limit after that.",
+      "`abs(row[\"missing\"])` also finds schools with too many meals.",
+      "In real life, the key comes from the environment, as on day 20."
+    ],
+    "explanation": "The route has the same order as always: who is it, is the question right, and then the answer. A screen on a wall has no login, so it gets its own key that can only read.",
+    "language": "python",
+    "starter_code": "import hmac\nfrom flask import Flask, request\n\napp = Flask(__name__)\napp.config[\"SCREEN_KEY\"] = \"test-key\"\nROWS = [{\"school\": \"Lake\", \"missing\": 50}, {\"school\": \"Hill\", \"missing\": 3}, {\"school\": \"River\", \"missing\": -15}]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The screen gets the differences",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nh = {\"X-Key\": \"test-key\"}\ngot = c.get(\"/api/differences\", headers=h).get_json()\nassert [r[\"school\"] for r in got[\"differences\"]] == [\"Lake\", \"River\"], \"With the normal limit, the answer was \" + repr(got)\ngot = c.get(\"/api/differences?limit=1\", headers=h).get_json()\nassert len(got[\"differences\"]) == 3, \"With limit=1, all three rows should come.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Without the right key",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor h in [{}, {\"X-Key\": \"x\"}]:\n    r = c.get(\"/api/differences\", headers=h)\n    assert r.status_code == 401 and \"differences\" not in (r.get_json(silent=True) or {}), \"A wrong key gave \" + str(r.status_code)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A wrong limit",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor limit in [\"0\", \"-3\", \"many\"]:\n    r = c.get(\"/api/differences?limit=\" + limit, headers={\"X-Key\": \"test-key\"})\n    assert r.status_code == 400 and \"error\" in r.get_json(), \"limit=\" + limit + \" gave \" + str(r.status_code)\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-checked-summary",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A text that cannot invent numbers",
+    "prompt": "A model writes two friendly sentences for Farah. Before you send them, check the numbers. Write `safe_summary(model, rows)`.\n\n1. The facts are one line for each row: `Lake School: 50 missing`. For too many meals, write `River School: 15 too many`.\n2. Call `model(prompt)`. The prompt must contain all facts.\n3. Find all whole numbers in the answer. If each one also appears in the facts, return the answer.\n4. Otherwise, and also after an exception, return the facts themselves, joined with line breaks.",
+    "hints": [
+      "Build the text with the facts first, because you need it three times.",
+      "`re.findall(\"[0-9]+\", text)` gives all numbers as texts.",
+      "`a <= b` is true when all values of the set `a` are also in the set `b`."
+    ],
+    "explanation": "The model may choose the words, but not the numbers. If anything is wrong, Farah gets the plain facts, and they are always right. The check cannot find a mixed-up school name, so a person should still read the text in the first weeks.",
+    "language": "python",
+    "starter_code": "import re\n\ndef safe_summary(model, rows):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A true text is used",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"school\": \"Lake School\", \"missing\": 50}, {\"school\": \"River School\", \"missing\": -15}]\nfacts = \"Lake School: 50 missing\\nRiver School: 15 too many\"\nprompts = []\ndef model(p):\n    prompts.append(p)\n    return \"Lake School still needs 50 meals. River School has 15 too many.\"\ngot = safe_summary(model, rows)\nassert got.startswith(\"Lake School still needs\"), \"The true text should be used, but the result was \" + repr(got)\nassert facts in prompts[0], \"The prompt should contain all facts.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "An invented number is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"school\": \"Lake School\", \"missing\": 50}, {\"school\": \"River School\", \"missing\": -15}]\nfacts = \"Lake School: 50 missing\\nRiver School: 15 too many\"\ngot = safe_summary(lambda p: \"Lake School needs 500 meals!\", rows)\nassert got == facts, \"A wrong number should lead to the plain facts, but the result was \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A broken model is no problem",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"school\": \"Lake School\", \"missing\": 50}, {\"school\": \"River School\", \"missing\": -15}]\nfacts = \"Lake School: 50 missing\\nRiver School: 15 too many\"\ndef model(p):\n    raise TimeoutError\nassert safe_summary(model, rows) == facts, \"Without the model, return the facts.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-step-final",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 27: ClientDesk is complete",
+    "prompt": "Connect the last parts. The file `practice_model.py` plays the language model, so everything works without the internet. Complete `assistant.py`:\n\n`GET /tickets/<id>/suggest` is only for the roles `worker` and `manager`. An unknown ticket gives 404. Otherwise it returns JSON with these fields:\n\n- `ticket`: the ID\n- `category`, `urgent` and `by` from `suggest(…)` in `ai.py`. The model is `current_app.config[\"MODEL\"]`, and the categories are ready.\n- `rule` and `source`: the text and the title of the best house rule from `search(…)`, or `None` for both\n\nThe route changes nothing in the database. In `app.py`, set `app.config[\"MODEL\"] = practice_model`, and register the blueprint `assistant`.",
+    "hints": [
+      "Begin with `check_role(\"worker\", \"manager\")`.",
+      "`get_tickets(desk())` gives all tickets. Look for the one with this ID.",
+      "`search(ticket[\"title\"], RULES, k=1)` gives a list with at most one rule."
+    ],
+    "explanation": "ClientDesk is complete: pages, an API, a database, logins, logs, a search and an AI helper with a fallback. Compare this with the one printed line of day 1. To use a real model, you replace one function, and all your checks stay.",
+    "learn": "You only connect finished parts. Each of them already has its own tests.",
+    "project": "clientdesk",
+    "step": 27,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The staff gets a suggestion with its source",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from db import connect, add_ticket, get_tickets\napp.config[\"DATABASE\"] = \"test27a.db\"\ndb = connect(\"test27a.db\")\nadd_ticket(db, \"Water on the floor, my tap is leaking\", \"Lily\")\nadd_ticket(db, \"My chair is broken\", \"Lily\")\nc = app.test_client()\nwith c.session_transaction() as s:\n    s.update({\"name\": \"Kumar\", \"role\": \"worker\"})\nr = c.get(\"/tickets/1/suggest\")\nassert r.status_code == 200, \"The suggestion gave \" + str(r.status_code)\ngot = r.get_json()\nassert (got[\"ticket\"], got[\"category\"], got[\"urgent\"], got[\"by\"]) == (1, \"water\", True, \"model\"), \"The suggestion was \" + repr(got)\nassert got[\"source\"] == \"Water\" and \"valve\" in got[\"rule\"], \"The house rule about water should come with it. The suggestion was \" + repr(got)\ngot = c.get(\"/tickets/2/suggest\").get_json()\nassert got[\"rule\"] is None and got[\"source\"] is None, \"No rule fits to the chair, but the suggestion was \" + repr(got)\nassert len(get_tickets(db, \"open\")) == 2, \"A suggestion must not change any ticket.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Only the staff may ask",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from db import connect, add_ticket\napp.config[\"DATABASE\"] = \"test27b.db\"\nadd_ticket(connect(\"test27b.db\"), \"Tap\", \"Lily\")\nc = app.test_client()\nassert c.get(\"/tickets/1/suggest\").status_code == 401, \"Without a login, the code should be 401.\"\nwith c.session_transaction() as s:\n    s.update({\"name\": \"Asha\", \"role\": \"student\"})\nassert c.get(\"/tickets/1/suggest\").status_code == 403, \"A student should get 403.\"\nwith c.session_transaction() as s:\n    s.update({\"name\": \"Kumar\", \"role\": \"worker\"})\nassert c.get(\"/tickets/9/suggest\").status_code == 404, \"An unknown ticket should give 404.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "ClientDesk works without the model",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from db import connect, add_ticket\napp.config[\"DATABASE\"] = \"test27c.db\"\nadd_ticket(connect(\"test27c.db\"), \"Tap\", \"Lily\")\ndef broken(prompt):\n    raise TimeoutError\napp.config[\"MODEL\"] = broken\nc = app.test_client()\nwith c.session_transaction() as s:\n    s.update({\"name\": \"Kumar\", \"role\": \"manager\"})\nr = c.get(\"/tickets/1/suggest\")\nassert r.status_code == 200 and r.get_json()[\"by\"] == \"nobody\", \"When the model is broken, the page should still work.\"\n"
+      }
+    ],
+    "files": {
+      "practice_model.py": "\"\"\"Plays a language model for practice. It only looks for words.\"\"\"\nimport json\n\nWORDS = {\"water\": [\"tap\", \"water\", \"drain\", \"pipe\"], \"wifi\": [\"wi-fi\", \"wifi\", \"internet\"], \"electric\": [\"light\", \"lamp\", \"fan\", \"socket\"]}\n\n\ndef practice_model(prompt):\n    text = prompt.split(\"<ticket>\")[-1].lower()\n    category = \"other\"\n    for name, words in WORDS.items():\n        if any(word in text for word in words):\n            category = name\n            break\n    urgent = any(word in text for word in [\"floor\", \"smoke\", \"fire\", \"sparks\"])\n    return \"Here is my answer: \" + json.dumps({\"category\": category, \"urgent\": urgent})\n",
+      "assistant.py": "\"\"\"Suggestions for the staff. A person always decides.\"\"\"\nfrom flask import Blueprint, abort, current_app\n\nfrom ai import suggest\nfrom auth import check_role\nfrom db import get_tickets\nfrom desk import desk\nfrom rules import RULES\nfrom search import search\n\nCATEGORIES = [\"water\", \"wifi\", \"electric\", \"furniture\", \"other\"]\n\nassistant = Blueprint(\"assistant\", __name__)\n\n\n@assistant.get(\"/tickets/<int:id>/suggest\")\ndef suggestion(id):\n    return {\"ticket\": id}\n"
+    }
+  },
+  {
+    "id": "d27-build-kitchen",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The final: build it for Fresh Kitchen",
+    "prompt": "Now put everything together on your own computer. Work alone or in pairs.",
+    "hints": [
+      "First build the thin line: one good file, one comparison, one page.",
+      "You may use every function that you have written in this course.",
+      "When the time gets short, leave out point 6, and never the tests."
+    ],
+    "explanation": "Your solution will look different from that of the others, and this is good. The most important question is: would Farah notice tomorrow at 11:00 that Garden School needs 40 more meals? If the answer is yes, you have solved the problem.",
+    "instructions": "Build the smallest useful product for Farah:\n\n1. Make a new folder `fresh-kitchen` with Git.\n2. Make a realistic `orders.csv` with at least 10 schools and three different mistakes, and a `deliveries.json` with one school that has two trips.\n3. Write a program that reads both, checks them, saves them in SQLite, and can run twice without doubles.\n4. Make a page or an API route that shows all differences, the largest first.\n5. Write at least five tests. One of them tests the school with two trips.\n6. If there is time: a container, the friendly text with checked numbers, or a filter for the area.\n7. Write a `README.md` with the problem, how to start it, and what is missing.\n8. Commit after each working step.\n\nStop building one hour before the demo.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The address or the folder of the project, the output of the tests, and the list of the commits."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The differences are right for the test files, also with two trips",
+        "points": 3
+      },
+      {
+        "id": "r2",
+        "criterion": "A second run makes no doubles",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "Bad rows are reported and not lost",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "At least five tests pass",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "The README is enough for another person to start it",
+        "points": 2
+      },
+      {
+        "id": "r6",
+        "criterion": "There are several small commits with clear messages",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d27-final-demo",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The final: demo and handover",
+    "prompt": "Show your work live to your trainer and the group. You have ten minutes, and then five minutes for questions.",
+    "hints": [
+      "Practise once with a clock.",
+      "Open all windows and files before you begin.",
+      "If something fails, stay calm, say what you see, and use your screenshots."
+    ],
+    "explanation": "Your trainer looks at three things: did you understand the client, does it work, and can others go on with it? These are the three questions of every FDE project. Congratulations, you have finished 27 days of real work!",
+    "instructions": "1. **Problem** (1 minute): what happens at Fresh Kitchen today?\n2. **Demo** (5 minutes): show one morning with real-looking data, and one bad row.\n3. **How it works** (2 minutes): one drawing with at most six boxes.\n4. **Limits** (1 minute): what does it not do, and which mistake is still possible?\n5. **Decision** (1 minute): what do you suggest for the next week?\n\nThe trainer plays Farah and asks questions such as:\n\n- \"Why did you not use an AI for the comparison?\"\n- \"What happens when the drivers' app is offline?\"\n- \"Can my cousin see the data?\"\n\nAfter the demo, give your README to another student. This student starts your program without your help.\n\nAt the end, write for yourself: what was easy, what was hard, and what will you learn next?",
+    "deliverable": {
+      "kind": "text",
+      "description": "The feedback of your trainer, the result of the start by the other student, and your own three sentences."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The problem was explained in the words of the client",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The live demo showed a complete morning with a bad row",
+        "points": 3
+      },
+      {
+        "id": "r3",
+        "criterion": "The limits were honest",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The questions were answered clearly, or with \"I will find out\"",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "Another person started the program with the README",
+        "points": 2
+      },
+      {
+        "id": "r6",
+        "criterion": "The own reflection names a next step",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d27-q-final-first",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "The first hour",
+    "prompt": "A hospital writes: \"Our lists are chaos. Please build a system.\" You have three days. What do you do in the first hour?",
+    "hints": [
+      "What does \"chaos\" mean here?",
+      "Where do you find the facts fastest?"
+    ],
+    "explanation": "One hour with real lists saves days of work in the wrong direction.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Look at two or three real lists together with the person who uses them",
+        "explanation": "You see the problem and the data at once."
+      },
+      {
+        "id": "b",
+        "text": "Ask an AI to write the system",
+        "explanation": "It also does not know the lists."
+      },
+      {
+        "id": "c",
+        "text": "Choose a framework and begin",
+        "explanation": "You do not know the problem."
+      },
+      {
+        "id": "d",
+        "text": "Promise a complete system in three days",
+        "explanation": "Nobody knows yet what this means."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d27-q-final-tools",
+    "type": "matching",
+    "version": 1,
+    "title": "The right tool",
+    "prompt": "Match each problem with the best tool.",
+    "hints": [
+      "Only one of the problems is about language.",
+      "One of them is an emergency."
+    ],
+    "explanation": "Four problems, four tools, and only one needs AI. To choose well is more important than to know everything.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Two systems write the same customer differently"
+      },
+      {
+        "id": "l2",
+        "text": "The same file may arrive twice"
+      },
+      {
+        "id": "l3",
+        "text": "Free texts must be sorted into groups"
+      },
+      {
+        "id": "l4",
+        "text": "A new version breaks the page"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "Rollback to the last good image"
+      },
+      {
+        "id": "r2",
+        "text": "A source ID and an upsert"
+      },
+      {
+        "id": "r1",
+        "text": "Clean the key and compare the rows"
+      },
+      {
+        "id": "r3",
+        "text": "A language model with a checked answer"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d27-q-final-sql",
+    "type": "sql-query",
+    "version": 1,
+    "title": "The worst schools",
+    "prompt": "The table `orders` has `school`, `day` and `meals`, and the table `schools` has `code`, `name` and `area`. Show the `name` of each school and the number of its order days as `days`, also for schools without an order. Only schools of the area `South` count. Order by `name`.",
+    "hints": [
+      "All schools of the area must stay, so begin with `schools`.",
+      "Count a column of `orders`, and not the star."
+    ],
+    "explanation": "The LEFT JOIN keeps schools without an order, and `COUNT(o.day)` gives 0 for them. The filter for the area belongs to the left table, so it may stand in WHERE.",
+    "dataset": "kitchen",
+    "starter_code": "SELECT \n",
+    "expected": {
+      "columns": [
+        "name",
+        "days"
+      ],
+      "rows": [
+        [
+          "Garden School",
+          1
+        ],
+        [
+          "Lake School",
+          1
+        ]
+      ]
+    },
+    "order_matters": true
+  },
+  {
+    "id": "d27-q-final-fix",
+    "type": "debugging",
+    "version": 1,
+    "title": "The night import of a library",
+    "prompt": "`sync(db, rows)` should add new books and update the copies of known ones. It must save all rows or none. It now has three problems: SQL injection, doubles, and half-saved data after an error. Repair it. Negative copies raise a `ValueError`. The table is `books(isbn TEXT PRIMARY KEY, copies INTEGER)`.",
+    "hints": [
+      "Use placeholders for both values.",
+      "`with db:` takes everything back after an error.",
+      "Day 13 has the upsert."
+    ],
+    "explanation": "Placeholders, an upsert and one transaction repair all three problems. These three habits will protect you for your whole life as an engineer.",
+    "language": "python",
+    "starter_code": "def sync(db, rows):\n    for isbn, copies in rows:\n        if copies < 0:\n            raise ValueError(\"negative copies\")\n        db.execute(f\"INSERT INTO books VALUES ('{isbn}', {copies})\")\n        db.commit()\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two runs, no doubles",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (isbn TEXT PRIMARY KEY, copies INTEGER)\")\nsync(db, [(\"A1\", 2), (\"O'B\", 1)])\nsync(db, [(\"A1\", 5)])\ngot = db.execute(\"SELECT * FROM books ORDER BY isbn\").fetchall()\nassert got == [(\"A1\", 5), (\"O'B\", 1)], \"The table has \" + repr(got)\nassert not db.in_transaction, \"The changes must be saved.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "All or nothing",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (isbn TEXT PRIMARY KEY, copies INTEGER)\")\ndb.commit()\ntry:\n    sync(db, [(\"A1\", 2), (\"B2\", -1)])\n    failed = False\nexcept ValueError:\n    failed = True\nassert failed, \"Negative copies should raise a ValueError.\"\nassert db.execute(\"SELECT COUNT(*) FROM books\").fetchone()[0] == 0, \"After an error, nothing should be saved.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-q-final-route",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A safe route for notes",
+    "prompt": "Write `GET /notes/<int:id>` for a clinic. `NOTES` maps the ID to a dictionary with `doctor` and `text`. The name of the logged-in doctor is in `session[\"doctor\"]`.\n\n- Without a login: 401\n- An unknown note or a note of another doctor: 404\n- Otherwise: `{\"text\": …}`\n\nErrors may be simple with `abort`.",
+    "hints": [
+      "The order is: login, existence, owner.",
+      "`NOTES.get(id)` gives `None` for an unknown note."
+    ],
+    "explanation": "Who is it, does it exist, and may this person see it? You now ask these three questions without thinking.",
+    "language": "python",
+    "starter_code": "from flask import Flask, abort, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = \"test\"\nNOTES = {1: {\"doctor\": \"Rao\", \"text\": \"Rest for two days\"}, 2: {\"doctor\": \"Das\", \"text\": \"Private\"}}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The right doctor",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nwith c.session_transaction() as s:\n    s[\"doctor\"] = \"Rao\"\nassert c.get(\"/notes/1\").get_json() == {\"text\": \"Rest for two days\"}, \"The doctor may read the own note.\"\ncodes = [c.get(\"/notes/2\").status_code, c.get(\"/notes/9\").status_code]\nassert codes == [404, 404], \"Foreign and unknown notes gave \" + repr(codes)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Without a login",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/notes/1\").status_code == 401, \"Without a login, the code should be 401.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-q-final-merge",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Two shifts, one plan",
+    "prompt": "A hospital has two lists of nurses for one day. Write `merge(a, b)`. Both are dictionaries with a name and a ward, such as `{\"Devi\": \"W1\"}`. Clean the names with `strip()` and `title()`. Return a dictionary with:\n\n- `plan`: all nurses whose ward is clear, with their ward\n- `conflicts`: a sorted list of names that have different wards in the two lists. They are not in the plan.",
+    "hints": [
+      "Clean both dictionaries first.",
+      "A conflict needs the name in both lists with different values."
+    ],
+    "explanation": "The program does not guess which ward is right. It shows the conflict to a person, because a wrong guess could leave patients alone.",
+    "language": "python",
+    "starter_code": "def merge(a, b):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "merge({\"devi \": \"W1\", \"Ravi\": \"W2\"}, {\"DEVI\": \"W1\", \"ravi\": \"W3\", \"Mary\": \"W2\"}) gives the right value",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = merge({\"devi \": \"W1\", \"Ravi\": \"W2\"}, {\"DEVI\": \"W1\", \"ravi\": \"W3\", \"Mary\": \"W2\"})\nassert got == {'plan': {'Devi': 'W1', 'Mary': 'W2'}, 'conflicts': ['Ravi']}, 'merge({\"devi \": \"W1\", \"Ravi\": \"W2\"}, {\"DEVI\": \"W1\", \"ravi\": \"W3\", \"Mary\": \"W2\"}) should be {\\'plan\\': {\\'Devi\\': \\'W1\\', \\'Mary\\': \\'W2\\'}, \\'conflicts\\': [\\'Ravi\\']}, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "merge({}, {}) gives {'plan': {}, 'conflicts': []}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = merge({}, {})\nassert got == {'plan': {}, 'conflicts': []}, \"merge({}, {}) should be {'plan': {}, 'conflicts': []}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "merge({\"A\": \"W1\"}, {}) gives {'plan': {'A': 'W1'}, 'conflicts': []}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = merge({\"A\": \"W1\"}, {})\nassert got == {'plan': {'A': 'W1'}, 'conflicts': []}, 'merge({\"A\": \"W1\"}, {}) should be {\\'plan\\': {\\'A\\': \\'W1\\'}, \\'conflicts\\': []}, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d27-q-final-advice",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Your advice",
+    "prompt": "The owner of a small bookshop asks you: \"I have 3,000 books, an old computer and a paper list of orders. Everybody says that I need AI. What should I do?\"",
+    "hints": [
+      "What costs the owner the most time today?",
+      "Would a simple table with a search already help?"
+    ],
+    "explanation": "There are many good answers. Perhaps a simple table with all orders and a daily backup already removes most of the trouble. Later, AI could suggest books from a free description, but it should not decide about orders alone. Good advice fits the person, and not the fashion.",
+    "instructions": "1. Write the two questions that you would ask first.\n2. Suggest one step for the first week. It should help at once and cost little.\n3. Explain in at most 60 words when AI could help this shop later, and when not.\n4. Name one danger of your own suggestion.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The questions, the first step, the explanation and the danger."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The questions are about real problems of the last days",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The first step is small, cheap and useful",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The explanation is honest and has simple words",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "A real danger is named, such as missing backups or no time to learn",
+        "points": 1
+      }
+    ]
+  }
+]

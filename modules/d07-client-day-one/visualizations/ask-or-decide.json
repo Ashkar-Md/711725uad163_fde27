@@ -1,0 +1,51 @@
+{
+  "description": "Can you decide this yourself, or must you ask Meera?",
+  "groups": [
+    {
+      "id": "d",
+      "label": "Decide it yourself"
+    },
+    {
+      "id": "a",
+      "label": "Ask the client"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Is \" lotus \" the same as \"Lotus\"?",
+      "group": "d",
+      "why": "Only spaces and letters are different."
+    },
+    {
+      "id": "i2",
+      "text": "Does a ticket without a date still count?",
+      "group": "a",
+      "why": "Only the client knows what a missing date means."
+    },
+    {
+      "id": "i3",
+      "text": "Is \"New Lotus\" a different building?",
+      "group": "a",
+      "why": "It could be a real second building."
+    },
+    {
+      "id": "i4",
+      "text": "Which name does your variable get?",
+      "group": "d",
+      "why": "This is a technical detail."
+    },
+    {
+      "id": "i5",
+      "text": "From how many hours is a ticket late?",
+      "group": "a",
+      "why": "This is a rule of the business."
+    },
+    {
+      "id": "i6",
+      "text": "Do you use CSV or JSON inside your program?",
+      "group": "d",
+      "why": "The client does not see it."
+    }
+  ]
+}

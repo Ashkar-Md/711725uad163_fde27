@@ -1,0 +1,21 @@
+{
+  "question": "The model answers with perfect JSON, and the category is in your list. What do you know now?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "The category is right for this ticket",
+      "why": "The form is right, but the choice can still be wrong."
+    },
+    {
+      "id": "o2",
+      "text": "Your program can work with the answer, but the choice can be wrong",
+      "why": "So you also measure how often it is right.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "The model has checked the bathroom",
+      "why": "It has only seen the text."
+    }
+  ]
+}

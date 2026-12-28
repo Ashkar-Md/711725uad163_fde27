@@ -1,0 +1,108 @@
+{
+  "description": "How many open questions are left?",
+  "alt": "A time line from 0 to 20 days. A green bar shows the estimate. With many open questions, the bar is wide. With none, it is narrow.",
+  "height": 230,
+  "guess": {
+    "question": "You know almost nothing about the old system of the client. Which estimate is honest?",
+    "after": "Answer the questions one by one, and watch the bar.",
+    "options": [
+      {
+        "text": "Exactly 7 days"
+      },
+      {
+        "text": "Between 3 and 18 days, and after one day of research I know more",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "q",
+      "label": "Open questions",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 5,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "lo",
+      "formula": "round(6 - 0.6 * q)"
+    },
+    {
+      "id": "hi",
+      "formula": "round(8 + 2 * q)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": 40,
+      "y1": 160,
+      "x2": 600,
+      "y2": 160,
+      "stroke": "ink",
+      "width": 3
+    },
+    {
+      "kind": "text",
+      "x": "40 + 140 * k",
+      "y": 185,
+      "text": "{d}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "let": [
+        {
+          "id": "d",
+          "formula": "5 * k"
+        }
+      ]
+    },
+    {
+      "kind": "rect",
+      "x": "40 + 28 * (6 - 0.6 * q)",
+      "y": 100,
+      "w": "28 * (2 + 2.6 * q)",
+      "h": 42,
+      "fill": "green",
+      "round": 10
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 50,
+      "text": "{lo} to {hi} days",
+      "size": 28
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 210,
+      "text": "days",
+      "size": 16
+    }
+  ],
+  "messages": [
+    {
+      "when": "q >= 4",
+      "text": "The range is wide. Offer one day of research before you promise anything.",
+      "tone": "warning"
+    },
+    {
+      "when": "q == 0",
+      "text": "Even now it is a range, because work always has surprises.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Each answer makes the estimate better."
+    }
+  ]
+}

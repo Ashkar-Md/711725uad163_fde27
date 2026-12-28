@@ -1,0 +1,23 @@
+{
+  "description": "Ticket 1 waits 30 hours and has two visits.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Sum after the join",
+      "tone": "danger",
+      "language": "sql",
+      "code": "SELECT SUM(t.hours)\nFROM tickets t\nJOIN visits v ON v.ticket_id = t.id\nWHERE t.id = 1",
+      "output": "60",
+      "note": "The ticket appears twice, so its 30 hours count twice."
+    },
+    {
+      "id": "v2",
+      "label": "Sum without the join",
+      "tone": "success",
+      "language": "sql",
+      "code": "SELECT SUM(hours)\nFROM tickets\nWHERE id = 1",
+      "output": "30",
+      "note": "Each ticket is one row, so the sum is right."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "d03-loops",
+  "title": "Day 3: Repeat without effort",
+  "description": "Let the program repeat work, count things and add up totals.",
+  "order": 3,
+  "estimated_minutes": 210,
+  "xp_reward": 110,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Repeat with for and range",
+    "Add up a total and count matches",
+    "Repeat with while until something happens",
+    "Find mistakes at the first and last round"
+  ],
+  "skills": [
+    "python-basics",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d02-decisions"
+  ],
+  "levels": [
+    {
+      "activity": "d3-why-loop",
+      "primary_skill": "python-basics",
+      "practice_rating": 830,
+      "story": {
+        "title": "The night round",
+        "scenario": "The water bill has doubled. Tonight somebody must check every room in the hostel for open taps.",
+        "context": "Every billing system, exam result and bus timetable uses loops like these.",
+        "task": "Write programs that go through many rooms and add up the results."
+      }
+    },
+    {
+      "activity": "d3-range-end",
+      "primary_skill": "python-basics",
+      "practice_rating": 930
+    },
+    {
+      "activity": "d3-print-rooms",
+      "primary_skill": "python-basics",
+      "practice_rating": 1030
+    },
+    {
+      "activity": "d3-fill-total",
+      "primary_skill": "python-basics",
+      "practice_rating": 1030
+    },
+    {
+      "activity": "d3-fix-reset",
+      "primary_skill": "debugging",
+      "practice_rating": 1130
+    },
+    {
+      "activity": "d3-count-urgent",
+      "primary_skill": "python-basics",
+      "practice_rating": 1230
+    },
+    {
+      "activity": "d3-step-shift",
+      "primary_skill": "python-basics",
+      "practice_rating": 1280,
+      "learn": "learn/01-step-shift.md"
+    },
+    {
+      "activity": "d3-fix-endless",
+      "primary_skill": "debugging",
+      "practice_rating": 1330
+    },
+    {
+      "activity": "d3-water-report",
+      "primary_skill": "debugging",
+      "practice_rating": 1530,
+      "learn": "learn/02-water-report.md"
+    },
+    {
+      "activity": "d3-days-to-finish",
+      "primary_skill": "python-basics",
+      "practice_rating": 1630
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d3-print-rooms",
+      "d3-fix-reset",
+      "d3-count-urgent",
+      "d3-step-shift",
+      "d3-fix-endless",
+      "d3-water-report",
+      "d3-days-to-finish"
+    ]
+  }
+}

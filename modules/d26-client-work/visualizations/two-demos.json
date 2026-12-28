@@ -1,0 +1,19 @@
+{
+  "description": "The first sentence of two demos.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "About the code",
+      "tone": "danger",
+      "output": "We use Flask with blueprints and a database with foreign keys.",
+      "note": "The client does not know whether this helps."
+    },
+    {
+      "id": "v2",
+      "label": "About the work",
+      "tone": "success",
+      "output": "Last Tuesday, a broken pipe waited nine hours. Let me show you what would happen today.",
+      "note": "The client knows this problem and wants to see more."
+    }
+  ]
+}

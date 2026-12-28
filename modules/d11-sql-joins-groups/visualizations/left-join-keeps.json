@@ -1,0 +1,170 @@
+{
+  "description": "Change the kind of the join. Which hostels are in the result?",
+  "alt": "Four houses with their number of tickets: Lotus 3, Jasmine 1, Lily 3 and Orchid 0. With JOIN, Orchid is grey and missing. With LEFT JOIN, it is there with 0.",
+  "height": 240,
+  "guess": {
+    "question": "Orchid has no ticket. Is it in the result of a normal JOIN?",
+    "after": "Switch to LEFT JOIN, and read the number of Orchid.",
+    "options": [
+      {
+        "text": "Yes, with 0 tickets"
+      },
+      {
+        "text": "No, it disappears",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "left",
+      "label": "0 = JOIN, 1 = LEFT JOIN",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "rows",
+      "formula": "3 + round(left)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "house",
+      "x": "90 + 152 * k",
+      "y": 190,
+      "h": 110,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ],
+      "fill": "teal"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 546,
+      "y": 190,
+      "h": 110,
+      "fill": "teal",
+      "when": "round(left) == 1"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 546,
+      "y": 190,
+      "h": 110,
+      "fill": "grey",
+      "when": "round(left) == 0",
+      "opacity": 0.25
+    },
+    {
+      "kind": "text",
+      "x": 90,
+      "y": 212,
+      "text": "Lotus",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 242,
+      "y": 212,
+      "text": "Jasmine",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 394,
+      "y": 212,
+      "text": "Lily",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 546,
+      "y": 212,
+      "text": "Orchid",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "50 + 40 * k",
+      "y": 70,
+      "h": 28,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ],
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 242,
+      "y": 70,
+      "h": 28,
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "354 + 40 * k",
+      "y": 70,
+      "h": 28,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ],
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 546,
+      "y": 60,
+      "text": "0 tickets",
+      "size": 18,
+      "when": "round(left) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 546,
+      "y": 60,
+      "text": "missing",
+      "size": 18,
+      "when": "round(left) == 0",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 22,
+      "text": "{rows} hostels in the result",
+      "size": 20
+    }
+  ],
+  "messages": [
+    {
+      "when": "left == 1",
+      "text": "LEFT JOIN keeps every row of the left table.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "A normal join drops Orchid. A report without Orchid looks complete, but it is not.",
+      "tone": "danger"
+    }
+  ]
+}

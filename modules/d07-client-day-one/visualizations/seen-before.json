@@ -1,0 +1,195 @@
+{
+  "description": "Send the tickets one after another. The set remembers what it has seen.",
+  "alt": "Six tickets wait in a row. New ones go into a green box. Tickets that were seen before go into a red bin.",
+  "height": 290,
+  "guess": {
+    "question": "Tickets 1 and 4 have the same room and the same title. How many of the 6 tickets are new?",
+    "after": "Move to ticket 4, and watch where it goes.",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "5",
+        "correct": true
+      },
+      {
+        "text": "4"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Tickets sent",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "value": 0,
+      "whole": true,
+      "play": 7
+    }
+  ],
+  "values": [
+    {
+      "id": "again",
+      "formula": "if(n >= 4, 1, 0)"
+    },
+    {
+      "id": "fresh",
+      "formula": "n - again"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "60 + 62 * k",
+      "y": 80,
+      "h": 34,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k >= n",
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": "60 + 62 * k",
+      "y": 100,
+      "text": "{room}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "let": [
+        {
+          "id": "room",
+          "formula": "pick(k, 12, 7, 30, 12, 7, 9)"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": "60 + 62 * 0",
+      "y": 122,
+      "text": "Tap",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 122,
+      "y": 122,
+      "text": "Fan",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 184,
+      "y": 122,
+      "text": "Tap",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 246,
+      "y": 122,
+      "text": "Tap",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 308,
+      "y": 122,
+      "text": "Door",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 370,
+      "y": 122,
+      "text": "Fan",
+      "size": 16
+    },
+    {
+      "kind": "object",
+      "name": "box",
+      "x": 170,
+      "y": 270,
+      "h": 85,
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 170,
+      "y": 155,
+      "text": "New: {fresh}",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "bin",
+      "x": 470,
+      "y": 270,
+      "h": 85,
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 470,
+      "y": 155,
+      "text": "Seen before: {again}",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "120 + 24 * k",
+      "y": 192,
+      "h": 20,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k < fresh",
+      "fill": "green"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 470,
+      "y": 200,
+      "h": 20,
+      "when": "again > 0",
+      "fill": "red"
+    }
+  ],
+  "messages": [
+    {
+      "when": "n == 4",
+      "text": "Room 12 with the title Tap was already there, so this ticket is a double.",
+      "tone": "warning"
+    },
+    {
+      "when": "n == 5",
+      "text": "Room 7 was seen before, but with another title. So this ticket is new."
+    },
+    {
+      "when": "n == 6",
+      "text": "Five tickets are new, and one is a double.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The set remembers the room together with the title."
+    }
+  ]
+}

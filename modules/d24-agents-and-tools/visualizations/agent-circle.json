@@ -1,0 +1,162 @@
+{
+  "description": "Move through one round of the agent.",
+  "alt": "A robot on the left, a gate with a shield in the middle and a database on the right. A letter goes from the robot to the gate, then to the database, and then back.",
+  "height": 255,
+  "guess": {
+    "question": "The model writes: close ticket 5. Is the ticket closed now?",
+    "after": "Stop at the gate. Who decides there?",
+    "options": [
+      {
+        "text": "Yes, the model has closed it"
+      },
+      {
+        "text": "No, your code must still check it and run it",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "step",
+      "label": "Step",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "robot",
+      "x": 90,
+      "y": 210,
+      "h": 130
+    },
+    {
+      "kind": "text",
+      "x": 90,
+      "y": 235,
+      "text": "model",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "shield",
+      "x": 320,
+      "y": 205,
+      "h": 110,
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 235,
+      "text": "your code",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "database",
+      "x": 550,
+      "y": 205,
+      "h": 110
+    },
+    {
+      "kind": "text",
+      "x": 550,
+      "y": 235,
+      "text": "tools",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 205,
+      "y": 130,
+      "h": 44,
+      "when": "round(step) == 1",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 320,
+      "y": 80,
+      "h": 44,
+      "when": "round(step) == 2",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 440,
+      "y": 130,
+      "h": 44,
+      "when": "round(step) == 3",
+      "fill": "green"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 205,
+      "y": 130,
+      "h": 44,
+      "when": "round(step) == 4",
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "1. The model asks: find_tickets(Lotus)",
+      "size": 20,
+      "when": "round(step) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "2. Your code checks the wish",
+      "size": 20,
+      "when": "round(step) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "3. Your code runs the tool",
+      "size": 20,
+      "when": "round(step) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 28,
+      "text": "4. The result goes back to the model",
+      "size": 20,
+      "when": "round(step) == 4"
+    }
+  ],
+  "messages": [
+    {
+      "when": "step == 1",
+      "text": "The model only writes a wish."
+    },
+    {
+      "when": "step == 2",
+      "text": "Is the tool allowed? Are the values good? Does a person have to agree?",
+      "tone": "warning"
+    },
+    {
+      "when": "step == 3",
+      "text": "Only your code can touch the database.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The model reads the result and chooses the next step."
+    }
+  ]
+}

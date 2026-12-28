@@ -1,0 +1,59 @@
+{
+  "description": "Which tool do you need?",
+  "groups": [
+    {
+      "id": "c",
+      "label": "Cleaning and comparing"
+    },
+    {
+      "id": "s",
+      "label": "SQL"
+    },
+    {
+      "id": "a",
+      "label": "API and security"
+    },
+    {
+      "id": "l",
+      "label": "Language model"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "Schools are written in three different ways",
+      "group": "c",
+      "why": "Normalize the names before you compare."
+    },
+    {
+      "id": "i2",
+      "text": "How many meals were missing in each area?",
+      "group": "s",
+      "why": "Join and group the tables."
+    },
+    {
+      "id": "i3",
+      "text": "The kitchen screen should read the numbers",
+      "group": "a",
+      "why": "It needs an address and a key."
+    },
+    {
+      "id": "i4",
+      "text": "Farah wants two friendly sentences each morning",
+      "group": "l",
+      "why": "This is work with language, and the numbers come from SQL."
+    },
+    {
+      "id": "i5",
+      "text": "The same order came two times",
+      "group": "c",
+      "why": "Use the source ID and an upsert."
+    },
+    {
+      "id": "i6",
+      "text": "Only the staff may see the list",
+      "group": "a",
+      "why": "Check the permission in the route."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "question": "Both systems show 500 students. What do you say to the owner?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "\"The systems agree.\"",
+      "why": "You have not compared the rows yet."
+    },
+    {
+      "id": "o2",
+      "text": "\"The totals are equal. I will compare the students one by one before I say more.\"",
+      "why": "This is honest, and it says the next step.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "\"One system must be broken.\"",
+      "why": "Nothing shows this."
+    }
+  ]
+}

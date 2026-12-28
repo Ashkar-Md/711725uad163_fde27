@@ -1,0 +1,53 @@
+{
+  "description": "Which error will Python show?",
+  "groups": [
+    {
+      "id": "v",
+      "label": "ValueError"
+    },
+    {
+      "id": "k",
+      "label": "KeyError"
+    },
+    {
+      "id": "n",
+      "label": "NameError"
+    },
+    {
+      "id": "f",
+      "label": "FileNotFoundError"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "int(\"n/a\")",
+      "group": "v",
+      "why": "The type is right, but the value makes no sense."
+    },
+    {
+      "id": "i2",
+      "text": "ticket[\"rom\"] with a wrong key",
+      "group": "k",
+      "why": "The dictionary has no such key."
+    },
+    {
+      "id": "i3",
+      "text": "print(tital) with a wrong name",
+      "group": "n",
+      "why": "The variable does not exist."
+    },
+    {
+      "id": "i4",
+      "text": "open(\"ticket.csv\") when the file is tickets.csv",
+      "group": "f",
+      "why": "The file does not exist."
+    },
+    {
+      "id": "i5",
+      "text": "int(\"\")",
+      "group": "v",
+      "why": "An empty text is not a number."
+    }
+  ]
+}

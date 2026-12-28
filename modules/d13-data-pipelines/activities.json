@@ -1,0 +1,649 @@
+[
+  {
+    "id": "d13-half-file",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "The import stopped",
+    "prompt": "The nightly import stopped after 400 of 900 rows, and you repaired the reason. What is the best design for the next step?",
+    "hints": [
+      "What would you like to do at two o'clock at night, when you are tired?",
+      "The safest answer is the one without any thinking."
+    ],
+    "explanation": "A pipeline that can run again at any time is the most important gift to your future self. You need a stable ID and an upsert for it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Wait until the next night, and hope",
+        "explanation": "The offices would work with half of the data."
+      },
+      {
+        "id": "b",
+        "text": "Load only the rows from 401 on, by hand",
+        "explanation": "Handwork at night leads to new mistakes."
+      },
+      {
+        "id": "c",
+        "text": "Run the same import again, because a second run is safe",
+        "explanation": "This is what idempotent means."
+      },
+      {
+        "id": "d",
+        "text": "Delete the whole table, and load everything again",
+        "explanation": "Changes that people made during the day would be lost."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d13-two-values",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Two values from one function",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The function always returns a pair.",
+      "For a good text, the reason is `None`, and this counts as false."
+    ],
+    "explanation": "For `7`, the value is 7 and the reason is None, so the program prints 8. For `x`, the reason is a text, so the program prints the text and its reason.",
+    "language": "python",
+    "code": "def check(text):\n    if not text.isdigit():\n        return None, \"not a number\"\n    return int(text), None\n\nfor t in [\"7\", \"x\"]:\n    value, reason = check(t)\n    if reason:\n        print(t, \"->\", reason)\n    else:\n        print(value + 1)\n",
+    "expected_output": "8\nx -> not a number"
+  },
+  {
+    "id": "d13-read-date",
+    "type": "code-editor",
+    "version": 1,
+    "title": "One form for all dates",
+    "prompt": "Write `to_iso(text)`. The source writes dates as `05/06/2027` (day first) or as `2027-06-05`. Return the date in the form `2027-06-05`. If the text fits neither form or the day does not exist, return `None`.",
+    "hints": [
+      "Try the first pattern. If it raises a ValueError, go on with the next one.",
+      "`datetime.strptime(text, pattern).date().isoformat()` gives the right form."
+    ],
+    "explanation": "The loop tries each pattern. `strptime` also knows that February has no 31st day, so impossible dates give `None`. Never cut a date by hand, because you would accept such days.",
+    "language": "python",
+    "starter_code": "from datetime import datetime\n\ndef to_iso(text):\n    for pattern in [\"%d/%m/%Y\", \"%Y-%m-%d\"]:\n        pass\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "to_iso(\"05/06/2027\") gives '2027-06-05'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_iso(\"05/06/2027\")\nassert got == '2027-06-05', 'to_iso(\"05/06/2027\") should be \\'2027-06-05\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "to_iso(\"2027-06-05\") gives '2027-06-05'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_iso(\"2027-06-05\")\nassert got == '2027-06-05', 'to_iso(\"2027-06-05\") should be \\'2027-06-05\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "to_iso(\"31/02/2027\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_iso(\"31/02/2027\")\nassert got == None, 'to_iso(\"31/02/2027\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "to_iso(\" 01/12/2026 \") gives '2026-12-01'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_iso(\" 01/12/2026 \")\nassert got == '2026-12-01', 'to_iso(\" 01/12/2026 \") should be \\'2026-12-01\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "to_iso(\"yesterday\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_iso(\"yesterday\")\nassert got == None, 'to_iso(\"yesterday\") should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d13-fill-upsert",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the upsert",
+    "prompt": "The command adds a ticket, or changes the old one with the same source ID. Fill in the gaps.",
+    "hints": [
+      "The first word means that two rows do not fit together.",
+      "In this case, you want to change the row."
+    ],
+    "explanation": "`excluded` is the row that could not be added. The column `source_id` must be UNIQUE, because otherwise there is no conflict.",
+    "template": "INSERT INTO tickets (source_id, title)\nVALUES (?, ?)\nON {{when}} (source_id)\nDO {{what}} SET title = excluded.title",
+    "blanks": [
+      {
+        "id": "when",
+        "accepted": [
+          "CONFLICT",
+          "conflict"
+        ],
+        "case_sensitive": true,
+        "explanation": "It names the case that the ID already exists."
+      },
+      {
+        "id": "what",
+        "accepted": [
+          "UPDATE",
+          "update"
+        ],
+        "case_sensitive": true,
+        "explanation": "The old row is changed."
+      }
+    ]
+  },
+  {
+    "id": "d13-fix-lost-rows",
+    "type": "debugging",
+    "version": 1,
+    "title": "Three rows are missing",
+    "prompt": "`split_rows(rows)` should put each row into `good` or into `bad` with a reason. The rows with an empty title are in neither list. Repair it. The reason for an empty title is `no title`.",
+    "hints": [
+      "What happens with a row directly before `continue`?",
+      "Append the ID and the reason first."
+    ],
+    "explanation": "`continue` skipped the row without a trace. A simple test finds this: the length of both lists together must be equal to the number of rows.",
+    "language": "python",
+    "starter_code": "def split_rows(rows):\n    good, bad = [], []\n    for row in rows:\n        if row[\"title\"].strip() == \"\":\n            continue\n        if not row[\"hours\"].isdigit():\n            bad.append((row[\"id\"], \"bad hours\"))\n            continue\n        good.append(row[\"id\"])\n    return good, bad\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Every row is in one of the lists",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"id\": 1, \"title\": \"Tap\", \"hours\": \"3\"}, {\"id\": 2, \"title\": \" \", \"hours\": \"3\"}, {\"id\": 3, \"title\": \"Fan\", \"hours\": \"?\"}]\ngot = split_rows(rows)\nassert got == ([1], [(2, 'no title'), (3, 'bad hours')]), \"split_rows(rows) should be ([1], [(2, 'no title'), (3, 'bad hours')]), but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "split_rows([]) gives ([], [])",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = split_rows([])\nassert got == ([], []), 'split_rows([]) should be ([], []), but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d13-ticket-code",
+    "type": "regex",
+    "version": 1,
+    "title": "Find valid source IDs",
+    "prompt": "The old system uses IDs such as `SH-2027-0042`. An ID has the letters `SH`, a year with 4 digits that begins with `20`, and a number with 4 digits. Write a pattern that matches the whole ID.\n\n`[0-9]{4}` means exactly four digits.",
+    "hints": [
+      "Letters and lines match themselves, so begin with `SH-20`.",
+      "After `20`, two more digits complete the year.",
+      "`[0-9]{2}` means two digits."
+    ],
+    "explanation": "The fixed parts stand as they are, and the digits have an exact number. A pattern is a good first check, but it cannot tell you whether the ticket really exists.",
+    "flavor": "python",
+    "must_match": [
+      "SH-2027-0042",
+      "SH-2019-9999",
+      "SH-2000-0000"
+    ],
+    "must_not_match": [
+      "SH-1999-0042",
+      "SH-2027-42",
+      "sh-2027-0042",
+      "SH20270042",
+      "SH-2027-00425"
+    ]
+  },
+  {
+    "id": "d13-step-pipeline",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 13: The nightly import",
+    "prompt": "ClientDesk reads the file of the old system. Complete the new file `pipeline.py`:\n\n1. `clean_row(row)` gets a dictionary with the strings `source_id`, `title`, `hostel` and `hours`. It returns a pair.\n   - For a good row, the pair is the clean ticket and `None`. Texts have no spaces at the ends, the hostel is written as `Lotus`, and `hours` is an integer.\n   - For a bad row, the pair is `None` and the reason. The reasons are `no source id`, `no title` and `bad hours`, and they are checked in this order.\n2. `run(db, rows)` cleans all rows and saves the good ones in the table `imported` with an upsert. It returns a dictionary with `read`, `loaded` and `bad`. The value of `bad` is a list of pairs with the source ID and the reason.\n\nRunning it twice must not make doubles. A changed title must arrive in the table.",
+    "hints": [
+      "Write `clean_row` first. Check the three reasons in the given order.",
+      "Add `ON CONFLICT (source_id) DO UPDATE SET …` to the command `UPSERT`.",
+      "In `run`, unpack the pair with `ticket, reason = clean_row(row)`."
+    ],
+    "explanation": "`clean_row` knows nothing about the database, so you can test it with one dictionary. The upsert makes the run repeatable, and the report shows every row. This is the shape of most data imports in the world.",
+    "learn": "The table `imported` has a UNIQUE source ID, so an upsert can find the old row.",
+    "project": "clientdesk",
+    "step": 13,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "clean_row cleans good rows and explains bad ones",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from pipeline import clean_row\ndef row(a, b, c, d):\n    return {\"source_id\": a, \"title\": b, \"hostel\": c, \"hours\": d}\ngot = clean_row(row(\" A1 \", \" Tap \", \" LOTUS\", \" 30 \"))\nassert got == ({\"source_id\": \"A1\", \"title\": \"Tap\", \"hostel\": \"Lotus\", \"hours\": 30}, None), \"The good row gave \" + repr(got)\nfor r, reason in [(row(\"\", \"\", \"Lily\", \"x\"), \"no source id\"), (row(\"A2\", \" \", \"Lily\", \"x\"), \"no title\"), (row(\"A3\", \"Fan\", \"Lily\", \"-5\"), \"bad hours\")]:\n    got = clean_row(r)\n    assert got == (None, reason), \"The row \" + repr(r) + \" should give the reason \" + reason + \", but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The report adds up",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\nfrom pipeline import run\ndb = sqlite3.connect(\":memory:\")\nrows = [{\"source_id\": \"A1\", \"title\": \"Tap\", \"hostel\": \"lotus\", \"hours\": \"3\"}, {\"source_id\": \"A2\", \"title\": \"\", \"hostel\": \"lily\", \"hours\": \"3\"}, {\"source_id\": \"A3\", \"title\": \"Fan\", \"hostel\": \"lily\", \"hours\": \"9\"}]\ngot = run(db, rows)\nassert got == {\"read\": 3, \"loaded\": 2, \"bad\": [(\"A2\", \"no title\")]}, \"The report was \" + repr(got)\nassert db.execute(\"SELECT COUNT(*) FROM imported\").fetchone()[0] == 2, \"Two rows should be in the table.\"\nassert not db.in_transaction, \"Save the rows.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "A second run makes no doubles and brings changes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\nfrom pipeline import run\ndb = sqlite3.connect(\":memory:\")\nrun(db, [{\"source_id\": \"A1\", \"title\": \"Tap\", \"hostel\": \"Lotus\", \"hours\": \"3\"}])\nrun(db, [{\"source_id\": \"A1\", \"title\": \"Tap in room 12\", \"hostel\": \"Lotus\", \"hours\": \"4\"}])\ngot = db.execute(\"SELECT * FROM imported\").fetchall()\nassert got == [(\"A1\", \"Tap in room 12\", \"Lotus\", 4)], \"After the second run, the table has \" + repr(got)\n"
+      }
+    ],
+    "files": {
+      "pipeline.py": "TABLE = \"\"\"\nCREATE TABLE IF NOT EXISTS imported (\n    source_id TEXT PRIMARY KEY,\n    title TEXT NOT NULL,\n    hostel TEXT NOT NULL,\n    hours INTEGER NOT NULL\n)\n\"\"\"\n\nUPSERT = \"\"\"\nINSERT INTO imported (source_id, title, hostel, hours)\nVALUES (?, ?, ?, ?)\n\"\"\"\n\n\ndef clean_row(row):\n    return None, \"not written yet\"\n\n\ndef run(db, rows):\n    db.execute(TABLE)\n    report = {\"read\": len(rows), \"loaded\": 0, \"bad\": []}\n    return report\n"
+    }
+  },
+  {
+    "id": "d13-fix-silent-column",
+    "type": "debugging",
+    "version": 1,
+    "title": "A new column name",
+    "prompt": "The source renamed the column `hours` to `hrs`. Now the import says that every row is bad, and nobody understands why. Repair `check_columns(rows)`: it should raise a `ValueError` that names the missing columns, such as `missing columns: hours`. Without rows, it raises a `ValueError` with the text `the file is empty`.",
+    "hints": [
+      "The first row has all the column names as keys.",
+      "Collect the missing names in a list, and join them with a comma and a space."
+    ],
+    "explanation": "Check the shape of the file before you check the rows. One clear message at the start is better than 900 strange messages later.",
+    "language": "python",
+    "starter_code": "NEEDED = [\"id\", \"title\", \"hours\"]\n\ndef check_columns(rows):\n    return True\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Good columns pass",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert check_columns([{\"id\": \"1\", \"title\": \"a\", \"hours\": \"2\", \"extra\": \"x\"}]) is True, \"Extra columns are allowed.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "One missing column is named",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    check_columns([{\"id\": \"1\", \"title\": \"a\", \"hrs\": \"2\"}])\n    message = None\nexcept ValueError as e:\n    message = str(e)\nassert message == 'missing columns: hours', \"The message was \" + repr(message)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Two missing columns are named",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    check_columns([{\"title\": \"a\"}])\n    message = None\nexcept ValueError as e:\n    message = str(e)\nassert message == 'missing columns: id, hours', \"The message was \" + repr(message)\n"
+      },
+      {
+        "id": "t4",
+        "name": "An empty file is an error",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    check_columns([])\n    message = None\nexcept ValueError as e:\n    message = str(e)\nassert message == 'the file is empty', \"The message was \" + repr(message)\n"
+      }
+    ]
+  },
+  {
+    "id": "d13-compare-days",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: what changed since yesterday?",
+    "prompt": "Write `changes(old, new)`. Both are lists of dictionaries with `id` and `status`. Return a dictionary with three lists of IDs, and keep the order of the input:\n\n- `added`: IDs that are only in `new`\n- `removed`: IDs that are only in `old`\n- `changed`: IDs that are in both, but with a different status\n\nThe lists can have 100,000 rows, so do not use a loop inside a loop.",
+    "hints": [
+      "Turn each list into a dictionary with the ID as the key.",
+      "`{row[\"id\"]: row[\"status\"] for row in old}` builds it in one line.",
+      "Go through the new dictionary first, and then through the old one."
+    ],
+    "explanation": "A dictionary finds a key at once, but a list must be searched from the start. For 30,000 rows, a loop inside a loop needs about 900 million steps.",
+    "language": "python",
+    "starter_code": "def changes(old, new):\n    result = {\"added\": [], \"removed\": [], \"changed\": []}\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "One ticket was added, one was removed and one changed",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "old = [{\"id\": 1, \"status\": \"open\"}, {\"id\": 2, \"status\": \"open\"}, {\"id\": 3, \"status\": \"done\"}]\nnew = [{\"id\": 2, \"status\": \"done\"}, {\"id\": 3, \"status\": \"done\"}, {\"id\": 4, \"status\": \"open\"}]\ngot = changes(old, new)\nassert got == {'added': [4], 'removed': [1], 'changed': [2]}, \"changes(old, new) should be {'added': [4], 'removed': [1], 'changed': [2]}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "changes([], []) gives {'added': [], 'removed': [], 'changed': []}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = changes([], [])\nassert got == {'added': [], 'removed': [], 'changed': []}, \"changes([], []) should be {'added': [], 'removed': [], 'changed': []}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "It is fast enough for many rows",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import time\nold = [{\"id\": n, \"status\": \"open\"} for n in range(30000)]\nnew = [{\"id\": n, \"status\": \"open\"} for n in range(1, 30001)]\nstart = time.time()\ngot = changes(old, new)\nassert got == {\"added\": [30000], \"removed\": [0], \"changed\": []}, \"The result for many rows is wrong.\"\nassert time.time() - start < 3, \"This took too long. Use dictionaries, and not a loop inside a loop.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d13-run-the-import",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: run the import on your computer",
+    "prompt": "Run your pipeline with a real file and a real database, and break it on purpose.",
+    "hints": [
+      "`rows = list(csv.DictReader(f))` reads all the rows.",
+      "In a small program, `db.execute(\"SELECT COUNT(*) FROM imported\").fetchone()` counts the rows."
+    ],
+    "explanation": "A ticket that is missing in the file can mean \"finished\", or the file can be broken. The upsert does not delete anything, and this is the safe choice. Before you delete rows, ask the client what a missing row means.",
+    "instructions": "1. Copy `pipeline.py` and `db.py` into your folder `clientdesk`.\n2. Make a file `night.csv` with the columns `source_id,title,hostel,hours` and eight rows. Three of them should have different mistakes.\n3. Write a small program `night.py`. It reads the file with `csv.DictReader`, opens `night.db` with `sqlite3.connect`, calls `run`, and prints the report.\n4. Run it two times. Compare both reports, and count the rows in the table.\n5. Change one title in the file, and run it again. Check that the table has the new title.\n6. Delete half of the lines from the file, and run it again. What happens with the tickets that are missing in the file?\n7. Commit your work, and paste the reports and your answer to step 6.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The two reports, the number of rows after each run, and your answer to step 6."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "Read is equal to loaded plus bad in each report",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The number of rows is the same after the second run",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The changed title arrived in the table",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The answer to step 6 says that old tickets stay, and that the client must decide what a missing ticket means",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d13-q-idempotent",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What is idempotent?",
+    "prompt": "Which action is idempotent?",
+    "hints": [
+      "Imagine that each action happens two times.",
+      "In which case is the result the same?"
+    ],
+    "explanation": "Setting a value is safe to repeat, but adding is not. When you cannot avoid adding, remember the ID of what you already did.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set the balance of an account to 100 rupees",
+        "explanation": "The second run changes nothing more."
+      },
+      {
+        "id": "b",
+        "text": "Send a reminder by SMS",
+        "explanation": "Two runs send two messages."
+      },
+      {
+        "id": "c",
+        "text": "Append a line to a file",
+        "explanation": "Two runs append two lines."
+      },
+      {
+        "id": "d",
+        "text": "Add 100 rupees to an account",
+        "explanation": "Two runs add 200 rupees."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d13-q-dates",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the order of the dates",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`sort` orders the texts from small to large.",
+      "In this form, the year comes first."
+    ],
+    "explanation": "In the ISO form, the order of the texts is also the order of the days. With the day first, 31 December 2026 would come last.",
+    "language": "python",
+    "code": "dates = [\"2027-02-10\", \"2026-12-31\", \"2027-01-05\"]\ndates.sort()\nprint(dates[0])\nprint(dates[-1])\n",
+    "expected_output": "2026-12-31\n2027-02-10"
+  },
+  {
+    "id": "d13-q-stage-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the words",
+    "prompt": "What does each word mean?",
+    "hints": [
+      "Three words are the stages in their order.",
+      "One word is a mix of update and insert."
+    ],
+    "explanation": "The three stages are often shortened to ETL. The upsert is a tool for the last stage.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Extract"
+      },
+      {
+        "id": "l2",
+        "text": "Transform"
+      },
+      {
+        "id": "l3",
+        "text": "Load"
+      },
+      {
+        "id": "l4",
+        "text": "Upsert"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "Add a new row or change the old one"
+      },
+      {
+        "id": "r2",
+        "text": "Clean and check the rows"
+      },
+      {
+        "id": "r3",
+        "text": "Write the good rows into the database"
+      },
+      {
+        "id": "r1",
+        "text": "Read the data from the source"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d13-q-order-night",
+    "type": "ordering",
+    "version": 1,
+    "title": "The order of the night",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Check the shape of the file before you check single rows.",
+      "The report needs the result of all other steps."
+    ],
+    "explanation": "Each step protects the next one. The report comes at the end, because it says what really happened.",
+    "items": [
+      {
+        "id": "i5",
+        "text": "Send the report"
+      },
+      {
+        "id": "i4",
+        "text": "Save the good rows in one transaction"
+      },
+      {
+        "id": "i3",
+        "text": "Clean and check each row"
+      },
+      {
+        "id": "i1",
+        "text": "Read the file and keep a copy"
+      },
+      {
+        "id": "i2",
+        "text": "Check that all columns are there"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d13-q-fix-doubles",
+    "type": "debugging",
+    "version": 1,
+    "title": "Too many products",
+    "prompt": "`load(db, products)` should not make doubles when it runs again. Repair the SQL. The new price must replace the old one.",
+    "hints": [
+      "The code is the primary key, so a second row with this code is refused.",
+      "Add `ON CONFLICT (code) DO UPDATE SET …`."
+    ],
+    "explanation": "Now the run can repeat. The old row gets the new price, and no error stops the import.",
+    "language": "python",
+    "starter_code": "def load(db, products):\n    with db:\n        for code, price in products:\n            db.execute(\"INSERT INTO products (code, price) VALUES (?, ?)\", (code, price))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The second run changes the price",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE products (code TEXT PRIMARY KEY, price INTEGER)\")\nload(db, [(\"A\", 10), (\"B\", 20)])\nload(db, [(\"A\", 12)])\ngot = db.execute(\"SELECT * FROM products ORDER BY code\").fetchall()\nassert got == [(\"A\", 12), (\"B\", 20)], \"The table has \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d13-q-clean-price",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Clean the price",
+    "prompt": "Write `clean_price(text)`. It returns a pair with the price as an integer and the reason.\n\n- `Rs 1,250` and `1250` give `(1250, None)`.\n- An empty text gives `(None, \"empty\")`.\n- Every other text gives `(None, \"not a price\")`.",
+    "hints": [
+      "Remove `Rs`, the comma and the spaces first.",
+      "Then check for an empty text, and after that for digits."
+    ],
+    "explanation": "The function cleans, checks and explains. The caller can count the reasons and report them.",
+    "language": "python",
+    "starter_code": "def clean_price(text):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "clean_price(\"Rs 1,250\") gives (1250, None)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_price(\"Rs 1,250\")\nassert got == (1250, None), 'clean_price(\"Rs 1,250\") should be (1250, None), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "clean_price(\"1250\") gives (1250, None)",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_price(\"1250\")\nassert got == (1250, None), 'clean_price(\"1250\") should be (1250, None), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "clean_price(\"  \") gives (None, 'empty')",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_price(\"  \")\nassert got == (None, 'empty'), 'clean_price(\"  \") should be (None, \\'empty\\'), but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "clean_price(\"free\") gives (None, 'not a price')",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_price(\"free\")\nassert got == (None, 'not a price'), 'clean_price(\"free\") should be (None, \\'not a price\\'), but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d13-q-add-up",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Do the numbers add up?",
+    "prompt": "Write `check_report(report, yesterday)`. The report has the numbers `read`, `loaded` and `bad`. Return a list of warnings, in this order:\n\n- `numbers do not add up` when `read` is not `loaded` plus `bad`\n- `too many bad rows` when more than 10 percent of the read rows are bad\n- `far fewer rows than yesterday` when `read` is less than half of `yesterday`",
+    "hints": [
+      "Write three separate tests with `if`, because several warnings are possible.",
+      "10 percent of the read rows is `read * 0.1`."
+    ],
+    "explanation": "The three checks do not depend on each other, so you must not use `elif`. Comparing with yesterday finds problems that no single row can show.",
+    "language": "python",
+    "starter_code": "def check_report(report, yesterday):\n    warnings = []\n    return warnings\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "check_report({\"read\": 100, \"loaded\": 95, \"bad\": 5}, 100) gives []",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_report({\"read\": 100, \"loaded\": 95, \"bad\": 5}, 100)\nassert got == [], 'check_report({\"read\": 100, \"loaded\": 95, \"bad\": 5}, 100) should be [], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "check_report({\"read\": 100, \"loaded\": 80, \"bad\": 15}, 100) gives ['numbers do not add up', 'too many bad rows']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_report({\"read\": 100, \"loaded\": 80, \"bad\": 15}, 100)\nassert got == ['numbers do not add up', 'too many bad rows'], 'check_report({\"read\": 100, \"loaded\": 80, \"bad\": 15}, 100) should be [\\'numbers do not add up\\', \\'too many bad rows\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "check_report({\"read\": 40, \"loaded\": 40, \"bad\": 0}, 100) gives ['far fewer rows than yesterday']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_report({\"read\": 40, \"loaded\": 40, \"bad\": 0}, 100)\nassert got == ['far fewer rows than yesterday'], 'check_report({\"read\": 40, \"loaded\": 40, \"bad\": 0}, 100) should be [\\'far fewer rows than yesterday\\'], but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "check_report({\"read\": 0, \"loaded\": 0, \"bad\": 0}, 10) gives ['far fewer rows than yesterday']",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = check_report({\"read\": 0, \"loaded\": 0, \"bad\": 0}, 10)\nassert got == ['far fewer rows than yesterday'], 'check_report({\"read\": 0, \"loaded\": 0, \"bad\": 0}, 10) should be [\\'far fewer rows than yesterday\\'], but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

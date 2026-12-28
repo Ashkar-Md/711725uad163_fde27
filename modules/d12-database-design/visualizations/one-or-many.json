@@ -1,0 +1,21 @@
+{
+  "question": "A student can join many clubs, and a club has many students. How do you store this?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "A column club in the table students",
+      "why": "Then a student could have only one club."
+    },
+    {
+      "id": "o2",
+      "text": "Columns club1, club2 and club3",
+      "why": "What happens with the fourth club? And the questions become difficult."
+    },
+    {
+      "id": "o3",
+      "text": "A third table with student_id and club_id",
+      "why": "Each row joins one student with one club.",
+      "correct": true
+    }
+  ]
+}

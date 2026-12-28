@@ -1,0 +1,162 @@
+{
+  "description": "Set the number for one group of people. What may they do?",
+  "alt": "Three lamps for read 4, write 2 and execute 1. The number switches them on.",
+  "height": 205,
+  "guess": {
+    "question": "The number is 6. Which permissions are on?",
+    "after": "Find the number for read and execute.",
+    "options": [
+      {
+        "text": "Read and write",
+        "correct": true
+      },
+      {
+        "text": "Read and execute"
+      },
+      {
+        "text": "Only write"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "n",
+      "label": "Number",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "value": 6,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "r",
+      "formula": "floor(round(n) / 4)"
+    },
+    {
+      "id": "w",
+      "formula": "floor(round(n) / 2) % 2"
+    },
+    {
+      "id": "x",
+      "formula": "round(n) % 2"
+    },
+    {
+      "id": "a",
+      "formula": "4 * floor(round(n) / 4)"
+    },
+    {
+      "id": "b",
+      "formula": "2 * (floor(round(n) / 2) % 2)"
+    },
+    {
+      "id": "c",
+      "formula": "round(n) % 2"
+    },
+    {
+      "id": "n2",
+      "formula": "round(n)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 130,
+      "y": 150,
+      "h": 90,
+      "when": "r == 1",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 130,
+      "y": 150,
+      "h": 90,
+      "when": "r == 0",
+      "fill": "grey"
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 320,
+      "y": 150,
+      "h": 90,
+      "when": "w == 1",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 320,
+      "y": 150,
+      "h": 90,
+      "when": "w == 0",
+      "fill": "grey"
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 510,
+      "y": 150,
+      "h": 90,
+      "when": "x == 1",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": 510,
+      "y": 150,
+      "h": 90,
+      "when": "x == 0",
+      "fill": "grey"
+    },
+    {
+      "kind": "text",
+      "x": 130,
+      "y": 180,
+      "text": "read = 4",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 180,
+      "text": "write = 2",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 510,
+      "y": 180,
+      "text": "execute = 1",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 32,
+      "text": "{a} + {b} + {c} = {n2}",
+      "size": 26
+    }
+  ],
+  "messages": [
+    {
+      "when": "round(n) == 7",
+      "text": "Everything is allowed. Give this only to the owner of a program.",
+      "tone": "warning"
+    },
+    {
+      "when": "round(n) == 0",
+      "text": "Nothing is allowed. This is right for strangers and secret files.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Three such numbers stand together: owner, group and others."
+    }
+  ]
+}

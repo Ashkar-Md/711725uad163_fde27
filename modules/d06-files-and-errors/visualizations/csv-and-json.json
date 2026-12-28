@@ -1,0 +1,21 @@
+{
+  "description": "The same two tickets in both formats.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "CSV",
+      "tone": "neutral",
+      "language": "text",
+      "code": "id,title,hours\n1,Tap,30\n2,Fan,5",
+      "note": "It is short and opens in a spreadsheet. The value 30 is only text."
+    },
+    {
+      "id": "v2",
+      "label": "JSON",
+      "tone": "success",
+      "language": "json",
+      "code": "[\n  {\"id\": 1, \"title\": \"Tap\", \"hours\": 30},\n  {\"id\": 2, \"title\": \"Fan\", \"hours\": 5}\n]",
+      "note": "Each value has its name beside it, and 30 is a real number."
+    }
+  ]
+}

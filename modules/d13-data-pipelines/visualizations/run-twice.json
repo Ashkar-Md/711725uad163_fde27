@@ -1,0 +1,117 @@
+{
+  "description": "Run the import again and again. The file always has the same 4 tickets.",
+  "alt": "Two databases with tickets above them. The left one grows with each run. The right one always has four tickets.",
+  "height": 270,
+  "guess": {
+    "question": "You run the import 3 times with a normal INSERT. How many tickets are in the table?",
+    "after": "Run it five times. Which side would you like to explain to the client?",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "12",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "runs",
+      "label": "Number of runs",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "many",
+      "formula": "4 * round(runs)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "database",
+      "x": 100,
+      "y": 255,
+      "h": 80
+    },
+    {
+      "kind": "object",
+      "name": "database",
+      "x": 420,
+      "y": 255,
+      "h": 80
+    },
+    {
+      "kind": "text",
+      "x": 160,
+      "y": 28,
+      "text": "INSERT: {many} tickets",
+      "size": 20
+    },
+    {
+      "kind": "text",
+      "x": 480,
+      "y": 28,
+      "text": "Upsert: 4 tickets",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "170 + 36 * (k % 4)",
+      "y": "85 + 38 * floor(k / 4)",
+      "h": 26,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 20
+        }
+      ],
+      "when": "k < many",
+      "fill": "red"
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "490 + 36 * k",
+      "y": 85,
+      "h": 26,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 4
+        }
+      ],
+      "fill": "green"
+    },
+    {
+      "kind": "line",
+      "x1": 320,
+      "y1": 50,
+      "x2": 320,
+      "y2": 260,
+      "stroke": "grey",
+      "width": 1
+    }
+  ],
+  "messages": [
+    {
+      "when": "round(runs) == 1",
+      "text": "After one run, both ways look the same. That is why this mistake is found so late."
+    },
+    {
+      "when": "1",
+      "text": "The upsert knows each ticket by its source ID, so a second run changes nothing.",
+      "tone": "success"
+    }
+  ]
+}

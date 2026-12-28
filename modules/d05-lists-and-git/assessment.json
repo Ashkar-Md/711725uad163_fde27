@@ -1,0 +1,46 @@
+{
+  "id": "d5-checkpoint",
+  "title": "Day 5 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d5-q-index",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d5-q-dictionary",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d5-q-fill-filter",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d5-q-order-git",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d5-q-fix-last",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d5-q-average",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d5-q-update",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

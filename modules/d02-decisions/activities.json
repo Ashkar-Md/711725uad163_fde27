@@ -1,0 +1,742 @@
+[
+  {
+    "id": "d2-which-first",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Which ticket is Medium?",
+    "prompt": "Meera's rule gives **High** from 48 hours and **Medium** from 24 hours. Four tickets wait. Which one is Medium?",
+    "hints": [
+      "Compare each number with both limits.",
+      "The words \"from 24 hours\" include the number 24."
+    ],
+    "explanation": "The word \"from\" includes the limit itself. Most mistakes happen exactly at the limit, so an FDE always asks the client what should happen there.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Wi-Fi has been slow for 24 hours",
+        "explanation": "The limit 24 itself belongs to Medium."
+      },
+      {
+        "id": "b",
+        "text": "The light in the hall has been broken for 23 hours",
+        "explanation": "23 is still below the limit of 24, so this ticket is Low."
+      },
+      {
+        "id": "c",
+        "text": "The door has been stuck for 60 hours",
+        "explanation": "60 hours is above 48, so this ticket is High."
+      },
+      {
+        "id": "d",
+        "text": "The tap has been leaking for 48 hours",
+        "explanation": "48 hours already reaches High."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d2-branches",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Follow the branches",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Python checks from top to bottom.",
+      "After the first true answer, Python skips the other branches.",
+      "The last line has no indentation."
+    ],
+    "explanation": "The first test, `50 >= 24`, is already true, so Python never looks at the second test. The ticket gets the wrong priority. Always test the highest limit first.",
+    "language": "python",
+    "code": "hours = 50\nif hours >= 24:\n    print(\"Medium\")\nelif hours >= 48:\n    print(\"High\")\nprint(\"Done\")\n",
+    "expected_output": "Medium\nDone"
+  },
+  {
+    "id": "d2-gate-program",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Open or closed?",
+    "prompt": "The office is open when the hour is 9 or later. Read the hour as a number. Print `Open` or `Closed`.",
+    "hints": [
+      "You need one `if` and one `else`.",
+      "Which sign includes the 9 itself?",
+      "Begin with `if hour >= 9:` and do not forget the four spaces."
+    ],
+    "explanation": "The sign `>=` includes 9. With `>`, the office would still be closed at 9 o'clock. The test with the number 9 finds this mistake.",
+    "language": "python",
+    "starter_code": "hour = int(input())\n# Decide here.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "10 is open",
+        "stdin": "10\n",
+        "expected": {
+          "stdout": "Open"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "9 is open",
+        "stdin": "9\n",
+        "expected": {
+          "stdout": "Open"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "8 is closed",
+        "stdin": "8\n",
+        "expected": {
+          "stdout": "Closed"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-fill-discount",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the decision",
+    "prompt": "A room is `Full` with 3 students, `Free` with 0 students, and otherwise `Shared`. Fill in the gaps.",
+    "hints": [
+      "One sign stores a value, but two signs compare.",
+      "The second word is a short form of \"else if\"."
+    ],
+    "explanation": "`==` compares, `elif` asks a second question, and `else` has no question. A single `=` in an `if` line is an error in Python.",
+    "template": "if students {{same}} 3:\n    print(\"Full\")\n{{second}} students == 0:\n    print(\"Free\")\n{{last}}:\n    print(\"Shared\")",
+    "blanks": [
+      {
+        "id": "same",
+        "accepted": [
+          "=="
+        ],
+        "case_sensitive": true,
+        "explanation": "Two equal signs compare."
+      },
+      {
+        "id": "second",
+        "accepted": [
+          "elif"
+        ],
+        "case_sensitive": true,
+        "explanation": "`elif` asks the next question."
+      },
+      {
+        "id": "last",
+        "accepted": [
+          "else"
+        ],
+        "case_sensitive": true,
+        "explanation": "`else` catches every other case."
+      }
+    ]
+  },
+  {
+    "id": "d2-fix-limit",
+    "type": "debugging",
+    "version": 1,
+    "title": "The wrong priority",
+    "prompt": "The program should print `High` from 48 hours, `Medium` from 24 hours and `Low` otherwise. It prints `Medium` for 50 hours. Repair it.",
+    "hints": [
+      "Which test is true first for 50 hours?",
+      "Change the order of the two tests."
+    ],
+    "explanation": "A large number passes the smaller limit too. Therefore the largest limit must come first. This mistake gives no error message, so only a test can find it.",
+    "language": "python",
+    "starter_code": "hours = int(input())\nif hours >= 24:\n    print(\"Medium\")\nelif hours >= 48:\n    print(\"High\")\nelse:\n    print(\"Low\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "50 hours is High",
+        "stdin": "50\n",
+        "expected": {
+          "stdout": "High"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "48 hours is High",
+        "stdin": "48\n",
+        "expected": {
+          "stdout": "High"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "24 hours is Medium",
+        "stdin": "24\n",
+        "expected": {
+          "stdout": "Medium"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "3 hours is Low",
+        "stdin": "3\n",
+        "expected": {
+          "stdout": "Low"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-clean-answer",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Understand yes",
+    "prompt": "A student answers whether the room is ready. Print `Ready` when the answer is `yes`, with any spaces around it and any capital letters. Print `Not ready` for every other answer.",
+    "hints": [
+      "Two instructions from the lesson clean the text.",
+      "`strip()` removes spaces, and `lower()` makes the letters small.",
+      "Store the cleaned text again: `answer = answer.strip()…`"
+    ],
+    "explanation": "The cleaned text has one single form, so one comparison is enough. A common mistake is to call `answer.strip()` without storing the result. The old string does not change.",
+    "language": "python",
+    "starter_code": "answer = input()\n# Clean the answer, then decide.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "yes",
+        "stdin": "yes\n",
+        "expected": {
+          "stdout": "Ready"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "YES with spaces",
+        "stdin": "  YES \n",
+        "expected": {
+          "stdout": "Ready"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "no",
+        "stdin": "no\n",
+        "expected": {
+          "stdout": "Not ready"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "An empty answer",
+        "stdin": "\n",
+        "expected": {
+          "stdout": "Not ready"
+        },
+        "compare": "trimmed",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "id": "d2-step-priority",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 2: Give the ticket a priority",
+    "prompt": "Now ClientDesk helps with the decision. In `app.py`, do these three things after your two `print` lines:\n\n1. Read the waiting hours with `hours = int(input())`.\n2. Decide the priority with Meera's rule: `High` from 48, `Medium` from 24, otherwise `Low`.\n3. Print a third line, such as `Priority: Medium`.\n\nType a number in the input box, run the program, and see the priority change.",
+    "hints": [
+      "Keep the first two lines of output as they are.",
+      "Test the largest limit first.",
+      "Each branch stores one word, for example `priority = \"High\"`."
+    ],
+    "explanation": "Every branch gives a value to `priority`, so the last line works in every case. If one branch forgets it, Python stops with a NameError. One `print` at the end is easier to change than three.",
+    "learn": "Store the decision in a variable inside each branch, and print it once at the end.",
+    "project": "clientdesk",
+    "step": 2,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "72 hours give High",
+        "stdin": "72\n",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Tap is leaking (Lotus)\nPriority: High"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "48 hours give High",
+        "stdin": "48\n",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Tap is leaking (Lotus)\nPriority: High"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "24 hours give Medium",
+        "stdin": "24\n",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Tap is leaking (Lotus)\nPriority: Medium"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "2 hours give Low",
+        "stdin": "2\n",
+        "expected": {
+          "stdout": "ClientDesk\nTicket 1: Tap is leaking (Lotus)\nPriority: Low"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-fix-or",
+    "type": "debugging",
+    "version": 1,
+    "title": "Everyone gets a plumber",
+    "prompt": "A ticket needs the plumber when the category is `tap` or `drain`. The program sends the plumber for `wifi` too. Repair it.",
+    "hints": [
+      "Read the line as two separate questions. What is the second question?",
+      "A text that is not empty counts as true.",
+      "Write the full comparison on both sides of `or`."
+    ],
+    "explanation": "Python reads `category == \"tap\"` and then only `\"drain\"`. A text that is not empty counts as true, so the whole test is always true. Each side of `or` needs a complete comparison.",
+    "language": "python",
+    "starter_code": "category = input()\nif category == \"tap\" or \"drain\":\n    print(\"Send the plumber\")\nelse:\n    print(\"Ask another team\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "tap needs the plumber",
+        "stdin": "tap\n",
+        "expected": {
+          "stdout": "Send the plumber"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "drain needs the plumber",
+        "stdin": "drain\n",
+        "expected": {
+          "stdout": "Send the plumber"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "wifi needs another team",
+        "stdin": "wifi\n",
+        "expected": {
+          "stdout": "Ask another team"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-room-check",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: check a room number",
+    "prompt": "Students type wrong room numbers. The program reads one line and prints exactly one of these answers:\n\n- `Please type a number.` when the text does not have only digits\n- `This room does not exist.` when the number is below 101 or above 140\n- `Room 112 is saved.` when the number is good (with the real number)\n\nSpaces around the number are allowed.",
+    "hints": [
+      "What happens if you use `int()` before you check the text?",
+      "First clean the text, and then ask `text.isdigit()`.",
+      "After that, one test with `or` can check both limits."
+    ],
+    "explanation": "The program checks in a safe order. It uses `int()` only after it knows that the text has only digits. If you convert first, the program stops with an error for `12a`, and the student sees a crash.",
+    "language": "python",
+    "starter_code": "text = input()\n# Check the text first. Turn it into a number only when it is safe.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "112 is good",
+        "stdin": "112\n",
+        "expected": {
+          "stdout": "Room 112 is saved."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Spaces are allowed",
+        "stdin": " 101 \n",
+        "expected": {
+          "stdout": "Room 101 is saved."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "140 is good",
+        "stdin": "140\n",
+        "expected": {
+          "stdout": "Room 140 is saved."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "141 does not exist",
+        "stdin": "141\n",
+        "expected": {
+          "stdout": "This room does not exist."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t5",
+        "name": "Letters are not a number",
+        "stdin": "12a\n",
+        "expected": {
+          "stdout": "Please type a number."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t6",
+        "name": "An empty line",
+        "stdin": "\n",
+        "expected": {
+          "stdout": "Please type a number."
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t7",
+        "name": "100 does not exist",
+        "stdin": "100\n",
+        "expected": {
+          "stdout": "This room does not exist."
+        },
+        "compare": "trimmed",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "id": "d2-repair-cost",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Mix it: the cost with an extra charge",
+    "prompt": "A plumber costs 250 rupees for each hour. On Sunday, the office pays 200 rupees extra once. The program reads the hours and then the day. Print the cost, such as `Cost: 700`.\n\nThe day can have capital letters, such as `Sunday` or `SUNDAY`.",
+    "hints": [
+      "Work out the normal cost first.",
+      "Then add 200 only on Sunday. You do not need an `else` here."
+    ],
+    "explanation": "The program calculates the normal cost and changes it only in the special case. An `if` without `else` is fine when nothing else must happen. Working in this order avoids writing the formula twice.",
+    "language": "python",
+    "starter_code": "# Read the hours and the day.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "2 hours on Sunday",
+        "stdin": "2\nSunday\n",
+        "expected": {
+          "stdout": "Cost: 700"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "2 hours on Monday",
+        "stdin": "2\nMonday\n",
+        "expected": {
+          "stdout": "Cost: 500"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "SUNDAY in capital letters",
+        "stdin": "1\nSUNDAY\n",
+        "expected": {
+          "stdout": "Cost: 450"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-q-equal",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Compare or store?",
+    "prompt": "A canteen program must check whether the variable `plates` holds 0. Which line is correct?",
+    "hints": [
+      "How many equal signs does a comparison have?",
+      "The variable holds a number."
+    ],
+    "explanation": "`==` compares, and `=` stores. The value is a number, so it must not stand in quotes.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`if plates == \"0\":`",
+        "explanation": "This compares a number with a string, so the answer is always false."
+      },
+      {
+        "id": "b",
+        "text": "`plates == 0:`",
+        "explanation": "The word if is missing."
+      },
+      {
+        "id": "c",
+        "text": "`if plates == 0:`",
+        "explanation": "Two equal signs ask whether the values are equal."
+      },
+      {
+        "id": "d",
+        "text": "`if plates = 0:`",
+        "explanation": "One equal sign stores a value, so Python reports an error here."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d2-q-lunch",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the lunch price",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Is 12 smaller than 12?",
+      "Check both parts of the second test."
+    ],
+    "explanation": "12 is not smaller than 12, so the first test is false. In the second test, both parts are true, so the price is 40.",
+    "language": "python",
+    "code": "age = 12\nmember = True\nprice = 60\nif age < 12:\n    price = 30\nelif member and age < 18:\n    price = 40\nprint(price)\n",
+    "expected_output": "40"
+  },
+  {
+    "id": "d2-q-fill-canteen",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the canteen check",
+    "prompt": "Lunch is served from 12 to 14 o'clock, and both numbers are included. Fill in the gaps.",
+    "hints": [
+      "The hour must pass two tests at the same time.",
+      "Which signs include the limit itself?"
+    ],
+    "explanation": "The hour must be at least 12 and at most 14. With `or`, every hour of the day would pass.",
+    "template": "if hour {{low}} 12 {{both}} hour {{high}} 14:\n    print(\"Lunch is served.\")",
+    "blanks": [
+      {
+        "id": "low",
+        "accepted": [
+          ">="
+        ],
+        "case_sensitive": true,
+        "explanation": "12 itself is included."
+      },
+      {
+        "id": "both",
+        "accepted": [
+          "and"
+        ],
+        "case_sensitive": true,
+        "explanation": "Both tests must be true."
+      },
+      {
+        "id": "high",
+        "accepted": [
+          "<="
+        ],
+        "case_sensitive": true,
+        "explanation": "14 itself is included."
+      }
+    ]
+  },
+  {
+    "id": "d2-q-order-check",
+    "type": "ordering",
+    "version": 1,
+    "title": "Build the check",
+    "prompt": "Put the lines in order. The program checks the text before it converts it.",
+    "hints": [
+      "The text must exist before you can check it.",
+      "The safe calculation stands directly below its test."
+    ],
+    "explanation": "The program reads, checks, and only then converts. The branch `else` handles the wrong input.",
+    "items": [
+      {
+        "id": "i5",
+        "text": "    print(\"Please type a number.\")"
+      },
+      {
+        "id": "i2",
+        "text": "if text.isdigit():"
+      },
+      {
+        "id": "i4",
+        "text": "else:"
+      },
+      {
+        "id": "i1",
+        "text": "text = input().strip()"
+      },
+      {
+        "id": "i3",
+        "text": "    print(int(text) * 40)"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "language": "python"
+  },
+  {
+    "id": "d2-q-fix-plates",
+    "type": "debugging",
+    "version": 1,
+    "title": "No plates left",
+    "prompt": "The canteen should print `Order more` when there are 10 plates or fewer. For 10 plates it prints `Enough`. Repair it.",
+    "hints": [
+      "Test the number 10 by hand.",
+      "Which sign means smaller or equal?"
+    ],
+    "explanation": "The words \"10 or fewer\" include 10, so the sign must be `<=`.",
+    "language": "python",
+    "starter_code": "plates = int(input())\nif plates < 10:\n    print(\"Order more\")\nelse:\n    print(\"Enough\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "10 plates",
+        "stdin": "10\n",
+        "expected": {
+          "stdout": "Order more"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "11 plates",
+        "stdin": "11\n",
+        "expected": {
+          "stdout": "Enough"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "0 plates",
+        "stdin": "0\n",
+        "expected": {
+          "stdout": "Order more"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-q-meal",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Choose the meal",
+    "prompt": "The program reads the hour as a number. It prints `Breakfast` before 11, `Lunch` before 16, and `Dinner` from 16.",
+    "hints": [
+      "You need three branches.",
+      "When the first test is false, you already know that the hour is 11 or later."
+    ],
+    "explanation": "Each branch uses what the earlier tests already know. The second test does not need to ask again whether the hour is at least 11.",
+    "language": "python",
+    "starter_code": "hour = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "8 is breakfast",
+        "stdin": "8\n",
+        "expected": {
+          "stdout": "Breakfast"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "11 is lunch",
+        "stdin": "11\n",
+        "expected": {
+          "stdout": "Lunch"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "15 is lunch",
+        "stdin": "15\n",
+        "expected": {
+          "stdout": "Lunch"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "16 is dinner",
+        "stdin": "16\n",
+        "expected": {
+          "stdout": "Dinner"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d2-q-coupon",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Use a coupon",
+    "prompt": "The program reads the price as a number and then a coupon text. The coupon `SAVE20` takes 20 rupees off, but only when the price is 100 or more. Small letters and spaces are allowed in the coupon. Print the price as a number.",
+    "hints": [
+      "Two things must be true at the same time.",
+      "Clean the coupon with `strip()` and `lower()`, and compare it with small letters."
+    ],
+    "explanation": "The price changes only when both tests are true. Cleaning the coupon first keeps the comparison short.",
+    "language": "python",
+    "starter_code": "# Read the price and the coupon.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "150 with the coupon",
+        "stdin": "150\nSAVE20\n",
+        "expected": {
+          "stdout": "130"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "100 with small letters",
+        "stdin": "100\n save20 \n",
+        "expected": {
+          "stdout": "80"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "90 is too low",
+        "stdin": "90\nSAVE20\n",
+        "expected": {
+          "stdout": "90"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "A wrong coupon",
+        "stdin": "150\nFREE\n",
+        "expected": {
+          "stdout": "150"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  }
+]

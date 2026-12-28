@@ -1,0 +1,135 @@
+{
+  "description": "Write some tickets, save some of them, and then switch the power off.",
+  "alt": "A computer with letters above it for its memory, and a disk with letters beside it. When the power is off, the letters of the memory are gone.",
+  "height": 250,
+  "guess": {
+    "question": "You have 6 tickets, and you saved 2 of them. The power fails. How many are left?",
+    "after": "Save all six tickets, and switch the power off again.",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "2",
+        "correct": true
+      },
+      {
+        "text": "0"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "saved",
+      "label": "Tickets saved to the file",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "value": 2,
+      "whole": true
+    },
+    {
+      "id": "power",
+      "label": "Power (0 = off, 1 = on)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "desktop",
+      "x": 130,
+      "y": 230,
+      "h": 100
+    },
+    {
+      "kind": "rect",
+      "x": 82,
+      "y": 134,
+      "w": 96,
+      "h": 60,
+      "fill": "navy",
+      "when": "round(power) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 130,
+      "y": 40,
+      "text": "Memory",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "50 + 55 * (k % 3)",
+      "y": "85 + 34 * floor(k / 3)",
+      "h": 26,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "round(power) == 1",
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "hard_disk",
+      "x": 330,
+      "y": 230,
+      "h": 110
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 40,
+      "text": "File on the disk",
+      "size": 20
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "470 + 55 * (k % 3)",
+      "y": "150 + 40 * floor(k / 3)",
+      "h": 28,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "when": "k < saved",
+      "fill": "teal"
+    },
+    {
+      "kind": "line",
+      "x1": 200,
+      "y1": 170,
+      "x2": 270,
+      "y2": 170,
+      "stroke": "grey",
+      "width": 5
+    }
+  ],
+  "messages": [
+    {
+      "when": "and(power == 0, saved == 0)",
+      "text": "Everything is lost, because nothing was saved.",
+      "tone": "danger"
+    },
+    {
+      "when": "power == 0",
+      "text": "The memory is empty. Only the file survived.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The memory is fast, but it forgets everything without power."
+    }
+  ]
+}

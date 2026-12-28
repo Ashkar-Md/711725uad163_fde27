@@ -1,0 +1,103 @@
+{
+  "description": "Move the slider. How many tickets are still waiting after five days?",
+  "alt": "A desk with a person and a pile of letters. The pile grows when more tickets arrive than the office can finish.",
+  "height": 280,
+  "scene": "room",
+  "guess": {
+    "question": "10 tickets arrive each day, and the office finishes 8. How many wait after 5 days?",
+    "after": "Move the slider to find the day when the pile stays empty.",
+    "options": [
+      {
+        "text": "2 tickets"
+      },
+      {
+        "text": "10 tickets",
+        "correct": true
+      },
+      {
+        "text": "50 tickets"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "new",
+      "label": "New tickets each day",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "value": 10,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "waiting",
+      "formula": "max(0, new - 8) * 5"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "person",
+      "x": 80,
+      "y": 240,
+      "h": 130
+    },
+    {
+      "kind": "object",
+      "name": "desktop",
+      "x": 175,
+      "y": 240,
+      "h": 80
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": "250 + 48 * (k % 8)",
+      "y": "235 - 34 * floor(k / 8)",
+      "h": 28,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 40
+        }
+      ],
+      "when": "k < waiting",
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 420,
+      "y": 24,
+      "text": "{waiting} tickets are waiting",
+      "size": 20
+    }
+  ],
+  "outputs": [
+    {
+      "id": "left",
+      "label": "Waiting after 5 days",
+      "formula": "waiting",
+      "decimals": 0,
+      "unit": "tickets"
+    }
+  ],
+  "messages": [
+    {
+      "when": "waiting == 0",
+      "text": "The office finishes every ticket on the same day.",
+      "tone": "success"
+    },
+    {
+      "when": "waiting > 20",
+      "text": "The pile is now too large. Students stop trusting the office.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "A few tickets are left every day, and they add up.",
+      "tone": "warning"
+    }
+  ]
+}

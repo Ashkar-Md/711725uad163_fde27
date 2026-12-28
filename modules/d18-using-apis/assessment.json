@@ -1,0 +1,46 @@
+{
+  "id": "d18-checkpoint",
+  "title": "Day 18 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d18-q-timeout-pay",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d18-q-predict-seen",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d18-q-api-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d18-q-order-hook",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d18-q-fix-forever",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d18-q-rate",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d18-q-safe-read",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "description": "The same mistake, two answers.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Not helpful",
+      "tone": "danger",
+      "language": "json",
+      "code": "{\"error\": \"invalid\"}",
+      "note": "The other developer must guess, and then calls you."
+    },
+    {
+      "id": "v2",
+      "label": "Helpful",
+      "tone": "success",
+      "language": "json",
+      "code": "{\n  \"error\": \"hours must be a whole number, 0 or more\",\n  \"field\": \"hours\"\n}",
+      "note": "The developer repairs it in one minute, without your help."
+    }
+  ]
+}

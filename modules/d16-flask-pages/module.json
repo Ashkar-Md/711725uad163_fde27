@@ -1,0 +1,91 @@
+{
+  "id": "d16-flask-pages",
+  "title": "Day 16: Pages and forms with Flask",
+  "description": "Turn ClientDesk into a website: routes, templates, forms and helpful error messages.",
+  "order": 16,
+  "estimated_minutes": 210,
+  "xp_reward": 175,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Connect addresses and functions with routes",
+    "Build pages from templates",
+    "Read a form and check every value",
+    "Send the user on after a successful form"
+  ],
+  "skills": [
+    "web",
+    "integration",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d15-how-the-web-works"
+  ],
+  "levels": [
+    {
+      "activity": "d16-why-check-again",
+      "primary_skill": "web",
+      "practice_rating": 1025,
+      "story": {
+        "title": "ClientDesk goes online",
+        "scenario": "It is time. Meera should open an address and see all open tickets. Students should write new tickets with a form.",
+        "context": "Many internal tools of real companies are small Flask programs like this one.",
+        "task": "Build the first pages of the website."
+      }
+    },
+    {
+      "activity": "d16-predict-routes",
+      "primary_skill": "web",
+      "practice_rating": 1125
+    },
+    {
+      "activity": "d16-hostel-route",
+      "primary_skill": "web",
+      "practice_rating": 1225
+    },
+    {
+      "activity": "d16-fill-form-code",
+      "primary_skill": "web",
+      "practice_rating": 1225
+    },
+    {
+      "activity": "d16-fix-unsafe-page",
+      "primary_skill": "debugging",
+      "practice_rating": 1325
+    },
+    {
+      "activity": "d16-fix-template",
+      "primary_skill": "debugging",
+      "practice_rating": 1425
+    },
+    {
+      "activity": "d16-step-website",
+      "primary_skill": "integration",
+      "practice_rating": 1475,
+      "learn": "learn/01-step-website.md"
+    },
+    {
+      "activity": "d16-filter-page",
+      "primary_skill": "web",
+      "practice_rating": 1525
+    },
+    {
+      "activity": "d16-run-locally",
+      "primary_skill": "integration",
+      "practice_rating": 1725
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d16-hostel-route",
+      "d16-fix-unsafe-page",
+      "d16-fix-template",
+      "d16-step-website",
+      "d16-filter-page",
+      "d16-run-locally"
+    ]
+  }
+}

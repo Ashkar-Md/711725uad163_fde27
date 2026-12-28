@@ -1,0 +1,46 @@
+{
+  "id": "d26-checkpoint",
+  "title": "Day 26 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d26-q-scope-wish",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d26-q-client-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d26-q-predict-range",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d26-q-order-project",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d26-q-status",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d26-q-scope-clinic",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d26-q-bad-handover",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "description": "Choose how you send the program.",
+  "alt": "Your laptop on the left and the server on the right. Without a container, the server has a cross for each missing part. With a container, everything arrives in one box.",
+  "height": 245,
+  "guess": {
+    "question": "You copy only the file app.py to a new server. What is missing there?",
+    "after": "Switch to the container, and look at the server again.",
+    "options": [
+      {
+        "text": "Nothing, because Python code runs everywhere"
+      },
+      {
+        "text": "The right Python, the packages and the settings",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "box",
+      "label": "0 = only the code, 1 = container",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "laptop",
+      "x": 110,
+      "y": 200,
+      "h": 130
+    },
+    {
+      "kind": "text",
+      "x": 110,
+      "y": 225,
+      "text": "your computer",
+      "size": 16
+    },
+    {
+      "kind": "object",
+      "name": "server",
+      "x": 530,
+      "y": 200,
+      "h": 150
+    },
+    {
+      "kind": "text",
+      "x": 530,
+      "y": 225,
+      "text": "the server",
+      "size": 16
+    },
+    {
+      "kind": "object",
+      "name": "file",
+      "x": 310,
+      "y": 190,
+      "h": 70,
+      "when": "round(box) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "container",
+      "x": 320,
+      "y": 170,
+      "h": 62,
+      "when": "round(box) == 1",
+      "fill": "blue"
+    },
+    {
+      "kind": "text",
+      "x": 310,
+      "y": 45,
+      "text": "Python 3.12",
+      "size": 18,
+      "when": "round(box) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 310,
+      "y": 70,
+      "text": "Flask, code",
+      "size": 18,
+      "when": "round(box) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 530,
+      "y": 25,
+      "text": "Python? Flask?",
+      "size": 20,
+      "when": "round(box) == 0",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 530,
+      "y": 25,
+      "text": "It runs.",
+      "size": 20,
+      "when": "round(box) == 1",
+      "fill": "green"
+    }
+  ],
+  "messages": [
+    {
+      "when": "box == 1",
+      "text": "Everything that the program needs travels in one package.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The server has the code, but not the world around it.",
+      "tone": "danger"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "d15-how-the-web-works",
+  "title": "Day 15: How the web works",
+  "description": "Follow a request from the browser to a server and back, and read every part of it.",
+  "order": 15,
+  "estimated_minutes": 210,
+  "xp_reward": 170,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Name the parts of a URL and a request",
+    "Choose the right method and status code",
+    "Look at real requests with browser tools and curl",
+    "Build a tiny web program in plain Python"
+  ],
+  "skills": [
+    "web",
+    "debugging",
+    "tools"
+  ],
+  "prerequisites": [
+    "d14-client-day-two"
+  ],
+  "levels": [
+    {
+      "activity": "d15-which-side",
+      "primary_skill": "web",
+      "practice_rating": 1010,
+      "story": {
+        "title": "Twelve hundred phones",
+        "scenario": "Meera loves ClientDesk. Then the question comes: can the students write their tickets from their own phones?",
+        "context": "When something breaks on the web, the first question is always the same: is it the client or the server?",
+        "task": "Understand how a request travels, before you build the web version."
+      }
+    },
+    {
+      "activity": "d15-parse-url",
+      "primary_skill": "web",
+      "practice_rating": 1110
+    },
+    {
+      "activity": "d15-status-family",
+      "primary_skill": "web",
+      "practice_rating": 1210
+    },
+    {
+      "activity": "d15-fill-request",
+      "primary_skill": "web",
+      "practice_rating": 1210
+    },
+    {
+      "activity": "d15-browser-tools",
+      "primary_skill": "tools",
+      "practice_rating": 1310
+    },
+    {
+      "activity": "d15-fix-path-id",
+      "primary_skill": "debugging",
+      "practice_rating": 1410
+    },
+    {
+      "activity": "d15-step-handle",
+      "primary_skill": "web",
+      "practice_rating": 1460,
+      "learn": "learn/01-step-handle.md"
+    },
+    {
+      "activity": "d15-fix-get-changes",
+      "primary_skill": "web",
+      "practice_rating": 1510
+    },
+    {
+      "activity": "d15-read-log",
+      "primary_skill": "debugging",
+      "practice_rating": 1710
+    },
+    {
+      "activity": "d15-explain-404",
+      "primary_skill": "web",
+      "practice_rating": 1810
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d15-status-family",
+      "d15-browser-tools",
+      "d15-fix-path-id",
+      "d15-step-handle",
+      "d15-fix-get-changes",
+      "d15-read-log",
+      "d15-explain-404"
+    ]
+  }
+}

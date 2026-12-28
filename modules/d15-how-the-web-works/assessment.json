@@ -1,0 +1,46 @@
+{
+  "id": "d15-checkpoint",
+  "title": "Day 15 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d15-q-method",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d15-q-query",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d15-q-codes",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d15-q-order-request",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d15-q-fix-code",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d15-q-build-query",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d15-q-route",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "description": "Move the finger over the traceback. What does each line tell you?",
+  "alt": "A screen with four lines of an error message. A pointer moves from the bottom line to the top line, and a note explains each line.",
+  "height": 265,
+  "guess": {
+    "question": "Which line should you read first?",
+    "after": "Move the pointer up from the last line.",
+    "options": [
+      {
+        "text": "The first line"
+      },
+      {
+        "text": "The last line",
+        "correct": true
+      },
+      {
+        "text": "The longest line"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "row",
+      "label": "Line of the message",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 4,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 20,
+      "w": 580,
+      "h": 190,
+      "fill": "navy",
+      "round": 8
+    },
+    {
+      "kind": "rect",
+      "x": 38,
+      "y": "29 + 44 * (row - 1)",
+      "w": 564,
+      "h": 40,
+      "fill": "blue",
+      "round": 4
+    },
+    {
+      "kind": "text",
+      "x": 215,
+      "y": 50,
+      "text": "Traceback (most recent call last):",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "text",
+      "x": 232,
+      "y": 94,
+      "text": "File \"app.py\", line 12, in show_all",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "text",
+      "x": 232,
+      "y": 138,
+      "text": "File \"app.py\", line 5, in to_hours",
+      "size": 18,
+      "fill": "white"
+    },
+    {
+      "kind": "text",
+      "x": 290,
+      "y": 182,
+      "text": "ValueError: invalid literal for int(): 'n/a'",
+      "size": 18,
+      "fill": "yellow"
+    },
+    {
+      "kind": "object",
+      "name": "hand",
+      "x": 575,
+      "y": "72 + 44 * (row - 1)",
+      "h": 38
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 240,
+      "text": "This line only says that an error list begins.",
+      "size": 18,
+      "when": "round(row) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 240,
+      "text": "Here the program called the function to_hours.",
+      "size": 18,
+      "when": "round(row) == 2"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 240,
+      "text": "Here it stopped: line 5, in to_hours.",
+      "size": 18,
+      "when": "round(row) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 240,
+      "text": "What happened: int() cannot read 'n/a'.",
+      "size": 18,
+      "when": "round(row) == 4"
+    }
+  ],
+  "messages": [
+    {
+      "when": "row == 4",
+      "text": "Start here. The name of the error and the value tell you what went wrong.",
+      "tone": "success"
+    },
+    {
+      "when": "row == 3",
+      "text": "Then look here. This is the line that you open in your editor.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "This line helps when you want to know how the program came there."
+    }
+  ]
+}

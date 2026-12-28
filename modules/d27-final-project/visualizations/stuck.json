@@ -1,0 +1,21 @@
+{
+  "question": "You have searched for a mistake for 40 minutes. What is the best next step?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Go on alone until the evening",
+      "why": "The demo will not wait."
+    },
+    {
+      "id": "o2",
+      "text": "Show a colleague the smallest example, with what you expected and what you got",
+      "why": "Often you find the mistake while you explain it.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "Write everything again from the beginning",
+      "why": "You would probably make the same mistake again."
+    }
+  ]
+}

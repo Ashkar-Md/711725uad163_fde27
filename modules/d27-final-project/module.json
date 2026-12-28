@@ -1,0 +1,97 @@
+{
+  "id": "d27-final-project",
+  "title": "Day 27: The final: a new client in one day",
+  "description": "Meet a new client, find the problem, build a solution, show it live and hand it over.",
+  "order": 27,
+  "estimated_minutes": 300,
+  "xp_reward": 230,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Turn an unclear message into a plan",
+    "Combine data work, a database, an API and AI",
+    "Finish ClientDesk by connecting all its parts",
+    "Show the result live and answer questions"
+  ],
+  "skills": [
+    "client-work",
+    "integration",
+    "data-cleaning",
+    "sql",
+    "ai"
+  ],
+  "prerequisites": [
+    "d26-client-work"
+  ],
+  "levels": [
+    {
+      "activity": "d27-read-the-client",
+      "primary_skill": "client-work",
+      "practice_rating": 1190,
+      "story": {
+        "title": "Fresh Kitchen",
+        "scenario": "40 schools, two lists that nobody compares, and a demo at 5 p.m. This is your last day of the course and your first day as an FDE.",
+        "context": "Real days of an FDE look like this. You begin with an unclear email, and you end with something that works.",
+        "task": "Use everything that you know, choose the right tools, and keep it small."
+      }
+    },
+    {
+      "activity": "d27-clean-orders",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1290
+    },
+    {
+      "activity": "d27-find-differences",
+      "primary_skill": "integration",
+      "practice_rating": 1390
+    },
+    {
+      "activity": "d27-kitchen-report",
+      "primary_skill": "sql",
+      "practice_rating": 1390,
+      "learn": "learn/01-kitchen-report.md"
+    },
+    {
+      "activity": "d27-kitchen-api",
+      "primary_skill": "integration",
+      "practice_rating": 1490
+    },
+    {
+      "activity": "d27-checked-summary",
+      "primary_skill": "ai",
+      "practice_rating": 1590
+    },
+    {
+      "activity": "d27-step-final",
+      "primary_skill": "integration",
+      "practice_rating": 1640,
+      "learn": "learn/02-step-final.md"
+    },
+    {
+      "activity": "d27-build-kitchen",
+      "primary_skill": "integration",
+      "practice_rating": 1690
+    },
+    {
+      "activity": "d27-final-demo",
+      "primary_skill": "client-work",
+      "practice_rating": 1890
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d27-read-the-client",
+      "d27-clean-orders",
+      "d27-find-differences",
+      "d27-kitchen-report",
+      "d27-kitchen-api",
+      "d27-checked-summary",
+      "d27-step-final",
+      "d27-build-kitchen",
+      "d27-final-demo"
+    ]
+  }
+}

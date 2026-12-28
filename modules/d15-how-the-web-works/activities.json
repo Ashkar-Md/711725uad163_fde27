@@ -1,0 +1,710 @@
+[
+  {
+    "id": "d15-which-side",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Where do you look first?",
+    "prompt": "Students report that the page shows the status 500 since this morning. Where do you look first?",
+    "hints": [
+      "What does the first digit say?",
+      "Who can see the error message of the server?"
+    ],
+    "explanation": "5 at the beginning means that the server had a problem. Its log has the traceback, and you know how to read it.",
+    "options": [
+      {
+        "id": "a",
+        "text": "At the password of the students",
+        "explanation": "This would give 401."
+      },
+      {
+        "id": "b",
+        "text": "At the spelling of the address",
+        "explanation": "This would give 404."
+      },
+      {
+        "id": "c",
+        "text": "At the phones of the students",
+        "explanation": "A 5xx code points to the server."
+      },
+      {
+        "id": "d",
+        "text": "In the log of the server",
+        "explanation": "The server broke, and it wrote down why."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d15-parse-url",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Take a URL apart",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The path begins with `/` and ends before the question mark.",
+      "`split` gives an empty text before the first `/`."
+    ],
+    "explanation": "The path is `/items/7`. The page is the string `3`, and after `int` you can add 1. The first part of the split is empty, because the path begins with `/`.",
+    "language": "python",
+    "code": "from urllib.parse import urlsplit, parse_qs\n\nu = urlsplit(\"https://shop.example.com/items/7?sort=price&page=3\")\nprint(u.path)\nprint(int(parse_qs(u.query)[\"page\"][0]) + 1)\nprint(u.path.split(\"/\"))\n",
+    "expected_output": "/items/7\n4\n['', 'items', '7']"
+  },
+  {
+    "id": "d15-status-family",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read the first digit",
+    "prompt": "Write `explain(code)`. It returns:\n\n- `ok` for 200 to 299\n- `go somewhere else` for 300 to 399\n- `check your request` for 400 to 499\n- `the server has a problem` for 500 to 599\n- `unknown` for every other number",
+    "hints": [
+      "`404 // 100` gives 4, because `//` divides without the rest.",
+      "A dictionary with `get` can replace many `if` lines."
+    ],
+    "explanation": "The first digit is enough for a first reaction. A dictionary keeps the rule short, and `get` handles unknown numbers.",
+    "language": "python",
+    "starter_code": "def explain(code):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "explain(200) gives 'ok'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = explain(200)\nassert got == 'ok', \"explain(200) should be 'ok', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "explain(302) gives 'go somewhere else'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = explain(302)\nassert got == 'go somewhere else', \"explain(302) should be 'go somewhere else', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "explain(404) gives 'check your request'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = explain(404)\nassert got == 'check your request', \"explain(404) should be 'check your request', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "explain(500) gives 'the server has a problem'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = explain(500)\nassert got == 'the server has a problem', \"explain(500) should be 'the server has a problem', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "explain(700) gives 'unknown'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = explain(700)\nassert got == 'unknown', \"explain(700) should be 'unknown', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t6",
+        "name": "explain(99) gives 'unknown'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = explain(99)\nassert got == 'unknown', \"explain(99) should be 'unknown', but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d15-fill-request",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the request",
+    "prompt": "A program sends a new ticket as JSON. Fill in the gaps.",
+    "hints": [
+      "The request makes something new.",
+      "The body has curly brackets and quotes. Which format is this?",
+      "The last gap is the key for the title of the ticket."
+    ],
+    "explanation": "The first line has the method and the path. Then come the headers, an empty line, and the body. The server needs the header Content-Type to understand the body.",
+    "template": "{{method}} /tickets HTTP/1.1\nHost: desk.example.com\nContent-Type: application/{{form}}\n\n{\"{{field}}\": \"Tap is leaking\"}",
+    "blanks": [
+      {
+        "id": "method",
+        "accepted": [
+          "POST"
+        ],
+        "case_sensitive": true,
+        "explanation": "POST makes something new."
+      },
+      {
+        "id": "form",
+        "accepted": [
+          "json"
+        ],
+        "case_sensitive": true,
+        "explanation": "The header says how to read the body."
+      },
+      {
+        "id": "field",
+        "accepted": [
+          "title"
+        ],
+        "case_sensitive": true,
+        "explanation": "The body names the value."
+      }
+    ]
+  },
+  {
+    "id": "d15-browser-tools",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Watch your browser",
+    "prompt": "Look at real requests with the tools of your browser and with `curl`.",
+    "hints": [
+      "If the list is empty, load the page again while the tools are open.",
+      "`curl -i` shows the headers, and without `-i` you see only the body."
+    ],
+    "explanation": "The browser hides these messages from you, but they are always there. The Network tab is the first tool when a web page does not work. With `curl` you can repeat one single request without a browser.",
+    "instructions": "1. Open the page `https://example.com` in your browser.\n2. Press F12, and choose the tab **Network**. Load the page again.\n3. Click on the first line. Write down the method, the status code and one header of the response.\n4. Change the address to `https://example.com/nothing-here`. Write down the new status code.\n5. In the terminal, type `curl -i https://example.com`. In PowerShell, type `curl.exe -i https://example.com`.\n6. Find the status code, the headers and the beginning of the body in the output.\n7. Open another page that you like. Count how many requests it needs.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The method, both status codes, one header, the first line of the curl output, and the number of requests."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The first status code is 200 and the method is GET",
+        "points": 1
+      },
+      {
+        "id": "r2",
+        "criterion": "The code of the second address is written down, and it is not 200",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The first line of the curl output is there",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The number of requests of another page is there",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d15-fix-path-id",
+    "type": "debugging",
+    "version": 1,
+    "title": "The wrong ticket",
+    "prompt": "`ticket_id(path)` should return the number from a path such as `/tickets/12`. It should return `None` for `/tickets`, `/tickets/abc` and `/hostels/12`. It crashes or gives wrong answers. Repair it.",
+    "hints": [
+      "What does `\"/tickets/12\".split(\"/\")` give? The first part is empty.",
+      "Check three things: the number of parts, the word and the digits."
+    ],
+    "explanation": "Everything in a URL comes from outside, so it needs the same care as a file. A crash here would give the user a 500, although the mistake is in the address.",
+    "language": "python",
+    "starter_code": "def ticket_id(path):\n    parts = path.split(\"/\")\n    return int(parts[2])\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "ticket_id(\"/tickets/12\") gives 12",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = ticket_id(\"/tickets/12\")\nassert got == 12, 'ticket_id(\"/tickets/12\") should be 12, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "ticket_id(\"/tickets\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = ticket_id(\"/tickets\")\nassert got == None, 'ticket_id(\"/tickets\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "ticket_id(\"/tickets/abc\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = ticket_id(\"/tickets/abc\")\nassert got == None, 'ticket_id(\"/tickets/abc\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "ticket_id(\"/hostels/12\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = ticket_id(\"/hostels/12\")\nassert got == None, 'ticket_id(\"/hostels/12\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "ticket_id(\"/tickets/12/photos\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = ticket_id(\"/tickets/12/photos\")\nassert got == None, 'ticket_id(\"/tickets/12/photos\") should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d15-step-handle",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 15: A web program without a browser",
+    "prompt": "Before you use a framework, build the heart of a server yourself. Complete the new file `web.py`:\n\n`handle(method, path, body, tickets)` returns a pair with the status code and the answer. `tickets` is a list of dictionaries with `id`, `title` and `status`.\n\n1. `GET /tickets` returns 200 and the list of all tickets.\n2. `GET /tickets/2` returns 200 and this ticket. If it does not exist, it returns 404 and `{\"error\": \"not found\"}`.\n3. `POST /tickets` with the body `{\"title\": \"Fan\"}` adds a ticket with the next free ID and the status `open`. It returns 201 and the new ticket. If the title is missing or empty, it returns 400 and `{\"error\": \"title is required\"}`.\n4. Every other path returns 404. A known path with another method returns 405 and `{\"error\": \"method not allowed\"}`.",
+    "hints": [
+      "First decide by the path, and then by the method.",
+      "The next ID is the highest ID plus 1. `max(list, default=0)` also works for an empty list.",
+      "`(body or {}).get(\"title\")` also works when the body is `None`."
+    ],
+    "explanation": "You built the core of every web framework: look at the path and the method, do the work, and answer with a code. A framework adds the network, comfort and safety. Tomorrow you will use one, and you will know what it does inside.",
+    "learn": "A server is a function: a request goes in, and a response comes out.",
+    "project": "clientdesk",
+    "step": 15,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Reading tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from web import handle\ndata = [{\"id\": 1, \"title\": \"Tap\", \"status\": \"open\"}, {\"id\": 5, \"title\": \"Fan\", \"status\": \"done\"}]\nassert handle(\"GET\", \"/tickets\", None, data) == (200, data), \"GET /tickets gave \" + repr(handle(\"GET\", \"/tickets\", None, data))\nassert handle(\"GET\", \"/tickets/5\", None, data) == (200, data[1]), \"GET /tickets/5 gave \" + repr(handle(\"GET\", \"/tickets/5\", None, data))\nassert handle(\"GET\", \"/tickets/9\", None, data) == (404, {\"error\": \"not found\"}), \"GET /tickets/9 gave \" + repr(handle(\"GET\", \"/tickets/9\", None, data))\n"
+      },
+      {
+        "id": "t2",
+        "name": "Adding a ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from web import handle\ndata = [{\"id\": 5, \"title\": \"Fan\", \"status\": \"done\"}]\ngot = handle(\"POST\", \"/tickets\", {\"title\": \"Door\"}, data)\nassert got == (201, {\"id\": 6, \"title\": \"Door\", \"status\": \"open\"}), \"POST /tickets gave \" + repr(got)\nassert len(data) == 2, \"The new ticket should be in the list.\"\nassert handle(\"POST\", \"/tickets\", {\"title\": \"First\"}, [])[1][\"id\"] == 1, \"The first ticket gets the ID 1.\"\nfor bad in [{}, {\"title\": \"  \"}, None]:\n    got = handle(\"POST\", \"/tickets\", bad, data)\n    assert got == (400, {\"error\": \"title is required\"}), \"The body \" + repr(bad) + \" gave \" + repr(got)\nassert len(data) == 2, \"A bad request must not add a ticket.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Wrong paths and methods",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from web import handle\nfor path in [\"/\", \"/hostels\", \"/tickets/abc\"]:\n    assert handle(\"GET\", path, None, [])[0] == 404, \"GET \" + path + \" should give 404.\"\nassert handle(\"DELETE\", \"/tickets\", None, [])[0] == 405, \"DELETE /tickets should give 405.\"\nassert handle(\"POST\", \"/tickets/5\", {}, [])[0] == 405, \"POST /tickets/5 should give 405.\"\n"
+      }
+    ],
+    "files": {
+      "web.py": "def handle(method, path, body, tickets):\n    parts = path.strip(\"/\").split(\"/\")\n    # parts is [\"tickets\"] or [\"tickets\", \"2\"].\n    return 404, {\"error\": \"not found\"}\n"
+    }
+  },
+  {
+    "id": "d15-fix-get-changes",
+    "type": "debugging",
+    "version": 1,
+    "title": "Reading must not change",
+    "prompt": "The server counts the visits of a page, but it also closes the ticket when somebody only looks at it. `GET` must not change the ticket. Closing needs `POST /close`. Repair the function.",
+    "hints": [
+      "Move the line that changes the status.",
+      "Check the method before you change something."
+    ],
+    "explanation": "Browsers load pages in advance, and search engines visit all links. All of them use GET. So a GET request must be harmless, and every change needs POST, PATCH or DELETE.",
+    "language": "python",
+    "starter_code": "def handle(method, path, ticket):\n    if path == \"/ticket\":\n        ticket[\"status\"] = \"done\"\n        return 200, ticket\n    if path == \"/close\":\n        return 200, ticket\n    return 404, None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Looking changes nothing",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "t = {\"status\": \"open\"}\nassert handle(\"GET\", \"/ticket\", t)[0] == 200, \"GET /ticket should give 200.\"\nassert t[\"status\"] == \"open\", \"Looking at the ticket closed it.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "POST closes the ticket",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "t = {\"status\": \"open\"}\nassert handle(\"POST\", \"/close\", t)[0] == 200, \"POST /close should give 200.\"\nassert t[\"status\"] == \"done\", \"The ticket should be done.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "GET /close is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "t = {\"status\": \"open\"}\nassert handle(\"GET\", \"/close\", t)[0] == 405, \"GET /close should give 405.\"\nassert t[\"status\"] == \"open\", \"A refused request must not change the ticket.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d15-read-log",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: read the log of a server",
+    "prompt": "The log of a server has lines such as `GET /tickets 200 35`. The parts are the method, the path, the status code and the time in milliseconds. Write `analyse(lines)`. It returns a dictionary with:\n\n- `errors`: the number of lines with a code from 500\n- `missing`: a sorted list of all paths with the code 404, each only once\n- `slowest`: the path of the slowest request, or `None` without lines\n\nSkip lines that do not have exactly four parts.",
+    "hints": [
+      "`line.split()` gives the four parts.",
+      "A set keeps each missing path only once.",
+      "For the slowest path, remember the longest time so far."
+    ],
+    "explanation": "This small function answers three real questions: does the server break, which links are wrong, and what is slow? All your tools from week 1 work here again.",
+    "language": "python",
+    "starter_code": "def analyse(lines):\n    result = {\"errors\": 0, \"missing\": [], \"slowest\": None}\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A log with errors and missing paths",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "log = [\"GET /tickets 200 35\", \"GET /favicon.ico 404 2\", \"\", \"POST /tickets 500 900\", \"GET /favicon.ico 404 1\", \"GET /a 404 3\"]\ngot = analyse(log)\nassert got == {'errors': 1, 'missing': ['/a', '/favicon.ico'], 'slowest': '/tickets'}, \"analyse(log) should be {'errors': 1, 'missing': ['/a', '/favicon.ico'], 'slowest': '/tickets'}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "analyse([]) gives {'errors': 0, 'missing': [], 'slowest': None}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = analyse([])\nassert got == {'errors': 0, 'missing': [], 'slowest': None}, \"analyse([]) should be {'errors': 0, 'missing': [], 'slowest': None}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "analyse([\"GET /x 503 10\", \"broken line\"]) gives {'errors': 1, 'missing': [], 'slowest': '/x'}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = analyse([\"GET /x 503 10\", \"broken line\"])\nassert got == {'errors': 1, 'missing': [], 'slowest': '/x'}, 'analyse([\"GET /x 503 10\", \"broken line\"]) should be {\\'errors\\': 1, \\'missing\\': [], \\'slowest\\': \\'/x\\'}, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d15-explain-404",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: help over the phone",
+    "prompt": "Meera calls: \"The website is broken!\" You cannot see the screen. Prepare your questions.",
+    "hints": [
+      "Which question tells you whether it is a 4xx or a 5xx problem?",
+      "Does it happen on every page, or only on one page?",
+      "Which family of codes says \"go to another address\"?"
+    ],
+    "explanation": "Good questions make the problem smaller: which page, which message, which person, since when? The link is old, so the server says that this page does not exist. A redirect from the old to the new address repairs it for everybody.",
+    "instructions": "1. Write four questions that you ask, in a good order. Use words that Meera knows.\n2. For each question, say what the possible answers tell you.\n3. The answer is: \"It says 404, but only when I click on the link in the old email.\" Explain in two simple sentences what happened.\n4. Suggest a repair that also helps all other people with this old link.",
+    "deliverable": {
+      "kind": "text",
+      "description": "Four questions with their meaning, the explanation and the repair."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The questions find out what is on the screen, for whom it happens, and since when",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Each question has a purpose",
+        "points": 1
+      },
+      {
+        "id": "r3",
+        "criterion": "The explanation says that the address in the email does not exist any more",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "The repair sends the old address to the new one, with a 3xx code",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "d15-q-method",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Choose the method",
+    "prompt": "An app of a restaurant sends a new order to the server. Which method is right?",
+    "hints": [
+      "Does the order exist before the request?",
+      "One of the options is not a method at all."
+    ],
+    "explanation": "A new order is something new on the server, so the app sends a POST request.",
+    "options": [
+      {
+        "id": "a",
+        "text": "GET",
+        "explanation": "GET only reads, and it must not make anything new."
+      },
+      {
+        "id": "b",
+        "text": "POST",
+        "explanation": "POST makes something new."
+      },
+      {
+        "id": "c",
+        "text": "DELETE",
+        "explanation": "This would remove an order."
+      },
+      {
+        "id": "d",
+        "text": "404",
+        "explanation": "This is a status code, and not a method."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "d15-q-query",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the filter",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The name `type` appears two times.",
+      "The name `page` does not appear."
+    ],
+    "explanation": "`parse_qs` collects all values of a name in a list. The missing page gets the second choice.",
+    "language": "python",
+    "code": "from urllib.parse import urlsplit, parse_qs\n\nq = parse_qs(urlsplit(\"/menu?type=soup&type=salad&max=90\").query)\nprint(q[\"type\"])\nprint(int(q[\"max\"][0]) > 50)\nprint(q.get(\"page\", [\"1\"])[0])\n",
+    "expected_output": "['soup', 'salad']\nTrue\n1"
+  },
+  {
+    "id": "d15-q-codes",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the status codes",
+    "prompt": "What does each code say?",
+    "hints": [
+      "The first digit gives the family.",
+      "Two codes begin with 4."
+    ],
+    "explanation": "2xx is success, 4xx is a mistake in the request, and 5xx is a mistake in the server.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "201"
+      },
+      {
+        "id": "l2",
+        "text": "400"
+      },
+      {
+        "id": "l3",
+        "text": "404"
+      },
+      {
+        "id": "l4",
+        "text": "500"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "The data of the request is wrong."
+      },
+      {
+        "id": "r1",
+        "text": "Something new was made."
+      },
+      {
+        "id": "r4",
+        "text": "The server has a mistake."
+      },
+      {
+        "id": "r3",
+        "text": "This address does not exist."
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d15-q-order-request",
+    "type": "ordering",
+    "version": 1,
+    "title": "The way of a request",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "The browser must find the server first.",
+      "It learns about the pictures only from the page."
+    ],
+    "explanation": "The pictures come last, because their addresses are in the page.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "The server reads the dishes from the database"
+      },
+      {
+        "id": "i4",
+        "text": "The server sends 200 with the page"
+      },
+      {
+        "id": "i2",
+        "text": "The browser sends GET /menu"
+      },
+      {
+        "id": "i5",
+        "text": "The browser asks for the pictures of the page"
+      },
+      {
+        "id": "i1",
+        "text": "The browser looks up the server for the name"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d15-q-fix-code",
+    "type": "debugging",
+    "version": 1,
+    "title": "The wrong code",
+    "prompt": "`order(menu, dish)` should return 404 when the dish does not exist. It returns 500 now, although the server is fine. For an empty dish, it should return 400. Repair it.",
+    "hints": [
+      "Is it a problem of the server when a dish does not exist?",
+      "Check the empty text first."
+    ],
+    "explanation": "Wrong codes send people in the wrong direction. A 500 wakes up the engineer at night, although a guest only asked for pizza.",
+    "language": "python",
+    "starter_code": "def order(menu, dish):\n    if dish in menu:\n        return 200\n    return 500\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "order([\"Dosa\"], \"Dosa\") gives 200",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = order([\"Dosa\"], \"Dosa\")\nassert got == 200, 'order([\"Dosa\"], \"Dosa\") should be 200, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "order([\"Dosa\"], \"Pizza\") gives 404",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = order([\"Dosa\"], \"Pizza\")\nassert got == 404, 'order([\"Dosa\"], \"Pizza\") should be 404, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "order([\"Dosa\"], \"\") gives 400",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = order([\"Dosa\"], \"\")\nassert got == 400, 'order([\"Dosa\"], \"\") should be 400, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d15-q-build-query",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Build a search address",
+    "prompt": "Write `search_url(base, filters)`. The filters are a dictionary. Values that are `None` or an empty text are left out. Return the base and the query string, such as `/menu?type=soup&max=90`. Without any filter, return only the base.\n\n`urlencode({\"a\": 1, \"b\": 2})` gives `a=1&b=2`.",
+    "hints": [
+      "Make a new dictionary with only the good values.",
+      "Do not join the texts yourself. `urlencode` also handles spaces and special signs."
+    ],
+    "explanation": "The sign `&` in a value would break the address, so `urlencode` writes it in another way. Never build a query string with a simple plus.",
+    "language": "python",
+    "starter_code": "from urllib.parse import urlencode\n\ndef search_url(base, filters):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "search_url(\"/menu\", {\"type\": \"soup\", \"max\": 90}) gives '/menu?type=soup&max=90'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = search_url(\"/menu\", {\"type\": \"soup\", \"max\": 90})\nassert got == '/menu?type=soup&max=90', 'search_url(\"/menu\", {\"type\": \"soup\", \"max\": 90}) should be \\'/menu?type=soup&max=90\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "search_url(\"/menu\", {\"type\": None, \"max\": \"\"}) gives '/menu'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = search_url(\"/menu\", {\"type\": None, \"max\": \"\"})\nassert got == '/menu', 'search_url(\"/menu\", {\"type\": None, \"max\": \"\"}) should be \\'/menu\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "search_url(\"/menu\", {\"q\": \"masala dosa & tea\"}) gives '/menu?q=masala+dosa+%26+tea'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = search_url(\"/menu\", {\"q\": \"masala dosa & tea\"})\nassert got == '/menu?q=masala+dosa+%26+tea', 'search_url(\"/menu\", {\"q\": \"masala dosa & tea\"}) should be \\'/menu?q=masala+dosa+%26+tea\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d15-q-route",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A small router",
+    "prompt": "Write `route(method, path)` for a restaurant. It returns the name of the function that should run:\n\n- `GET /menu` gives `show_menu`\n- `GET /orders/7` gives `show_order`, for any number\n- `POST /orders` gives `add_order`\n- everything else gives `not_found`",
+    "hints": [
+      "Split the path into its parts.",
+      "Test the method together with the parts."
+    ],
+    "explanation": "A router connects addresses and functions. Tomorrow a framework will do this for you with one line.",
+    "language": "python",
+    "starter_code": "def route(method, path):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "route(\"GET\", \"/menu\") gives 'show_menu'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = route(\"GET\", \"/menu\")\nassert got == 'show_menu', 'route(\"GET\", \"/menu\") should be \\'show_menu\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "route(\"GET\", \"/orders/7\") gives 'show_order'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = route(\"GET\", \"/orders/7\")\nassert got == 'show_order', 'route(\"GET\", \"/orders/7\") should be \\'show_order\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "route(\"POST\", \"/orders\") gives 'add_order'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = route(\"POST\", \"/orders\")\nassert got == 'add_order', 'route(\"POST\", \"/orders\") should be \\'add_order\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "route(\"GET\", \"/orders/x\") gives 'not_found'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = route(\"GET\", \"/orders/x\")\nassert got == 'not_found', 'route(\"GET\", \"/orders/x\") should be \\'not_found\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "route(\"POST\", \"/menu\") gives 'not_found'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = route(\"POST\", \"/menu\")\nassert got == 'not_found', 'route(\"POST\", \"/menu\") should be \\'not_found\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

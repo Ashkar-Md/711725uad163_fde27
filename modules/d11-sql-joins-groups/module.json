@@ -1,0 +1,98 @@
+{
+  "id": "d11-sql-joins-groups",
+  "title": "Day 11: Join tables and count groups",
+  "description": "Bring two tables together, and turn many rows into a few useful numbers.",
+  "order": 11,
+  "estimated_minutes": 210,
+  "xp_reward": 150,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Join two tables on a common column",
+    "Keep rows without a partner with LEFT JOIN",
+    "Count and add up groups with GROUP BY",
+    "Find wrong numbers that come from a join"
+  ],
+  "skills": [
+    "sql",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d10-sql-questions"
+  ],
+  "levels": [
+    {
+      "activity": "d11-why-two-tables",
+      "primary_skill": "sql",
+      "practice_rating": 950,
+      "story": {
+        "title": "How many people are affected?",
+        "scenario": "Lily has water problems again. The owner asks: how many beds are affected, and what did the repairs cost?",
+        "context": "Many wrong numbers in business reports come from a join that nobody checked.",
+        "task": "Join the tables and give one correct number."
+      }
+    },
+    {
+      "activity": "d11-predict-left",
+      "primary_skill": "sql",
+      "practice_rating": 1050
+    },
+    {
+      "activity": "d11-first-join",
+      "primary_skill": "sql",
+      "practice_rating": 1150
+    },
+    {
+      "activity": "d11-fill-group",
+      "primary_skill": "sql",
+      "practice_rating": 1150
+    },
+    {
+      "activity": "d11-fix-missing-on",
+      "primary_skill": "debugging",
+      "practice_rating": 1250
+    },
+    {
+      "activity": "d11-affected-beds",
+      "primary_skill": "sql",
+      "practice_rating": 1350,
+      "learn": "learn/01-affected-beds.md"
+    },
+    {
+      "activity": "d11-step-by-hostel",
+      "primary_skill": "sql",
+      "practice_rating": 1400,
+      "learn": "learn/02-step-by-hostel.md"
+    },
+    {
+      "activity": "d11-fix-double-sum",
+      "primary_skill": "debugging",
+      "practice_rating": 1450,
+      "learn": "learn/03-fix-double-sum.md"
+    },
+    {
+      "activity": "d11-lab-cost-report",
+      "primary_skill": "sql",
+      "practice_rating": 1650
+    },
+    {
+      "activity": "d11-lab-no-visit",
+      "primary_skill": "sql",
+      "practice_rating": 1750
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d11-first-join",
+      "d11-fix-missing-on",
+      "d11-affected-beds",
+      "d11-step-by-hostel",
+      "d11-fix-double-sum",
+      "d11-lab-cost-report",
+      "d11-lab-no-visit"
+    ]
+  }
+}

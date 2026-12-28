@@ -1,0 +1,179 @@
+{
+  "description": "Turn the cleaning on. How many hostels does the computer count?",
+  "alt": "Houses with different labels. Without cleaning there are five labels. With cleaning there are only two hostels.",
+  "height": 250,
+  "guess": {
+    "question": "The labels are Lotus, lotus, LOTUS, Lily and lily. How many hostels are there really?",
+    "after": "Move the slider step by step and count the colours of the roofs.",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "2",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "clean",
+      "label": "0 = as typed, 1 = cleaned",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "n",
+      "formula": "if(clean == 1, 2, 5)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "house",
+      "x": "75 + 122 * k",
+      "y": 200,
+      "h": 92,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 3
+        }
+      ],
+      "fill": "red"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 197,
+      "y": 200,
+      "h": 92,
+      "fill": "blue",
+      "when": "round(clean) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 319,
+      "y": 200,
+      "h": 92,
+      "fill": "green",
+      "when": "round(clean) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 441,
+      "y": 200,
+      "h": 92,
+      "fill": "orange"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 563,
+      "y": 200,
+      "h": 92,
+      "fill": "pink",
+      "when": "round(clean) == 0"
+    },
+    {
+      "kind": "object",
+      "name": "house",
+      "x": 563,
+      "y": 200,
+      "h": 92,
+      "fill": "orange",
+      "when": "round(clean) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 75,
+      "y": 225,
+      "text": "Lotus",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 197,
+      "y": 225,
+      "text": "lotus",
+      "size": 18,
+      "when": "round(clean) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 319,
+      "y": 225,
+      "text": "LOTUS",
+      "size": 18,
+      "when": "round(clean) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 197,
+      "y": 225,
+      "text": "Lotus",
+      "size": 18,
+      "when": "round(clean) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 319,
+      "y": 225,
+      "text": "Lotus",
+      "size": 18,
+      "when": "round(clean) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 441,
+      "y": 225,
+      "text": "Lily",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 563,
+      "y": 225,
+      "text": "lily",
+      "size": 18,
+      "when": "round(clean) == 0"
+    },
+    {
+      "kind": "text",
+      "x": 563,
+      "y": 225,
+      "text": "Lily",
+      "size": 18,
+      "when": "round(clean) == 1"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 45,
+      "text": "The computer counts {n} hostels",
+      "size": 26
+    }
+  ],
+  "messages": [
+    {
+      "when": "clean == 1",
+      "text": "Equal names now have equal colours. The count is right.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Each spelling looks like a new hostel, so every count is wrong.",
+      "tone": "danger"
+    }
+  ]
+}

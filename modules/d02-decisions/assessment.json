@@ -1,0 +1,46 @@
+{
+  "id": "d2-checkpoint",
+  "title": "Day 2 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d2-q-equal",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d2-q-lunch",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d2-q-fill-canteen",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d2-q-order-check",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d2-q-fix-plates",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d2-q-meal",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d2-q-coupon",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

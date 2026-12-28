@@ -1,0 +1,135 @@
+{
+  "description": "Choose the two numbers of range. The chosen crates are orange.",
+  "alt": "A shelf with crates that are numbered from 0 to 9. The crates that range gives are orange, and a red wall stands before the stop number.",
+  "height": 230,
+  "guess": {
+    "question": "Which numbers does range(2, 6) give?",
+    "after": "Set both numbers to the same value. What do you get?",
+    "options": [
+      {
+        "text": "2, 3, 4, 5, 6"
+      },
+      {
+        "text": "2, 3, 4, 5",
+        "correct": true
+      },
+      {
+        "text": "3, 4, 5"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "start",
+      "label": "First number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "value": 2,
+      "whole": true
+    },
+    {
+      "id": "stop",
+      "label": "Stop number",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 6,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "count",
+      "formula": "max(0, stop - start)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 25,
+      "y": 190,
+      "w": 590,
+      "h": 12,
+      "fill": "brown"
+    },
+    {
+      "kind": "rect",
+      "x": "32 + 58 * k",
+      "y": 138,
+      "w": 50,
+      "h": 50,
+      "fill": "light",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "stroke": "grey",
+      "width": 1
+    },
+    {
+      "kind": "rect",
+      "x": "32 + 58 * k",
+      "y": 138,
+      "w": 50,
+      "h": 50,
+      "fill": "orange",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "when": "and(k >= start, k < stop)"
+    },
+    {
+      "kind": "text",
+      "x": "57 + 58 * k",
+      "y": 164,
+      "text": "{k}",
+      "size": 22,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": "28 + 58 * stop",
+      "y1": 110,
+      "x2": "28 + 58 * stop",
+      "y2": 205,
+      "stroke": "red",
+      "width": 5
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 40,
+      "text": "range({start}, {stop})",
+      "size": 28
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 80,
+      "text": "{count} numbers",
+      "size": 20
+    }
+  ],
+  "messages": [
+    {
+      "when": "count == 0",
+      "text": "The range is empty, so the loop does not run at all.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The red wall stands before the stop number, so this number is not included."
+    }
+  ]
+}

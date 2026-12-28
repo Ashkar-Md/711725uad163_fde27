@@ -1,0 +1,99 @@
+{
+  "id": "d05-lists-and-git",
+  "title": "Day 5: Many values, and your first commit",
+  "description": "Keep many tickets in lists and dictionaries, and save your work with Git from the terminal.",
+  "order": 5,
+  "estimated_minutes": 230,
+  "xp_reward": 120,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Keep values in a list and go through them",
+    "Describe one thing with a dictionary",
+    "Filter a list of dictionaries",
+    "Move through folders in the terminal and make a Git commit"
+  ],
+  "skills": [
+    "data-shapes",
+    "tools"
+  ],
+  "prerequisites": [
+    "d04-functions"
+  ],
+  "levels": [
+    {
+      "activity": "d5-choose-shape",
+      "primary_skill": "data-shapes",
+      "practice_rating": 860,
+      "story": {
+        "title": "The whole notebook",
+        "scenario": "Meera gives you the complete notebook. It has 30 tickets, and each one has a title, a hostel, a status and the waiting time.",
+        "context": "Almost every system you will build moves lists of things like these.",
+        "task": "Bring all the tickets into one program, and save your work with Git."
+      }
+    },
+    {
+      "activity": "d5-list-steps",
+      "primary_skill": "data-shapes",
+      "practice_rating": 960
+    },
+    {
+      "activity": "d5-longest-wait",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1060
+    },
+    {
+      "activity": "d5-terminal-walk",
+      "primary_skill": "tools",
+      "practice_rating": 1060,
+      "learn": "learn/01-terminal-walk.md"
+    },
+    {
+      "activity": "d5-fix-keyerror",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1160
+    },
+    {
+      "activity": "d5-filter-hostel",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1260
+    },
+    {
+      "activity": "d5-step-list",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1310,
+      "learn": "learn/02-step-list.md"
+    },
+    {
+      "activity": "d5-first-commit",
+      "primary_skill": "tools",
+      "practice_rating": 1360,
+      "learn": "learn/03-first-commit.md"
+    },
+    {
+      "activity": "d5-count-by-status",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1560
+    },
+    {
+      "activity": "d5-fix-shared-list",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1660
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d5-longest-wait",
+      "d5-terminal-walk",
+      "d5-fix-keyerror",
+      "d5-filter-hostel",
+      "d5-step-list",
+      "d5-first-commit",
+      "d5-count-by-status",
+      "d5-fix-shared-list"
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "description": "Two versions run with the same cases.",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "50 cases",
+      "icon": "file",
+      "x": 10,
+      "y": 50
+    },
+    {
+      "id": "a",
+      "label": "Version 1",
+      "icon": "cpu",
+      "x": 40,
+      "y": 22
+    },
+    {
+      "id": "b",
+      "label": "Version 2",
+      "icon": "cpu",
+      "x": 40,
+      "y": 78
+    },
+    {
+      "id": "r",
+      "label": "Result",
+      "icon": "database",
+      "x": 82,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "x",
+      "from": "c",
+      "to": "a"
+    },
+    {
+      "id": "y",
+      "from": "c",
+      "to": "b"
+    },
+    {
+      "id": "p",
+      "from": "a",
+      "to": "r"
+    },
+    {
+      "id": "q",
+      "from": "b",
+      "to": "r"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "A clear win",
+      "steps": [
+        {
+          "caption": "Both versions get the same 50 cases.",
+          "flows": [
+            {
+              "link": "x",
+              "label": "50"
+            },
+            {
+              "link": "y",
+              "label": "50"
+            }
+          ],
+          "focus": [
+            "a",
+            "b"
+          ],
+          "nodes": {
+            "a": {
+              "status": "busy"
+            },
+            "b": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "Version 1 has 40 right, and version 2 has 46.",
+          "flows": [
+            {
+              "link": "p",
+              "label": "40"
+            },
+            {
+              "link": "q",
+              "label": "46",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "r"
+          ],
+          "nodes": {
+            "a": {
+              "status": "ok"
+            },
+            "b": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "No old case became wrong. Version 2 can go to the users.",
+          "focus": [
+            "r"
+          ],
+          "nodes": {
+            "r": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "A hidden regression",
+      "steps": [
+        {
+          "caption": "Both versions get the same 50 cases.",
+          "flows": [
+            {
+              "link": "x",
+              "label": "50"
+            },
+            {
+              "link": "y",
+              "label": "50"
+            }
+          ],
+          "focus": [
+            "a",
+            "b"
+          ],
+          "nodes": {
+            "a": {
+              "status": "busy"
+            },
+            "b": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "Version 1 has 40 right, and version 2 has 43.",
+          "flows": [
+            {
+              "link": "p",
+              "label": "40"
+            },
+            {
+              "link": "q",
+              "label": "43",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "r"
+          ],
+          "nodes": {
+            "a": {
+              "status": "ok"
+            },
+            "b": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "But 5 old cases are wrong now, and all of them are electric. Look closer first.",
+          "focus": [
+            "r"
+          ],
+          "nodes": {
+            "r": {
+              "status": "warning"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

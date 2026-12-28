@@ -1,0 +1,109 @@
+{
+  "description": "Find one ticket number. How many rows must the computer look at?",
+  "alt": "Two rows of bars. The upper one grows with the number of tickets, because a file is read row by row. The lower one stays very short, because an index halves the search each time.",
+  "height": 245,
+  "guess": {
+    "question": "A file has 1000 tickets. At worst, a list looks at 1000 rows. How many steps does a sorted index need?",
+    "after": "Make the table larger. Which bar grows?",
+    "options": [
+      {
+        "text": "1000"
+      },
+      {
+        "text": "500"
+      },
+      {
+        "text": "About 10",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "p",
+      "label": "Size of the table",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "value": 5,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "rows",
+      "formula": "2 ^ round(p)"
+    },
+    {
+      "id": "steps",
+      "formula": "round(p)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "file",
+      "x": 50,
+      "y": 110,
+      "h": 70
+    },
+    {
+      "kind": "text",
+      "x": 260,
+      "y": 40,
+      "text": "Reading row by row: {rows} rows",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 100,
+      "y": 60,
+      "w": "8 + 500 * rows / 1024",
+      "h": 40,
+      "fill": "red",
+      "round": 4
+    },
+    {
+      "kind": "object",
+      "name": "database",
+      "x": 50,
+      "y": 220,
+      "h": 70
+    },
+    {
+      "kind": "text",
+      "x": 270,
+      "y": 155,
+      "text": "Searching with an index: {steps} steps",
+      "size": 18
+    },
+    {
+      "kind": "rect",
+      "x": 100,
+      "y": 175,
+      "w": "8 + 500 * steps / 1024",
+      "h": 40,
+      "fill": "green",
+      "round": 4
+    },
+    {
+      "kind": "object",
+      "name": "magnifier",
+      "x": "130 + 500 * rows / 1024 * pulse",
+      "y": 118,
+      "h": 40,
+      "when": "pulse < 1"
+    }
+  ],
+  "messages": [
+    {
+      "when": "p >= 9",
+      "text": "With an index, the number of steps grows by only 1 when the table doubles.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Each step of the index removes half of the rows."
+    }
+  ]
+}

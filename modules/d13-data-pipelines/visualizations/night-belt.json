@@ -1,0 +1,157 @@
+{
+  "description": "Send ten rows over the belt. Choose how many of them are bad.",
+  "alt": "A conveyor belt with boxes. Good boxes go into a database on the right, and bad boxes go into a crate below with a note.",
+  "height": 272,
+  "guess": {
+    "question": "10 rows come in, and 3 are bad. What should the report of the night say?",
+    "after": "Set the bad rows to 10. Is this still a normal night?",
+    "options": [
+      {
+        "text": "7 rows were loaded"
+      },
+      {
+        "text": "7 rows were loaded, 3 were put aside, and 10 were read",
+        "correct": true
+      },
+      {
+        "text": "The import failed"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "bad",
+      "label": "Bad rows",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 3,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "b",
+      "formula": "round(bad)"
+    },
+    {
+      "id": "good",
+      "formula": "10 - round(bad)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 120,
+      "w": 470,
+      "h": 16,
+      "fill": "dark",
+      "round": 8
+    },
+    {
+      "kind": "circle",
+      "x": "45 + 40 * k",
+      "y": 146,
+      "r": 8,
+      "fill": "grey",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "kind": "object",
+      "name": "box",
+      "x": "50 + 45 * k",
+      "y": 120,
+      "h": 34,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "fill": "sand",
+      "when": "k >= bad"
+    },
+    {
+      "kind": "object",
+      "name": "box",
+      "x": "50 + 45 * k",
+      "y": 120,
+      "h": 34,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "fill": "red",
+      "when": "k < bad"
+    },
+    {
+      "kind": "object",
+      "name": "database",
+      "x": 570,
+      "y": 155,
+      "h": 95
+    },
+    {
+      "kind": "text",
+      "x": 570,
+      "y": 178,
+      "text": "loaded: {good}",
+      "size": 18
+    },
+    {
+      "kind": "line",
+      "x1": 270,
+      "y1": 160,
+      "x2": 270,
+      "y2": 200,
+      "stroke": "red",
+      "width": 4
+    },
+    {
+      "kind": "object",
+      "name": "crate",
+      "x": 270,
+      "y": 262,
+      "h": 56
+    },
+    {
+      "kind": "text",
+      "x": 420,
+      "y": 232,
+      "text": "put aside: {b} with a reason",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 250,
+      "y": 40,
+      "text": "read: 10 = {good} + {b}",
+      "size": 24
+    }
+  ],
+  "messages": [
+    {
+      "when": "round(bad) == 10",
+      "text": "All rows are bad. Perhaps a column got a new name. Stop, and call a person.",
+      "tone": "danger"
+    },
+    {
+      "when": "round(bad) == 0",
+      "text": "Every row is good. Check that the file was not an old copy.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "The numbers add up, and every bad row can be repaired later.",
+      "tone": "success"
+    }
+  ]
+}

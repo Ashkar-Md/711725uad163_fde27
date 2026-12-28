@@ -1,0 +1,92 @@
+{
+  "id": "d24-agents-and-tools",
+  "title": "Day 24: Agents: a model that uses tools",
+  "description": "Let a model choose actions, while your code keeps the limits, the permissions and the last word.",
+  "order": 24,
+  "estimated_minutes": 210,
+  "xp_reward": 215,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Explain the loop of an agent",
+    "Describe tools so that a model can use them well",
+    "Limit steps, permissions and costs",
+    "Ask a person before dangerous actions, and resist foreign instructions"
+  ],
+  "skills": [
+    "ai",
+    "security",
+    "integration"
+  ],
+  "prerequisites": [
+    "d23-search-and-rag"
+  ],
+  "levels": [
+    {
+      "activity": "d24-who-acts",
+      "primary_skill": "ai",
+      "practice_rating": 1145,
+      "story": {
+        "title": "Doubles everywhere",
+        "scenario": "When the Wi-Fi fails, 60 students write the same ticket. Somebody must find the doubles and close them. It is boring work, and every case is a little different.",
+        "context": "Companies want agents today. They pay for engineers who can make them safe.",
+        "task": "Build a small agent with tools, limits and an approval."
+      }
+    },
+    {
+      "activity": "d24-predict-loop",
+      "primary_skill": "ai",
+      "practice_rating": 1245
+    },
+    {
+      "activity": "d24-check-call",
+      "primary_skill": "integration",
+      "practice_rating": 1345
+    },
+    {
+      "activity": "d24-fix-endless-agent",
+      "primary_skill": "ai",
+      "practice_rating": 1345
+    },
+    {
+      "activity": "d24-log-costs",
+      "primary_skill": "integration",
+      "practice_rating": 1445
+    },
+    {
+      "activity": "d24-step-agent",
+      "primary_skill": "security",
+      "practice_rating": 1545,
+      "learn": "learn/01-step-agent.md"
+    },
+    {
+      "activity": "d24-fix-injection-rights",
+      "primary_skill": "security",
+      "practice_rating": 1595
+    },
+    {
+      "activity": "d24-attack-the-agent",
+      "primary_skill": "security",
+      "practice_rating": 1645
+    },
+    {
+      "activity": "d24-design-agent",
+      "primary_skill": "integration",
+      "practice_rating": 1845
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d24-check-call",
+      "d24-fix-endless-agent",
+      "d24-log-costs",
+      "d24-step-agent",
+      "d24-fix-injection-rights",
+      "d24-attack-the-agent",
+      "d24-design-agent"
+    ]
+  }
+}

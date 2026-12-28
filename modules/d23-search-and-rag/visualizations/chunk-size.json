@@ -1,0 +1,46 @@
+{
+  "description": "The rule book has 12,000 words. You send the best 3 chunks with each question.",
+  "inputs": [
+    {
+      "id": "w",
+      "label": "Words in one chunk",
+      "min": 20,
+      "max": 1000,
+      "step": 20,
+      "value": 1000
+    }
+  ],
+  "outputs": [
+    {
+      "id": "n",
+      "label": "Number of chunks",
+      "formula": "ceil(12000 / w)",
+      "decimals": 0,
+      "unit": "chunks"
+    },
+    {
+      "id": "send",
+      "label": "Words sent with each question",
+      "formula": "3 * w",
+      "decimals": 0,
+      "unit": "words"
+    }
+  ],
+  "messages": [
+    {
+      "when": "w < 60",
+      "text": "One rule is cut into several pieces, so the answer may be cut in half.",
+      "tone": "warning"
+    },
+    {
+      "when": "w > 500",
+      "text": "Each question carries much text that has nothing to do with it.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "One chunk holds about one or two rules. This is a good beginning.",
+      "tone": "success"
+    }
+  ]
+}

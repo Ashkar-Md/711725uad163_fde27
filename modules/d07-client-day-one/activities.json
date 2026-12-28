@@ -1,0 +1,640 @@
+[
+  {
+    "id": "d7-first-question",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What do you ask first?",
+    "prompt": "The file has a column `prio` with the values 1, 2, 3 and empty. What is the best question for Meera?",
+    "hints": [
+      "Which guess could make the whole report wrong?",
+      "A good question is exact and friendly."
+    ],
+    "explanation": "A wrong guess here turns the report upside down. An exact question takes one minute. FDEs collect such questions and ask them together.",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Does 1 mean most urgent or least urgent, and what does an empty field mean?\"",
+        "explanation": "The question is exact, and the answer changes your result."
+      },
+      {
+        "id": "b",
+        "text": "\"Can you send me a better file?\"",
+        "explanation": "The client cannot help you if you do not say what is missing."
+      },
+      {
+        "id": "c",
+        "text": "\"Why is your data so bad?\"",
+        "explanation": "This sounds like blame, and it does not help you."
+      },
+      {
+        "id": "d",
+        "text": "No question, because 1 must be the most urgent",
+        "explanation": "If your guess is wrong, every number in the report is wrong."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d7-count-dictionary",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the count",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`get` gives 0 for a new word.",
+      "How many different words are there?"
+    ],
+    "explanation": "The word `water` appears three times, so its value is 3. The dictionary has two keys, so its length is 2.",
+    "language": "python",
+    "code": "counts = {}\nfor word in [\"water\", \"wifi\", \"water\", \"water\"]:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts[\"water\"])\nprint(len(counts))\n",
+    "expected_output": "3\n2"
+  },
+  {
+    "id": "d7-clean-hostel",
+    "type": "code-editor",
+    "version": 1,
+    "title": "One name for each hostel",
+    "prompt": "Write `clean_hostel(text)`. It removes the spaces at both ends and the word `hostel`, in small or capital letters. It returns the name with a large first letter. ` LOTUS hostel ` becomes `Lotus`.",
+    "hints": [
+      "Make all letters small first. Then you have to look for only one spelling.",
+      "After `replace`, there may be new spaces at the ends.",
+      "`title()` makes the first letter large."
+    ],
+    "explanation": "The order of the steps matters. If you replace before `lower()`, the word `HOSTEL` stays in the text. The second `strip()` removes the space that the word leaves behind.",
+    "language": "python",
+    "starter_code": "def clean_hostel(text):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "clean_hostel(\" LOTUS hostel \") gives 'Lotus'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_hostel(\" LOTUS hostel \")\nassert got == 'Lotus', 'clean_hostel(\" LOTUS hostel \") should be \\'Lotus\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "clean_hostel(\"lily\") gives 'Lily'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_hostel(\"lily\")\nassert got == 'Lily', 'clean_hostel(\"lily\") should be \\'Lily\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "clean_hostel(\"Orchid Hostel\") gives 'Orchid'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_hostel(\"Orchid Hostel\")\nassert got == 'Orchid', 'clean_hostel(\"Orchid Hostel\") should be \\'Orchid\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "clean_hostel(\"Hostel Jasmine\") gives 'Jasmine'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_hostel(\"Hostel Jasmine\")\nassert got == 'Jasmine', 'clean_hostel(\"Hostel Jasmine\") should be \\'Jasmine\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d7-question-list",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Write your questions to the client",
+    "prompt": "Read the first rows of the file, and prepare one message to Meera with your questions.",
+    "hints": [
+      "Look at the column `since`. In how many different ways is the time written?",
+      "Rows 1 and 2 look very similar. Are they the same problem?",
+      "A plan sounds like this: \"If I do not hear from you, I will count empty fields as unknown.\""
+    ],
+    "explanation": "Good questions are few and exact. The plan without an answer keeps your work moving, and Meera can still correct you. This way of asking is one of the most useful habits of an FDE.",
+    "instructions": "These are the first rows:\n\n```text\nno,hostel,problem,since,prio,by\n1,Lotus,tap leaking rm 12,3 days,1,Asha\n2,lotus,Tap leaking room 12,,1,Asha\n3,New Lotus,no wifi,20 hrs,3,\n4,Lily,water,yesterday,,Ravi\n5,LILY HOSTEL,same as above,2,2,Ravi\n```\n\n1. Find at least five things that are unclear or inconsistent.\n2. Decide which ones you can solve alone, and which ones only Meera can answer.\n3. Write one friendly message to Meera with at most four questions.\n4. For each question, say what you will do if you get no answer before tomorrow.",
+    "deliverable": {
+      "kind": "text",
+      "description": "A list of the problems that you found, and the message to Meera."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "At least five real problems of the data are named",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The message has at most four exact questions",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "Each question has a plan for the case without an answer",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The message is friendly and has no technical words",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d7-fix-doubles",
+    "type": "debugging",
+    "version": 1,
+    "title": "Doubles are still there",
+    "prompt": "`unique(tickets)` should keep only the first ticket for each room and title. It still keeps ` tap` and `Tap` of the same room. Repair it.",
+    "hints": [
+      "Which values does the set compare?",
+      "Clean the title only for the comparison."
+    ],
+    "explanation": "The set compares exact texts. The cleaned key makes both spellings equal, and the ticket itself stays unchanged. Two values in round brackets are called a tuple, and a tuple can be a key.",
+    "language": "python",
+    "starter_code": "def unique(tickets):\n    seen = set()\n    result = []\n    for t in tickets:\n        key = (t[\"room\"], t[\"title\"])\n        if key not in seen:\n            seen.add(key)\n            result.append(t)\n    return result\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two spellings of one ticket count once",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"room\": 12, \"title\": \"Tap\"}, {\"room\": 12, \"title\": \" tap\"}, {\"room\": 7, \"title\": \"Tap\"}]\ngot = len(unique(data))\nassert got == 2, 'len(unique(data)) should be 2, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The first ticket stays as it was",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = [{\"room\": 12, \"title\": \"Tap\"}, {\"room\": 12, \"title\": \"TAP\"}]\ngot = unique(data)[0]\nassert got == {'room': 12, 'title': 'Tap'}, \"unique(data)[0] should be {'room': 12, 'title': 'Tap'}, but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d7-parse-since",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Turn words into hours",
+    "prompt": "The waiting time is written in different ways. Write `to_hours(text)`:\n\n- `20 hrs` and `20 hours` give 20.\n- `3 days` and `1 day` give the days times 24.\n- Every other text gives `None`.\n\nCapital letters and spaces at the ends are allowed.",
+    "hints": [
+      "`split()` cuts the text at its spaces. First check that there are exactly two parts.",
+      "Then check that the first part has only digits.",
+      "Use `in` with a list of the allowed words."
+    ],
+    "explanation": "The function accepts what it understands and answers `None` for everything else. It does not guess. The word `yesterday` could mean 10 or 40 hours, so only the client can say what to do.",
+    "language": "python",
+    "starter_code": "def to_hours(text):\n    parts = text.strip().lower().split()\n    # parts is a list, such as [\"3\", \"days\"].\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "to_hours(\"20 hrs\") gives 20",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"20 hrs\")\nassert got == 20, 'to_hours(\"20 hrs\") should be 20, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "to_hours(\"3 days\") gives 72",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"3 days\")\nassert got == 72, 'to_hours(\"3 days\") should be 72, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "to_hours(\"1 day\") gives 24",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"1 day\")\nassert got == 24, 'to_hours(\"1 day\") should be 24, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "to_hours(\" 5 HOURS \") gives 5",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\" 5 HOURS \")\nassert got == 5, 'to_hours(\" 5 HOURS \") should be 5, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "to_hours(\"yesterday\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"yesterday\")\nassert got == None, 'to_hours(\"yesterday\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t6",
+        "name": "to_hours(\"\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"\")\nassert got == None, 'to_hours(\"\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t7",
+        "name": "to_hours(\"3 weeks\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = to_hours(\"3 weeks\")\nassert got == None, 'to_hours(\"3 weeks\") should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d7-step-report",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 7: A report for the owner",
+    "prompt": "ClientDesk learns to report. Write two functions in the new file `report.py`:\n\n1. `count_by(tickets, key)` returns a dictionary. It counts how often each value of `key` appears. With the key `hostel`, the result can be `{\"Lotus\": 2, \"Lily\": 1}`.\n2. `build_report(tickets)` returns one text with several lines. The first line is `Tickets: 3`. After that, there is one line for each hostel, such as `Lotus: 2`, and the largest number comes first.\n\nAt the end of `app.py`, import `build_report` and print the report of all tickets in the file.",
+    "hints": [
+      "`count_by` is the counting pattern, but the key comes from outside: `ticket[key]`.",
+      "Sort `counts.items()` with a small function that returns the second part of the pair.",
+      "Append each line to `lines`. The last line of the function joins them."
+    ],
+    "explanation": "`count_by` works for hostels, for states and for every other column, because the key is a parameter. The report returns a text, so you can print it, save it or send it by email.",
+    "learn": "`\"\\n\".join(lines)` makes one text from a list of lines.",
+    "project": "clientdesk",
+    "step": 7,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "count_by works with any key",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from report import count_by\ndata = [{\"hostel\": \"Lily\", \"status\": \"open\"}, {\"hostel\": \"Lotus\", \"status\": \"open\"}, {\"hostel\": \"Lotus\", \"status\": \"done\"}]\nassert count_by(data, \"hostel\") == {\"Lily\": 1, \"Lotus\": 2}, \"count_by with hostel gave \" + repr(count_by(data, \"hostel\"))\nassert count_by(data, \"status\") == {\"open\": 2, \"done\": 1}, \"count_by with status gave \" + repr(count_by(data, \"status\"))\n"
+      },
+      {
+        "id": "t2",
+        "name": "The report has the largest number first",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from report import build_report\ndata = [{\"hostel\": \"Lily\"}, {\"hostel\": \"Lotus\"}, {\"hostel\": \"Lotus\"}]\ngot = build_report(data)\nassert got == \"Tickets: 3\\nLotus: 2\\nLily: 1\", \"The report was \" + repr(got)\nassert build_report([]) == \"Tickets: 0\", \"Without tickets, the report has only one line.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "app.py imports the report",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert \"build_report\" in globals(), \"Import build_report from report in app.py.\"\n"
+      }
+    ],
+    "files": {
+      "report.py": "def count_by(tickets, key):\n    counts = {}\n    return counts\n\n\ndef build_report(tickets):\n    lines = [f\"Tickets: {len(tickets)}\"]\n    # Add one line for each hostel, with the largest number first.\n    return \"\\n\".join(lines)\n"
+    }
+  },
+  {
+    "id": "d7-fix-average",
+    "type": "debugging",
+    "version": 1,
+    "title": "The average is too low",
+    "prompt": "`average_hours(tickets)` should ignore tickets where the hours are `None`. The result is too low, because these tickets still count. Repair it. Without any known hours, it returns 0.",
+    "hints": [
+      "By which number does the function divide?",
+      "Count only the tickets with known hours."
+    ],
+    "explanation": "The sum had two values, but the function divided by three. Unknown is not the same as zero. This mistake is very common in business reports, and it is hard to see.",
+    "language": "python",
+    "starter_code": "def average_hours(tickets):\n    total = 0\n    for t in tickets:\n        if t[\"hours\"] is not None:\n            total += t[\"hours\"]\n    return total / len(tickets)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "average_hours([{\"hours\": 10}, {\"hours\": None}, {\"hours\": 20}]) gives 15.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = average_hours([{\"hours\": 10}, {\"hours\": None}, {\"hours\": 20}])\nassert got == 15.0, 'average_hours([{\"hours\": 10}, {\"hours\": None}, {\"hours\": 20}]) should be 15.0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "average_hours([{\"hours\": None}]) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = average_hours([{\"hours\": None}])\nassert got == 0, 'average_hours([{\"hours\": None}]) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "average_hours([{\"hours\": 8}]) gives 8.0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = average_hours([{\"hours\": 8}])\nassert got == 8.0, 'average_hours([{\"hours\": 8}]) should be 8.0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d7-full-clean",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: clean the whole file",
+    "prompt": "Write `clean_file(rows)`. Each row has the strings `hostel`, `title` and `since`. The functions `clean_hostel` and `to_hours` are ready. Return a dictionary:\n\n- `tickets`: a list of clean tickets with the keys `hostel`, `title` (without spaces at the ends) and `hours`. Rows without a title are left out. Of tickets with the same hostel and the same title, only the first one stays. Capital letters make no difference for the title.\n- `left_out`: the number of rows that are not in the list.",
+    "hints": [
+      "Clean the hostel and the title first, and then build the key.",
+      "Use `continue` for rows that you leave out.",
+      "The number of missing rows is the length of the input minus the length of the result."
+    ],
+    "explanation": "The function follows a fixed order: clean, check, compare, keep. It also says how many rows are missing, so the report can be honest. The ready functions keep this function short.",
+    "language": "python",
+    "starter_code": "def clean_hostel(text):\n    return text.strip().lower().replace(\"hostel\", \"\").strip().title()\n\ndef to_hours(text):\n    parts = text.strip().lower().split()\n    if len(parts) == 2 and parts[0].isdigit():\n        return int(parts[0]) * (24 if parts[1].startswith(\"day\") else 1)\n    return None\n\ndef clean_file(rows):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Four messy rows give two clean tickets",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "rows = [{\"hostel\": \"lotus\", \"title\": \"Tap \", \"since\": \"2 days\"}, {\"hostel\": \"LOTUS hostel\", \"title\": \"tap\", \"since\": \"\"}, {\"hostel\": \"Lily\", \"title\": \" \", \"since\": \"5 hrs\"}, {\"hostel\": \"Lily\", \"title\": \"Fan\", \"since\": \"yesterday\"}]\ngot = clean_file(rows)\nassert got == {'tickets': [{'hostel': 'Lotus', 'title': 'Tap', 'hours': 48}, {'hostel': 'Lily', 'title': 'Fan', 'hours': None}], 'left_out': 2}, \"clean_file(rows) should be {'tickets': [{'hostel': 'Lotus', 'title': 'Tap', 'hours': 48}, {'hostel': 'Lily', 'title': 'Fan', 'hours': None}], 'left_out': 2}, but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "clean_file([]) gives {'tickets': [], 'left_out': 0}",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_file([])\nassert got == {'tickets': [], 'left_out': 0}, \"clean_file([]) should be {'tickets': [], 'left_out': 0}, but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d7-owner-report",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Write to the owner",
+    "prompt": "The numbers are ready. Now write the short report for the owner of Sunrise Hostels.",
+    "hints": [
+      "Which single number would surprise the owner most?",
+      "44 of the 61 tickets in Lily are about water. What could this mean?",
+      "A next step has a person, an action and a time."
+    ],
+    "explanation": "A strong report says that Lily has the most tickets, and that almost three of four are about water. It suggests an inspection of the pipes in Lily, and not 44 single repairs. The numbers alone do not say why it happens, so \"the cause may be an old pipe\" is honest, but \"the pipe is broken\" is a guess.",
+    "instructions": "These are your results:\n\n| Hostel | Tickets | Water | Wi-Fi | Other |\n|---|---|---|---|---|\n| Lily | 61 | 44 | 9 | 8 |\n| Lotus | 48 | 15 | 20 | 13 |\n| Orchid | 22 | 5 | 6 | 11 |\n\nThe file had 145 rows. 8 rows were doubles, and 6 rows had no title.\n\n1. Write at most 120 words for the owner, who has no technical knowledge.\n2. Begin with the most important result.\n3. Say how many rows you did not use, and why.\n4. Suggest one next step, and say what it should achieve.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The report with at most 120 words."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The first sentence gives the most important result with a number",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The 14 unused rows and the reasons are mentioned",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "There is one clear next step with its purpose",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "There are no technical words, and the text has at most 120 words",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d7-q-unknown",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What is an unknown value?",
+    "prompt": "A list of pupils has an empty field for the age of one pupil. What should your program store?",
+    "hints": [
+      "Would a pupil with age 0 change your results?",
+      "Which answer is honest?"
+    ],
+    "explanation": "Unknown is not zero. `None` keeps the truth, and the report can say how many values are missing.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The number 0",
+        "explanation": "Then the average age becomes too low."
+      },
+      {
+        "id": "b",
+        "text": "The average age of the others",
+        "explanation": "This invents a value that nobody told you."
+      },
+      {
+        "id": "c",
+        "text": "Nothing, and you delete the pupil without a word",
+        "explanation": "Then a person is missing, and nobody knows it."
+      },
+      {
+        "id": "d",
+        "text": "The value None, and you report it",
+        "explanation": "It says honestly that the age is unknown."
+      }
+    ],
+    "correct_option": "d"
+  },
+  {
+    "id": "d7-q-sorted",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the order",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The function `points` returns the marks.",
+      "`reverse=True` puts the largest first."
+    ],
+    "explanation": "The list is sorted by the marks, and the highest comes first: Ravi, Meena and Asha.",
+    "language": "python",
+    "code": "marks = {\"Asha\": 70, \"Ravi\": 90, \"Meena\": 80}\n\ndef points(item):\n    return item[1]\n\nfor name, m in sorted(marks.items(), key=points, reverse=True):\n    print(name)\n",
+    "expected_output": "Ravi\nMeena\nAsha"
+  },
+  {
+    "id": "d7-q-fill-count",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the counter",
+    "prompt": "The program counts how many pupils each class has. Fill in the gaps.",
+    "hints": [
+      "What do you count, the pupil or the class?",
+      "The second value of `get` is used for a new key."
+    ],
+    "explanation": "The line reads the old number, or 0 for a new class, and adds 1.",
+    "template": "counts = {}\nfor pupil in pupils:\n    c = pupil[\"class\"]\n    counts[{{key}}] = counts.{{safe}}(c, {{start}}) + 1",
+    "blanks": [
+      {
+        "id": "key",
+        "accepted": [
+          "c"
+        ],
+        "case_sensitive": true,
+        "explanation": "The class is the key."
+      },
+      {
+        "id": "safe",
+        "accepted": [
+          "get"
+        ],
+        "case_sensitive": true,
+        "explanation": "`get` does not stop when the key is new."
+      },
+      {
+        "id": "start",
+        "accepted": [
+          "0"
+        ],
+        "case_sensitive": true,
+        "explanation": "A new class starts with 0 pupils."
+      }
+    ]
+  },
+  {
+    "id": "d7-q-order-clean",
+    "type": "ordering",
+    "version": 1,
+    "title": "The order of the work",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "Doubles are easier to find after the spellings are equal.",
+      "The report needs the numbers."
+    ],
+    "explanation": "If you remove doubles before you clean the text, different spellings of the same row survive.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "Bring all spellings into one form"
+      },
+      {
+        "id": "i1",
+        "text": "Look at the first rows of the file"
+      },
+      {
+        "id": "i3",
+        "text": "Remove the doubles"
+      },
+      {
+        "id": "i5",
+        "text": "Write the report"
+      },
+      {
+        "id": "i4",
+        "text": "Count the rows for each class"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d7-q-fix-class",
+    "type": "debugging",
+    "version": 1,
+    "title": "Too many classes",
+    "prompt": "The program should print 2, because there are only two classes. It prints 4. Repair it.",
+    "hints": [
+      "Which texts mean the same class?",
+      "Clean each name before you add it."
+    ],
+    "explanation": "The set removes only exact doubles. After cleaning, three of the texts are equal.",
+    "language": "python",
+    "starter_code": "names = [\"10a\", \"10A\", \" 10a\", \"9B\"]\nclasses = set()\nfor name in names:\n    classes.add(name)\nprint(len(classes))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "There are two classes",
+        "expected": {
+          "stdout": "2"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d7-q-phone",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Clean phone numbers",
+    "prompt": "Write `clean_phone(text)`. It removes all spaces and all signs `-`. If the result has exactly 10 digits, it returns the result. Otherwise it returns `None`.",
+    "hints": [
+      "Use `replace` two times.",
+      "Check the length and the digits."
+    ],
+    "explanation": "Clean first, then check. A phone number stays a string, because you never calculate with it, and a first 0 would get lost.",
+    "language": "python",
+    "starter_code": "def clean_phone(text):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "clean_phone(\"98765 43210\") gives '9876543210'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_phone(\"98765 43210\")\nassert got == '9876543210', 'clean_phone(\"98765 43210\") should be \\'9876543210\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "clean_phone(\"98765-43210 \") gives '9876543210'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_phone(\"98765-43210 \")\nassert got == '9876543210', 'clean_phone(\"98765-43210 \") should be \\'9876543210\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "clean_phone(\"12345\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_phone(\"12345\")\nassert got == None, 'clean_phone(\"12345\") should be None, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "clean_phone(\"98765abcde\") gives None",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = clean_phone(\"98765abcde\")\nassert got == None, 'clean_phone(\"98765abcde\") should be None, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d7-q-explain",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Explain a surprising number",
+    "prompt": "Your report says that class 9B has 45 pupils. The teacher says that there are only 38. Write your answer.",
+    "hints": [
+      "What did you learn today about doubles and spellings?",
+      "The teacher knows the class better than the file does."
+    ],
+    "explanation": "The person who knows the work is often right. Possible reasons are doubles, or pupils who left the school. A good answer thanks the teacher, says what you will check, and when you will come back.",
+    "instructions": "1. Name two possible reasons in the data.\n2. Say how you will check each reason.\n3. Write a friendly answer to the teacher with at most 80 words.",
+    "deliverable": {
+      "kind": "text",
+      "description": "Two reasons with their checks, and the answer to the teacher."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "Two possible reasons are named, such as doubles or old pupils",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Each reason has a check that you can really do",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The answer is friendly, takes the teacher seriously and gives a next step",
+        "points": 1
+      }
+    ]
+  }
+]

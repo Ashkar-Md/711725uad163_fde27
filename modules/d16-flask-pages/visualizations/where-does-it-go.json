@@ -1,0 +1,55 @@
+{
+  "description": "Where does this code belong?",
+  "groups": [
+    {
+      "id": "r",
+      "label": "Python route"
+    },
+    {
+      "id": "t",
+      "label": "Template"
+    },
+    {
+      "id": "d",
+      "label": "db.py"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The heading of the page",
+      "group": "t",
+      "why": "It is a part of the page."
+    },
+    {
+      "id": "i2",
+      "text": "The SQL command for a new ticket",
+      "group": "d",
+      "why": "All SQL stands in one file."
+    },
+    {
+      "id": "i3",
+      "text": "The check that a title is there",
+      "group": "r",
+      "why": "The server checks the form."
+    },
+    {
+      "id": "i4",
+      "text": "A loop that shows each ticket",
+      "group": "t",
+      "why": "It repeats a part of the page."
+    },
+    {
+      "id": "i5",
+      "text": "The decision to answer with 400",
+      "group": "r",
+      "why": "The route chooses the answer."
+    },
+    {
+      "id": "i6",
+      "text": "The order of the rows",
+      "group": "d",
+      "why": "The database sorts them."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "description": "Press Play, or move the walker from door to door.",
+  "alt": "A corridor with six doors. A person walks along them, and a number above counts the open taps that they have found.",
+  "height": 270,
+  "guess": {
+    "question": "The rooms have 2, 0, 3, 1, 0 and 2 open taps. What is the total after room 3?",
+    "after": "Walk to the last door. When does the total stay the same?",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "5",
+        "correct": true
+      },
+      {
+        "text": "8"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "room",
+      "label": "Rooms visited",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "value": 0,
+      "whole": true,
+      "play": 8
+    }
+  ],
+  "values": [
+    {
+      "id": "total",
+      "formula": "if(room > 0, 2, 0) + if(room > 2, 3, 0) + if(room > 3, 1, 0) + if(room > 5, 2, 0)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "door",
+      "x": "100 + 92 * k",
+      "y": 225,
+      "h": 120,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "x": "100 + 92 * k",
+      "y": 90,
+      "text": "{id}",
+      "size": 16,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        }
+      ],
+      "let": [
+        {
+          "id": "id",
+          "formula": "k + 1"
+        }
+      ]
+    },
+    {
+      "kind": "circle",
+      "x": "72 + 92 * k + 19 * j",
+      "y": 245,
+      "r": 7,
+      "fill": "blue",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 6
+        },
+        {
+          "id": "j",
+          "count": 3
+        }
+      ],
+      "when": "and(k < room, j < pick(k, 2, 0, 3, 1, 0, 2))"
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": "30 + 92 * room",
+      "y": 240,
+      "h": 110
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 34,
+      "text": "total = {total}",
+      "size": 28
+    }
+  ],
+  "messages": [
+    {
+      "when": "room == 0",
+      "text": "Before the first room, the total is 0."
+    },
+    {
+      "when": "room == 6",
+      "text": "The walk is over, and the total is 8.",
+      "tone": "success"
+    },
+    {
+      "when": "pick(room - 1, 2, 0, 3, 1, 0, 2) == 0",
+      "text": "This room had no open tap, so the total did not change."
+    },
+    {
+      "when": "1",
+      "text": "The taps of this room were added to the total."
+    }
+  ]
+}

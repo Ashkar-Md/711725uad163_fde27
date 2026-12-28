@@ -1,0 +1,94 @@
+{
+  "description": "Move the day on which you find the mistake. How much work does it make?",
+  "alt": "A person beside a growing pile of crates. The pile stands for the hours of repair work.",
+  "height": 280,
+  "scene": "room",
+  "guess": {
+    "question": "A mistake costs 1 hour on the same day. How much does it cost after 5 days, when bills were already sent?",
+    "after": "Move the slider to day 0. This is where a test finds the mistake.",
+    "options": [
+      {
+        "text": "1 hour"
+      },
+      {
+        "text": "5 hours"
+      },
+      {
+        "text": "Many more, because others used the wrong numbers",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "day",
+      "label": "Days until somebody notices",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "cost",
+      "formula": "1 + round(day ^ 2 * 1.4)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "person",
+      "x": 70,
+      "y": 240,
+      "h": 120
+    },
+    {
+      "kind": "object",
+      "name": "crate",
+      "x": "170 + 42 * (k % 10)",
+      "y": "240 - 40 * floor(k / 10)",
+      "h": 36,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 36
+        }
+      ],
+      "when": "k < cost",
+      "fill": "orange"
+    },
+    {
+      "kind": "text",
+      "x": 330,
+      "y": 40,
+      "text": "{cost} hours of repair",
+      "size": 24
+    },
+    {
+      "kind": "object",
+      "name": "clock",
+      "x": 590,
+      "y": 110,
+      "h": 70
+    }
+  ],
+  "messages": [
+    {
+      "when": "day == 0",
+      "text": "A test found the mistake within one minute. The repair takes one hour.",
+      "tone": "success"
+    },
+    {
+      "when": "day >= 4",
+      "text": "Wrong bills were sent. Now you must repair the code, the data and the trust.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Other people already used the wrong numbers. This is an example, but every team knows the pattern.",
+      "tone": "warning"
+    }
+  ]
+}

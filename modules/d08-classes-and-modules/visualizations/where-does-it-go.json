@@ -1,0 +1,55 @@
+{
+  "description": "Which file should have this code?",
+  "groups": [
+    {
+      "id": "t",
+      "label": "ticket.py"
+    },
+    {
+      "id": "s",
+      "label": "storage.py"
+    },
+    {
+      "id": "a",
+      "label": "app.py"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The rule for a high priority",
+      "group": "t",
+      "why": "It is a rule about tickets."
+    },
+    {
+      "id": "i2",
+      "text": "Opening the CSV file",
+      "group": "s",
+      "why": "This file knows about files."
+    },
+    {
+      "id": "i3",
+      "text": "Printing the list for the user",
+      "group": "a",
+      "why": "app.py talks to people."
+    },
+    {
+      "id": "i4",
+      "text": "Closing a ticket only once",
+      "group": "t",
+      "why": "It protects a ticket."
+    },
+    {
+      "id": "i5",
+      "text": "Writing JSON",
+      "group": "s",
+      "why": "It is about saving."
+    },
+    {
+      "id": "i6",
+      "text": "Reading what the user types",
+      "group": "a",
+      "why": "It is a conversation with a person."
+    }
+  ]
+}

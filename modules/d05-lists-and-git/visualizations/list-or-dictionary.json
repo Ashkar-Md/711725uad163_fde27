@@ -1,0 +1,45 @@
+{
+  "description": "Which one fits better?",
+  "groups": [
+    {
+      "id": "l",
+      "label": "List"
+    },
+    {
+      "id": "d",
+      "label": "Dictionary"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "The names of all hostels",
+      "group": "l",
+      "why": "They are many values of the same kind."
+    },
+    {
+      "id": "i2",
+      "text": "One student with name, room and phone",
+      "group": "d",
+      "why": "Each value has its own meaning."
+    },
+    {
+      "id": "i3",
+      "text": "The waiting hours of 30 tickets",
+      "group": "l",
+      "why": "They are many numbers in order."
+    },
+    {
+      "id": "i4",
+      "text": "One hostel with its address and its number of beds",
+      "group": "d",
+      "why": "Each value needs a name."
+    },
+    {
+      "id": "i5",
+      "text": "The steps of a repair, one after another",
+      "group": "l",
+      "why": "The order matters."
+    }
+  ]
+}

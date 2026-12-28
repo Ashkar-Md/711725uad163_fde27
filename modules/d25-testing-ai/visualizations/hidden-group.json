@@ -1,0 +1,130 @@
+{
+  "description": "100 tickets, and 10 of them are urgent. The model finds only some of the urgent ones.",
+  "alt": "One hundred small dots. Ninety blue ones are normal and all right. Ten are urgent: green when found, and red when missed. The total stays high even when all urgent ones are missed.",
+  "height": 250,
+  "guess": {
+    "question": "The model misses all 10 urgent tickets, and everything else is right. What is the total quality?",
+    "after": "Set the found tickets to 0, and compare both numbers.",
+    "options": [
+      {
+        "text": "0 percent"
+      },
+      {
+        "text": "50 percent"
+      },
+      {
+        "text": "90 percent",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "f",
+      "label": "Urgent tickets found",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 2,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "all",
+      "formula": "90 + round(f)"
+    },
+    {
+      "id": "u",
+      "formula": "10 * round(f)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "circle",
+      "x": "45 + 21 * (k % 18)",
+      "y": "55 + 32 * floor(k / 18)",
+      "r": 8,
+      "fill": "blue",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 90
+        }
+      ]
+    },
+    {
+      "kind": "circle",
+      "x": "468 + 34 * (k % 5)",
+      "y": "75 + 42 * floor(k / 5)",
+      "r": 13,
+      "fill": "green",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "when": "k < f"
+    },
+    {
+      "kind": "circle",
+      "x": "468 + 34 * (k % 5)",
+      "y": "75 + 42 * floor(k / 5)",
+      "r": 13,
+      "fill": "red",
+      "repeat": [
+        {
+          "id": "k",
+          "count": 10
+        }
+      ],
+      "when": "k >= f"
+    },
+    {
+      "kind": "text",
+      "x": 225,
+      "y": 25,
+      "text": "90 normal tickets",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 536,
+      "y": 25,
+      "text": "10 urgent tickets",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 225,
+      "y": 225,
+      "text": "all tickets: {all} % right",
+      "size": 22
+    },
+    {
+      "kind": "text",
+      "x": 536,
+      "y": 225,
+      "text": "found: {u} %",
+      "size": 22
+    }
+  ],
+  "messages": [
+    {
+      "when": "f < 6",
+      "text": "The total looks fine, but people wait in the water.",
+      "tone": "danger"
+    },
+    {
+      "when": "f == 10",
+      "text": "Now both numbers are good.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Some urgent tickets are still missed. Is this good enough for the client?",
+      "tone": "warning"
+    }
+  ]
+}

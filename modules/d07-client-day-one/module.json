@@ -1,0 +1,100 @@
+{
+  "id": "d07-client-day-one",
+  "title": "Day 7: Client day 1: the messy file",
+  "description": "Clean a real, messy ticket file, find what it says, and report it to the client in simple words.",
+  "order": 7,
+  "estimated_minutes": 240,
+  "xp_reward": 130,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Ask the client useful questions about data",
+    "Bring different spellings into one form",
+    "Count with a dictionary and sort the result",
+    "Write a short report that a manager understands"
+  ],
+  "skills": [
+    "data-cleaning",
+    "client-work",
+    "data-shapes"
+  ],
+  "prerequisites": [
+    "d06-files-and-errors"
+  ],
+  "levels": [
+    {
+      "activity": "d7-first-question",
+      "primary_skill": "client-work",
+      "practice_rating": 890,
+      "story": {
+        "title": "Five people, one file",
+        "scenario": "Meera sends the notebook as a file. Five people typed it over one weekend. The meeting with the owner is tomorrow at ten o'clock.",
+        "context": "This is a typical first week for an FDE. The data is worse than promised, and the meeting does not move.",
+        "task": "Clean the file, find the main problem, and write a report that the owner understands."
+      }
+    },
+    {
+      "activity": "d7-count-dictionary",
+      "primary_skill": "data-shapes",
+      "practice_rating": 990
+    },
+    {
+      "activity": "d7-clean-hostel",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1090
+    },
+    {
+      "activity": "d7-question-list",
+      "primary_skill": "client-work",
+      "practice_rating": 1090,
+      "learn": "learn/01-question-list.md"
+    },
+    {
+      "activity": "d7-fix-doubles",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1190,
+      "learn": "learn/02-fix-doubles.md"
+    },
+    {
+      "activity": "d7-parse-since",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1290
+    },
+    {
+      "activity": "d7-step-report",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1340,
+      "learn": "learn/03-step-report.md"
+    },
+    {
+      "activity": "d7-fix-average",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1390
+    },
+    {
+      "activity": "d7-full-clean",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1590
+    },
+    {
+      "activity": "d7-owner-report",
+      "primary_skill": "client-work",
+      "practice_rating": 1690
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d7-clean-hostel",
+      "d7-question-list",
+      "d7-fix-doubles",
+      "d7-parse-since",
+      "d7-step-report",
+      "d7-fix-average",
+      "d7-full-clean",
+      "d7-owner-report"
+    ]
+  }
+}

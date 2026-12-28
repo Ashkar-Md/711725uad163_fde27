@@ -1,0 +1,51 @@
+{
+  "description": "Good or bad design?",
+  "groups": [
+    {
+      "id": "g",
+      "label": "Good"
+    },
+    {
+      "id": "b",
+      "label": "Bad"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "hostel_id in the table tickets",
+      "group": "g",
+      "why": "It points to one place."
+    },
+    {
+      "id": "i2",
+      "text": "Columns worker1, worker2, worker3",
+      "group": "b",
+      "why": "A fourth worker does not fit."
+    },
+    {
+      "id": "i3",
+      "text": "The name of the hostel in every ticket",
+      "group": "b",
+      "why": "A new name means many changes."
+    },
+    {
+      "id": "i4",
+      "text": "CHECK (cost >= 0)",
+      "group": "g",
+      "why": "The database refuses wrong values."
+    },
+    {
+      "id": "i5",
+      "text": "A list such as \"Kumar, Devi\" in one field",
+      "group": "b",
+      "why": "You cannot join or count it well."
+    },
+    {
+      "id": "i6",
+      "text": "A table visits with ticket_id and worker_id",
+      "group": "g",
+      "why": "It is the table in the middle."
+    }
+  ]
+}

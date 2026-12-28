@@ -1,0 +1,21 @@
+{
+  "question": "You are in the folder clientdesk/notes. You type cd .. and press Enter. Where are you now?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "In the folder clientdesk",
+      "why": "Two dots mean one folder up.",
+      "correct": true
+    },
+    {
+      "id": "o2",
+      "text": "In the folder notes",
+      "why": "The command moves you out of this folder."
+    },
+    {
+      "id": "o3",
+      "text": "On the desktop",
+      "why": "It moves only one folder up."
+    }
+  ]
+}

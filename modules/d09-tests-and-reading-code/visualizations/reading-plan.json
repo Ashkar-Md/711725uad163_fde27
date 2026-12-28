@@ -1,0 +1,31 @@
+{
+  "description": "Choose a step to see what you do.",
+  "layout": "flow",
+  "parts": [
+    {
+      "id": "p1",
+      "label": "Run it",
+      "detail": "Start the program with a small example. Look at what goes in and what comes out."
+    },
+    {
+      "id": "p2",
+      "label": "Find the start",
+      "detail": "Search for the lines that begin the work, such as app.py or the last lines of the file."
+    },
+    {
+      "id": "p3",
+      "label": "Follow one value",
+      "detail": "Choose one ticket and follow it from function to function. Ignore the rest."
+    },
+    {
+      "id": "p4",
+      "label": "Write it down",
+      "detail": "Write one sentence for each function. If you cannot, read it again."
+    },
+    {
+      "id": "p5",
+      "label": "Lock it with a test",
+      "detail": "Write a test for what the code does today. Now you can change it safely."
+    }
+  ]
+}

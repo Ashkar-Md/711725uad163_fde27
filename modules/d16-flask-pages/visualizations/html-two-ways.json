@@ -1,0 +1,21 @@
+{
+  "description": "The same list, built in two ways.",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Glued in Python",
+      "tone": "danger",
+      "language": "python",
+      "code": "html = \"<ul>\"\nfor t in tickets:\n    html += \"<li>\" + t[\"title\"] + \"</li>\"\nhtml += \"</ul>\"",
+      "note": "A title with <script> runs in the browser of every visitor."
+    },
+    {
+      "id": "v2",
+      "label": "With a template",
+      "tone": "success",
+      "language": "html",
+      "code": "<ul>\n{% for t in tickets %}\n  <li>{{ t.title }}</li>\n{% endfor %}\n</ul>",
+      "note": "The page looks like a page, and every value is made safe."
+    }
+  ]
+}

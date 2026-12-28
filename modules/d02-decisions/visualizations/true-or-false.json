@@ -1,0 +1,57 @@
+{
+  "description": "Is the answer True or False?",
+  "groups": [
+    {
+      "id": "t",
+      "label": "True"
+    },
+    {
+      "id": "f",
+      "label": "False"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "24 >= 24",
+      "group": "t",
+      "why": "The sign >= includes the equal value."
+    },
+    {
+      "id": "i2",
+      "text": "24 > 24",
+      "group": "f",
+      "why": "24 is not larger than itself."
+    },
+    {
+      "id": "i3",
+      "text": "\"Lotus\" == \"lotus\"",
+      "group": "f",
+      "why": "A capital L and a small l are different."
+    },
+    {
+      "id": "i4",
+      "text": "5 != 6",
+      "group": "t",
+      "why": "The two values are different."
+    },
+    {
+      "id": "i5",
+      "text": "True and False",
+      "group": "f",
+      "why": "The word and needs two true answers."
+    },
+    {
+      "id": "i6",
+      "text": "True or False",
+      "group": "t",
+      "why": "The word or needs only one true answer."
+    },
+    {
+      "id": "i7",
+      "text": "\"7\" == 7",
+      "group": "f",
+      "why": "A string is never equal to an integer."
+    }
+  ]
+}

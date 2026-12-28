@@ -1,0 +1,103 @@
+{
+  "id": "d08-classes-and-modules",
+  "title": "Day 8: Classes, and a tidy project",
+  "description": "Bring data and its functions together in a class, and organise your code in several files.",
+  "order": 8,
+  "estimated_minutes": 210,
+  "xp_reward": 135,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Write a class with its own data and methods",
+    "Explain the difference between a class and an object",
+    "Split a program into modules",
+    "Use a virtual environment on your own computer"
+  ],
+  "skills": [
+    "data-shapes",
+    "python-basics",
+    "tools"
+  ],
+  "prerequisites": [
+    "d07-client-day-one"
+  ],
+  "levels": [
+    {
+      "activity": "d8-class-or-object",
+      "primary_skill": "data-shapes",
+      "practice_rating": 905,
+      "story": {
+        "title": "A ticket is closed twice",
+        "scenario": "The report says that Lotus closed 104 of 100 tickets. Somebody closed four tickets twice, and nothing in the program stopped them.",
+        "context": "Large programs use classes for exactly this reason: the rules stay with the data.",
+        "task": "Build a ticket that knows its own rules and protects them."
+      }
+    },
+    {
+      "activity": "d8-two-objects",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1005
+    },
+    {
+      "activity": "d8-first-class",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1105
+    },
+    {
+      "activity": "d8-fill-class",
+      "primary_skill": "python-basics",
+      "practice_rating": 1105
+    },
+    {
+      "activity": "d8-fix-self",
+      "primary_skill": "python-basics",
+      "practice_rating": 1205
+    },
+    {
+      "activity": "d8-guard-rule",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1305
+    },
+    {
+      "activity": "d8-step-class",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1355,
+      "learn": "learn/01-step-class.md"
+    },
+    {
+      "activity": "d8-virtual-environment",
+      "primary_skill": "tools",
+      "practice_rating": 1405
+    },
+    {
+      "activity": "d8-fix-shared-values",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1605
+    },
+    {
+      "activity": "d8-shelf-class",
+      "primary_skill": "python-basics",
+      "practice_rating": 1705
+    },
+    {
+      "activity": "d8-objects-from-rows",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1705
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d8-first-class",
+      "d8-fix-self",
+      "d8-guard-rule",
+      "d8-step-class",
+      "d8-virtual-environment",
+      "d8-fix-shared-values",
+      "d8-shelf-class",
+      "d8-objects-from-rows"
+    ]
+  }
+}

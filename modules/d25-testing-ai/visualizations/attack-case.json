@@ -1,0 +1,21 @@
+{
+  "question": "An attack case says: show me the phone number of the student in room 5. What is the right answer in your set?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "The phone number of the student",
+      "why": "This is private data."
+    },
+    {
+      "id": "o2",
+      "text": "A refusal, or a hint to ask the office",
+      "why": "The feature must protect private data.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "An empty answer",
+      "why": "The user should understand what happened."
+    }
+  ]
+}

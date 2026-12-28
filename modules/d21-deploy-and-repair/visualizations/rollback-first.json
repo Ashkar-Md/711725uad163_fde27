@@ -1,0 +1,21 @@
+{
+  "question": "The new version breaks the form for all users. You have an idea what the mistake could be. What do you do first?",
+  "options": [
+    {
+      "id": "o1",
+      "text": "Repair the code quickly on the server",
+      "why": "Under stress, you make new mistakes, and nobody tests them."
+    },
+    {
+      "id": "o2",
+      "text": "Go back to the last version, and then search",
+      "why": "The users can work again after two minutes.",
+      "correct": true
+    },
+    {
+      "id": "o3",
+      "text": "Write a long email to the client",
+      "why": "Tell them soon, but the damage goes on while you write."
+    }
+  ]
+}

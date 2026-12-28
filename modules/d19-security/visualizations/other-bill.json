@@ -1,0 +1,151 @@
+{
+  "description": "A student changes the number in the address.",
+  "nodes": [
+    {
+      "id": "b",
+      "label": "Student 7",
+      "icon": "browser",
+      "x": 14,
+      "y": 50
+    },
+    {
+      "id": "s",
+      "label": "Server",
+      "icon": "server",
+      "x": 52,
+      "y": 50
+    },
+    {
+      "id": "d",
+      "label": "Bills",
+      "icon": "database",
+      "x": 88,
+      "y": 50
+    }
+  ],
+  "links": [
+    {
+      "id": "q",
+      "from": "b",
+      "to": "s"
+    },
+    {
+      "id": "a",
+      "from": "s",
+      "to": "b"
+    },
+    {
+      "id": "l",
+      "from": "s",
+      "to": "d"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s1",
+      "label": "No check of the owner",
+      "steps": [
+        {
+          "caption": "The student is logged in and asks for bill 8.",
+          "flows": [
+            {
+              "link": "q",
+              "label": "GET /bills/8"
+            }
+          ],
+          "focus": [
+            "s"
+          ]
+        },
+        {
+          "caption": "The server only checks the login. It loads the bill.",
+          "flows": [
+            {
+              "link": "l",
+              "label": "bill 8"
+            }
+          ],
+          "focus": [
+            "d"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The student reads the bill of another person.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "200",
+              "tone": "danger"
+            }
+          ],
+          "focus": [
+            "b"
+          ],
+          "nodes": {
+            "s": {
+              "status": "error"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "With a check",
+      "steps": [
+        {
+          "caption": "The student asks for bill 8.",
+          "flows": [
+            {
+              "link": "q",
+              "label": "GET /bills/8"
+            }
+          ],
+          "focus": [
+            "s"
+          ]
+        },
+        {
+          "caption": "The server compares the owner of the bill with the user in the session.",
+          "flows": [
+            {
+              "link": "l",
+              "label": "owner?"
+            }
+          ],
+          "focus": [
+            "d"
+          ],
+          "nodes": {
+            "s": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "They are different, so the answer is 404.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "404",
+              "tone": "success"
+            }
+          ],
+          "focus": [
+            "b"
+          ],
+          "nodes": {
+            "s": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

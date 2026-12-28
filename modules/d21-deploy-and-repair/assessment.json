@@ -1,0 +1,46 @@
+{
+  "id": "d21-checkpoint",
+  "title": "Day 21 checkpoint",
+  "description": "These questions use today's ideas in a new situation. Your best result counts, and you may try again.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 45,
+  "shuffle_questions": false,
+  "questions": [
+    {
+      "activity_id": "d21-q-alarm",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d21-q-predict-level",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d21-q-release-words",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d21-q-order-column",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "d21-q-fix-health",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d21-q-spike",
+      "points": 20,
+      "required": false
+    },
+    {
+      "activity_id": "d21-q-shop-incident",
+      "points": 20,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "d26-client-work",
+  "title": "Day 26: The art of working with a client",
+  "description": "Find the real problem, agree on a clear scope, give honest estimates, show your work and hand it over.",
+  "order": 26,
+  "estimated_minutes": 240,
+  "xp_reward": 225,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Ask questions that show the real work",
+    "Write a small and clear scope",
+    "Give estimates with a range and their risks",
+    "Prepare a demo and a handover that work without you"
+  ],
+  "skills": [
+    "client-work",
+    "tools",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d25-testing-ai"
+  ],
+  "levels": [
+    {
+      "activity": "d26-app-wish",
+      "primary_skill": "client-work",
+      "practice_rating": 1175,
+      "story": {
+        "title": "The bus company",
+        "scenario": "Meera recommended you to a friend. City Bus has 60 buses and a lot of trouble in the morning. The manager has one hour for you.",
+        "context": "Good questions decide more projects than good code.",
+        "task": "Find the real problem, agree on a small project, and plan the end from the beginning."
+      }
+    },
+    {
+      "activity": "d26-interview",
+      "primary_skill": "client-work",
+      "practice_rating": 1275
+    },
+    {
+      "activity": "d26-rank-problems",
+      "primary_skill": "client-work",
+      "practice_rating": 1375
+    },
+    {
+      "activity": "d26-write-scope",
+      "primary_skill": "client-work",
+      "practice_rating": 1375
+    },
+    {
+      "activity": "d26-fix-estimate",
+      "primary_skill": "debugging",
+      "practice_rating": 1475
+    },
+    {
+      "activity": "d26-step-handover",
+      "primary_skill": "tools",
+      "practice_rating": 1575,
+      "learn": "learn/01-step-handover.md"
+    },
+    {
+      "activity": "d26-say-no",
+      "primary_skill": "client-work",
+      "practice_rating": 1625
+    },
+    {
+      "activity": "d26-practise-demo",
+      "primary_skill": "client-work",
+      "practice_rating": 1675
+    },
+    {
+      "activity": "d26-mixed-week",
+      "primary_skill": "debugging",
+      "practice_rating": 1875
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d26-interview",
+      "d26-rank-problems",
+      "d26-write-scope",
+      "d26-fix-estimate",
+      "d26-step-handover",
+      "d26-say-no",
+      "d26-practise-demo"
+    ]
+  }
+}

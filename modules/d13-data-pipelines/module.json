@@ -1,0 +1,98 @@
+{
+  "id": "d13-data-pipelines",
+  "title": "Day 13: Pipelines that survive bad data",
+  "description": "Build a data import that checks every row, reports problems, and can run twice without damage.",
+  "order": 13,
+  "estimated_minutes": 210,
+  "xp_reward": 160,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Split an import into clear stages",
+    "Check each row and keep the reason for every problem",
+    "Make a run repeatable without doubles",
+    "Check the totals before you trust the result"
+  ],
+  "skills": [
+    "data-cleaning",
+    "data-shapes",
+    "debugging"
+  ],
+  "prerequisites": [
+    "d12-database-design"
+  ],
+  "levels": [
+    {
+      "activity": "d13-half-file",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 980,
+      "story": {
+        "title": "The file that comes at night",
+        "scenario": "The old ticket system of Sunrise Hostels cannot be switched off this year. Every night it writes a file, and ClientDesk must read it.",
+        "context": "Moving data between old and new systems is one of the most common jobs of an FDE.",
+        "task": "Build an import that nobody has to watch."
+      }
+    },
+    {
+      "activity": "d13-two-values",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1080
+    },
+    {
+      "activity": "d13-read-date",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1180
+    },
+    {
+      "activity": "d13-fill-upsert",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1180
+    },
+    {
+      "activity": "d13-fix-lost-rows",
+      "primary_skill": "debugging",
+      "practice_rating": 1280
+    },
+    {
+      "activity": "d13-ticket-code",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1380,
+      "learn": "learn/01-ticket-code.md"
+    },
+    {
+      "activity": "d13-step-pipeline",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1430,
+      "learn": "learn/02-step-pipeline.md"
+    },
+    {
+      "activity": "d13-fix-silent-column",
+      "primary_skill": "debugging",
+      "practice_rating": 1480
+    },
+    {
+      "activity": "d13-compare-days",
+      "primary_skill": "data-shapes",
+      "practice_rating": 1680
+    },
+    {
+      "activity": "d13-run-the-import",
+      "primary_skill": "data-cleaning",
+      "practice_rating": 1780
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "d13-read-date",
+      "d13-fix-lost-rows",
+      "d13-ticket-code",
+      "d13-step-pipeline",
+      "d13-fix-silent-column",
+      "d13-compare-days",
+      "d13-run-the-import"
+    ]
+  }
+}

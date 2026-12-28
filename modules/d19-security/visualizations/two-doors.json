@@ -1,0 +1,123 @@
+{
+  "description": "Choose who comes. How far does this person get?",
+  "alt": "Two doors one behind the other. The first is for the login, and the second is for the permission. A stranger stops at the first, a student at the second, and the manager passes both.",
+  "height": 245,
+  "guess": {
+    "question": "A student is logged in and wants to close all tickets. Which door stops the student?",
+    "after": "Send all three people, and compare the two codes.",
+    "options": [
+      {
+        "text": "The first door, the login"
+      },
+      {
+        "text": "The second door, the permission",
+        "correct": true
+      },
+      {
+        "text": "No door"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "who",
+      "label": "0 stranger, 1 student, 2 manager",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "door",
+      "x": 220,
+      "y": 200,
+      "h": 140,
+      "fill": "blue"
+    },
+    {
+      "kind": "object",
+      "name": "door",
+      "x": 430,
+      "y": 200,
+      "h": 140,
+      "fill": "green"
+    },
+    {
+      "kind": "text",
+      "x": 220,
+      "y": 225,
+      "text": "Who are you?",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 430,
+      "y": 225,
+      "text": "May you do this?",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": "110 + 195 * who",
+      "y": 200,
+      "h": 110
+    },
+    {
+      "kind": "object",
+      "name": "letter",
+      "x": 598,
+      "y": 200,
+      "h": 50,
+      "fill": "yellow"
+    },
+    {
+      "kind": "text",
+      "x": 110,
+      "y": 60,
+      "text": "401",
+      "size": 30,
+      "when": "round(who) == 0",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 325,
+      "y": 60,
+      "text": "403",
+      "size": 30,
+      "when": "round(who) == 1",
+      "fill": "red"
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 60,
+      "text": "200",
+      "size": 30,
+      "when": "round(who) == 2",
+      "fill": "green"
+    }
+  ],
+  "messages": [
+    {
+      "when": "who == 0",
+      "text": "The server does not know this person, so it says 401.",
+      "tone": "danger"
+    },
+    {
+      "when": "who == 1",
+      "text": "The server knows the student, but closing is only for the staff. It says 403.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "The manager is known and allowed.",
+      "tone": "success"
+    }
+  ]
+}

@@ -1,0 +1,671 @@
+[
+  {
+    "id": "d4-why-function",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why not copy the lines?",
+    "prompt": "The priority rule stands in five programs. Meera changes the limit from 48 to 36 hours. What is the main problem with five copies?",
+    "hints": [
+      "Imagine that you change four of the five programs.",
+      "What would Meera see?"
+    ],
+    "explanation": "A rule should live in one place. When copies disagree, the client stops trusting the numbers. This is one of the most common problems in real companies.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Five copies need too much space on the disk",
+        "explanation": "The lines are tiny, so space is not a problem."
+      },
+      {
+        "id": "b",
+        "text": "Python allows a rule only once",
+        "explanation": "Python does not notice copies at all."
+      },
+      {
+        "id": "c",
+        "text": "You can forget one copy, and then two programs disagree",
+        "explanation": "One function would need only one change."
+      },
+      {
+        "id": "d",
+        "text": "Copied lines run slower than a function",
+        "explanation": "The speed is almost the same."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d4-call-order",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Follow the calls",
+    "prompt": "What does this program print?",
+    "hints": [
+      "Python does not run a function when it reads `def`.",
+      "The function runs at the line `result = double(4)`."
+    ],
+    "explanation": "The program prints `start` first, because `def` only defines the function. The call prints `working` and returns 8, and the last line prints 8.",
+    "language": "python",
+    "code": "def double(n):\n    print(\"working\")\n    return n * 2\n\nprint(\"start\")\nresult = double(4)\nprint(result)\n",
+    "expected_output": "start\nworking\n8"
+  },
+  {
+    "id": "d4-first-function",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Write your first function",
+    "prompt": "Write `repair_cost(hours)`. It returns the hours multiplied by 250.",
+    "hints": [
+      "Replace the word `pass`, which does nothing.",
+      "Use `return`, and not `print`."
+    ],
+    "explanation": "The function returns the result, so the program can use it. With `print`, you would see the number, but the test would receive `None`.",
+    "language": "python",
+    "starter_code": "def repair_cost(hours):\n    # Return the cost here.\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "repair_cost(3) gives 750",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = repair_cost(3)\nassert got == 750, 'repair_cost(3) should be 750, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "repair_cost(0) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = repair_cost(0)\nassert got == 0, 'repair_cost(0) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "repair_cost(10) gives 2500",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = repair_cost(10)\nassert got == 2500, 'repair_cost(10) should be 2500, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-fill-function",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the function",
+    "prompt": "The function gives the free beds in a hostel. Fill in the gaps.",
+    "hints": [
+      "Look at the names that the function uses in its second line.",
+      "The last line calls the function by its name."
+    ],
+    "explanation": "The function needs two parameters, because it uses two names. The call gives 40 to the first one and 31 to the second one. The order matters.",
+    "template": "{{word}} free_beds(beds, {{second}}):\n    {{back}} beds - students\n\nprint({{name}}(40, 31))",
+    "blanks": [
+      {
+        "id": "word",
+        "accepted": [
+          "def"
+        ],
+        "case_sensitive": true,
+        "explanation": "`def` starts a function."
+      },
+      {
+        "id": "second",
+        "accepted": [
+          "students"
+        ],
+        "case_sensitive": true,
+        "explanation": "The function uses the name students."
+      },
+      {
+        "id": "back",
+        "accepted": [
+          "return"
+        ],
+        "case_sensitive": true,
+        "explanation": "`return` gives the result back."
+      },
+      {
+        "id": "name",
+        "accepted": [
+          "free_beds"
+        ],
+        "case_sensitive": true,
+        "explanation": "The call uses the name of the function."
+      }
+    ]
+  },
+  {
+    "id": "d4-fix-none",
+    "type": "debugging",
+    "version": 1,
+    "title": "The total is None",
+    "prompt": "The program should print `Total: 750`. It stops with an error, because the function gives nothing back. Repair the function.",
+    "hints": [
+      "Read the last line of the error. It speaks about `NoneType`.",
+      "Which word gives a value back to the program?"
+    ],
+    "explanation": "`None + None` is not possible, so Python stops. The word `NoneType` in an error often means that a function has no `return`.",
+    "language": "python",
+    "starter_code": "def cost(hours):\n    print(hours * 250)\n\ntotal = cost(1) + cost(2)\nprint(f\"Total: {total}\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints only the total",
+        "expected": {
+          "stdout": "Total: 750"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "cost(4) gives 1000",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = cost(4)\nassert got == 1000, 'cost(4) should be 1000, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-priority-function",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The rule in one place",
+    "prompt": "Write `priority(hours)`. It returns `\"High\"` from 48 hours, `\"Medium\"` from 24 hours, and `\"Low\"` otherwise.",
+    "hints": [
+      "Test the largest limit first.",
+      "Each branch can return its own word.",
+      "`return` ends the function, so the last line needs no `else`."
+    ],
+    "explanation": "`return` leaves the function at once. Therefore Python reaches the last line only when both tests were false. The rule now lives in one place.",
+    "language": "python",
+    "starter_code": "def priority(hours):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "priority(48) gives 'High'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = priority(48)\nassert got == 'High', \"priority(48) should be 'High', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "priority(47) gives 'Medium'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = priority(47)\nassert got == 'Medium', \"priority(47) should be 'Medium', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "priority(24) gives 'Medium'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = priority(24)\nassert got == 'Medium', \"priority(24) should be 'Medium', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "priority(0) gives 'Low'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = priority(0)\nassert got == 'Low', \"priority(0) should be 'Low', but it gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-step-functions",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 4: Build ClientDesk from functions",
+    "prompt": "Replace the content of `app.py` with two functions, and then use them:\n\n1. `priority(hours)` returns `High` from 48 hours, `Medium` from 24 hours, and otherwise `Low`.\n2. `format_ticket(number, title, hours)` returns one line, such as `#1 [Medium] Tap is leaking`. It must call `priority`.\n3. Below the functions, print `ClientDesk`, and then print ticket 1 with the title `Tap is leaking` and 30 hours.\n\nYou will see a clean line with the priority inside.",
+    "hints": [
+      "Write `priority` first, and test it alone.",
+      "Inside `format_ticket`, use an f-string that contains `{priority(hours)}`.",
+      "Both functions return text. Only the lines at the bottom print."
+    ],
+    "explanation": "`format_ticket` does not know the rule, because it asks `priority`. If Meera changes a limit, you change one line. The functions return text, so later the same functions can fill a web page.",
+    "learn": "One function can call another function and use its result.",
+    "project": "clientdesk",
+    "step": 4,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints the heading and one ticket",
+        "expected": {
+          "stdout": "ClientDesk\n#1 [Medium] Tap is leaking"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "priority(48) gives 'High'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = priority(48)\nassert got == 'High', \"priority(48) should be 'High', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "priority(23) gives 'Low'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = priority(23)\nassert got == 'Low', \"priority(23) should be 'Low', but it gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "format_ticket(7, \"No Wi-Fi\", 60) gives '#7 [High] No Wi-Fi'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = format_ticket(7, \"No Wi-Fi\", 60)\nassert got == '#7 [High] No Wi-Fi', 'format_ticket(7, \"No Wi-Fi\", 60) should be \\'#7 [High] No Wi-Fi\\', but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "format_ticket(2, \"Broken chair\", 1) gives '#2 [Low] Broken chair'",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = format_ticket(2, \"Broken chair\", 1)\nassert got == '#2 [Low] Broken chair', 'format_ticket(2, \"Broken chair\", 1) should be \\'#2 [Low] Broken chair\\', but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-fix-early-return",
+    "type": "debugging",
+    "version": 1,
+    "title": "Only the first room counts",
+    "prompt": "`count_free(rooms)` should count the free rooms from room 1 to the last room. A room is free when its number is divisible by 3. It always returns 0 or 1. Repair it.",
+    "hints": [
+      "When does the function end?",
+      "Look at the spaces before `return`.",
+      "`return` must run after the loop, and not inside it."
+    ],
+    "explanation": "`return` ends the whole function, so the loop stopped after the first room. With four spaces less, `return` runs after all the rounds.",
+    "language": "python",
+    "starter_code": "def count_free(rooms):\n    count = 0\n    for room in range(1, rooms + 1):\n        if room % 3 == 0:\n            count += 1\n        return count\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "count_free(10) gives 3",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = count_free(10)\nassert got == 3, 'count_free(10) should be 3, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "count_free(3) gives 1",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = count_free(3)\nassert got == 1, 'count_free(3) should be 1, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "count_free(2) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = count_free(2)\nassert got == 0, 'count_free(2) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-bill-function",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The lab: the repair bill",
+    "prompt": "Write `bill(hours, parts, urgent=False)`. It returns the amount of one repair:\n\n1. Each hour costs 250 rupees.\n2. The price of the parts is added.\n3. An urgent repair costs 300 rupees more.\n4. From 2000 rupees, Sunrise Hostels gets 10 percent off. Calculate the discount after step 3, and return the amount as an integer with `int()`.",
+    "hints": [
+      "Follow the four steps in the given order.",
+      "`if urgent:` is enough, because `urgent` is already true or false.",
+      "10 percent off means that 90 percent remains, which is `amount * 0.9`."
+    ],
+    "explanation": "The order matters: the discount looks at the amount after the urgent charge. The default value `False` keeps the normal call short. Return only at the end, because each step changes the same amount.",
+    "language": "python",
+    "starter_code": "def bill(hours, parts, urgent=False):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "bill(2, 100) gives 600",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = bill(2, 100)\nassert got == 600, 'bill(2, 100) should be 600, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "bill(2, 100, True) gives 900",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = bill(2, 100, True)\nassert got == 900, 'bill(2, 100, True) should be 900, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "bill(8, 0) gives 1800",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = bill(8, 0)\nassert got == 1800, 'bill(8, 0) should be 1800, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "bill(6, 200, True) gives 1800",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = bill(6, 200, True)\nassert got == 1800, 'bill(6, 200, True) should be 1800, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "bill(7, 249) gives 1999",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = bill(7, 249)\nassert got == 1999, 'bill(7, 249) should be 1999, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-shift-summary",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Mix it: summary of a shift",
+    "prompt": "Write `count_urgent(tickets)`. It reads the waiting hours of so many tickets with `input()`, and returns how many wait 48 hours or more. Then use it: read the number of tickets, call the function, and print `Urgent: 2` with the real number.",
+    "hints": [
+      "The loop from yesterday fits inside the function.",
+      "Return the counter after the loop.",
+      "The program outside reads the first number and prints the result."
+    ],
+    "explanation": "The function does the counting, and the program outside does the talking. This separation helps you to test and to reuse the function.",
+    "language": "python",
+    "starter_code": "def count_urgent(tickets):\n    pass\n\n# Read the number of tickets, call the function, and print the result.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Two of three",
+        "stdin": "3\n48\n12\n90\n",
+        "expected": {
+          "stdout": "Urgent: 2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "No tickets",
+        "stdin": "0\n",
+        "expected": {
+          "stdout": "Urgent: 0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "None is urgent",
+        "stdin": "2\n1\n2\n",
+        "expected": {
+          "stdout": "Urgent: 0"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "d4-q-parameter",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What is a parameter?",
+    "prompt": "In `def price(kilos):`, what is `kilos`?",
+    "hints": [
+      "It stands in the brackets of the definition.",
+      "Where does its value come from?"
+    ],
+    "explanation": "A parameter gets its value from the call. It lives only inside the function.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The result of the function",
+        "explanation": "The result comes from return."
+      },
+      {
+        "id": "b",
+        "text": "A variable that the whole program can see",
+        "explanation": "It exists only inside the function."
+      },
+      {
+        "id": "c",
+        "text": "A name that receives a value when the function is called",
+        "explanation": "The call decides the value."
+      },
+      {
+        "id": "d",
+        "text": "The name of the function",
+        "explanation": "The name of the function is price."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d4-q-fruit",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the fruit shop",
+    "prompt": "What does this program print?",
+    "hints": [
+      "When is the default value used?",
+      "The last line adds two returned values."
+    ],
+    "explanation": "The first call uses the rate 40 and gives 80. The second call uses 50 and gives 100. The last line adds 40 and 40.",
+    "language": "python",
+    "code": "def price(kilos, rate=40):\n    return kilos * rate\n\nprint(price(2))\nprint(price(2, 50))\nprint(price(1) + price(1))\n",
+    "expected_output": "80\n100\n80"
+  },
+  {
+    "id": "d4-q-fill-def",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Complete the shop function",
+    "prompt": "The function returns True when the shop is open, from 8 to before 20 o'clock. Fill in the gaps.",
+    "hints": [
+      "A comparison is already True or False, so you can return it directly.",
+      "The hour must pass both tests."
+    ],
+    "explanation": "The function returns the answer of the comparison. You do not need an `if` for this.",
+    "template": "{{define}} is_open(hour):\n    {{give}} hour >= 8 {{join}} hour < 20",
+    "blanks": [
+      {
+        "id": "define",
+        "accepted": [
+          "def"
+        ],
+        "case_sensitive": true,
+        "explanation": "`def` starts the function."
+      },
+      {
+        "id": "give",
+        "accepted": [
+          "return"
+        ],
+        "case_sensitive": true,
+        "explanation": "The function gives the answer back."
+      },
+      {
+        "id": "join",
+        "accepted": [
+          "and"
+        ],
+        "case_sensitive": true,
+        "explanation": "Both tests must be true."
+      }
+    ]
+  },
+  {
+    "id": "d4-q-order-function",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order the lines",
+    "prompt": "Put the lines in order, so that the program prints the total of a basket.",
+    "hints": [
+      "The function must exist before you call it.",
+      "`return` is the last line of the function."
+    ],
+    "explanation": "First comes the definition, then the call, and then the output. The variable `amount` must have a value before it is returned.",
+    "items": [
+      {
+        "id": "i2",
+        "text": "    amount = apples * 5 + pears * 8"
+      },
+      {
+        "id": "i3",
+        "text": "    return amount"
+      },
+      {
+        "id": "i1",
+        "text": "def total(apples, pears):"
+      },
+      {
+        "id": "i5",
+        "text": "print(result)"
+      },
+      {
+        "id": "i4",
+        "text": "result = total(4, 2)"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "language": "python"
+  },
+  {
+    "id": "d4-q-fix-scope",
+    "type": "debugging",
+    "version": 1,
+    "title": "The name is not known",
+    "prompt": "The program should print 90. It stops with a NameError, because it uses a variable from inside the function. Repair the last two lines. Keep the function as it is.",
+    "hints": [
+      "The variable `result` lives only inside the function.",
+      "Store the returned value in a variable outside."
+    ],
+    "explanation": "The function returns the value, but the program did not store it. Local variables disappear when the function ends.",
+    "language": "python",
+    "starter_code": "def after_discount(price):\n    result = price - 10\n    return result\n\nafter_discount(100)\nprint(result)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The program prints 90",
+        "expected": {
+          "stdout": "90"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "after_discount(50) gives 40",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = after_discount(50)\nassert got == 40, 'after_discount(50) should be 40, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-q-delivery",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The delivery price",
+    "prompt": "Write `delivery(price, distance)`. Delivery is free when the price is 500 or more. Otherwise it costs 10 rupees for each kilometre. Return the delivery cost.",
+    "hints": [
+      "Handle the free case first.",
+      "Return 0 for the free case."
+    ],
+    "explanation": "The free case returns early. The last line runs only for the other orders.",
+    "language": "python",
+    "starter_code": "def delivery(price, distance):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "delivery(500, 9) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = delivery(500, 9)\nassert got == 0, 'delivery(500, 9) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "delivery(499, 9) gives 90",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = delivery(499, 9)\nassert got == 90, 'delivery(499, 9) should be 90, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "delivery(100, 0) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = delivery(100, 0)\nassert got == 0, 'delivery(100, 0) should be 0, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d4-q-stock",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Boxes for the shop",
+    "prompt": "Write `boxes(items, size=12)`. It returns how many boxes you need for all items. The last box may be partly empty. For 25 items and boxes of 12, you need 3 boxes. Use a loop.",
+    "hints": [
+      "Take one box of items away in each round.",
+      "Repeat while items are left, and count the rounds."
+    ],
+    "explanation": "Each round fills one box. The loop also counts the last box, even when it is not full.",
+    "language": "python",
+    "starter_code": "def boxes(items, size=12):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "boxes(25) gives 3",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = boxes(25)\nassert got == 3, 'boxes(25) should be 3, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "boxes(24) gives 2",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = boxes(24)\nassert got == 2, 'boxes(24) should be 2, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "boxes(0) gives 0",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = boxes(0)\nassert got == 0, 'boxes(0) should be 0, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "boxes(5, 2) gives 3",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = boxes(5, 2)\nassert got == 3, 'boxes(5, 2) should be 3, but it gave ' + repr(got)\n"
+      }
+    ]
+  }
+]

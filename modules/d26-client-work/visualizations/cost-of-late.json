@@ -1,0 +1,110 @@
+{
+  "description": "When do you notice that you misunderstood the client?",
+  "alt": "Stairs that become higher: a question on day 1, a drawing in week 1, code in week 3 and a finished product after 3 months. The repair costs more on each step.",
+  "height": 250,
+  "guess": {
+    "question": "You notice the mistake after 3 months instead of on day 1. How does the cost change?",
+    "after": "Move to the last step, and compare the bars.",
+    "options": [
+      {
+        "text": "It stays about the same"
+      },
+      {
+        "text": "It doubles"
+      },
+      {
+        "text": "It becomes many times larger",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "id": "w",
+      "label": "1 question, 2 drawing, 3 code, 4 live",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "70 + 135 * k",
+      "y": "215 - 12 * 2.4 ^ k",
+      "w": 90,
+      "h": "12 * 2.4 ^ k",
+      "fill": "light",
+      "round": 4,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "kind": "rect",
+      "x": "70 + 135 * (w - 1)",
+      "y": "215 - 12 * 2.4 ^ (w - 1)",
+      "w": 90,
+      "h": "12 * 2.4 ^ (w - 1)",
+      "fill": "red",
+      "round": 4
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": "115 + 135 * (w - 1)",
+      "y": "213 - 12 * 2.4 ^ (w - 1)",
+      "h": 40
+    },
+    {
+      "kind": "text",
+      "x": 115,
+      "y": 233,
+      "text": "question",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 250,
+      "y": 233,
+      "text": "drawing",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 385,
+      "y": 233,
+      "text": "code",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 520,
+      "y": 233,
+      "text": "live",
+      "size": 16
+    }
+  ],
+  "messages": [
+    {
+      "when": "w == 1",
+      "text": "One sentence repairs it.",
+      "tone": "success"
+    },
+    {
+      "when": "w == 4",
+      "text": "Now you must change the code, the data and the habits of all users.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "It is still possible, but it already hurts.",
+      "tone": "warning"
+    }
+  ]
+}

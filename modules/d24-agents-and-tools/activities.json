@@ -1,0 +1,644 @@
+[
+  {
+    "id": "d24-who-acts",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Who acts?",
+    "prompt": "A model answers with `{\"tool\": \"close_ticket\", \"args\": {\"id\": 5}}`. What has happened to ticket 5?",
+    "hints": [
+      "What can a model produce?",
+      "Who has the connection to the database?"
+    ],
+    "explanation": "This is the most important sentence of the day: the model suggests, and your code acts. So all protection belongs into your code.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The database asks the student",
+        "explanation": "A database does not ask anybody."
+      },
+      {
+        "id": "b",
+        "text": "It is deleted",
+        "explanation": "The tool closes tickets, and nothing has run yet."
+      },
+      {
+        "id": "c",
+        "text": "Nothing yet, because your code must check and run the call",
+        "explanation": "The text is only a wish."
+      },
+      {
+        "id": "d",
+        "text": "It is closed, because the model has called the tool",
+        "explanation": "The model has only written a text."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "d24-predict-loop",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Follow the agent",
+    "prompt": "What does this program print?",
+    "hints": [
+      "`tools[\"add\"]` is a function.",
+      "The star gives the values of the list one by one."
+    ],
+    "explanation": "The loop runs `add(2, 3)` and `double(5)`, and then it finds the answer. The star turns `[2, 3]` into two separate values.",
+    "language": "python",
+    "code": "plan = [{\"tool\": \"add\", \"args\": [2, 3]}, {\"tool\": \"double\", \"args\": [5]}, {\"answer\": \"done\"}]\ntools = {\"add\": lambda a, b: a + b, \"double\": lambda a: a * 2}\n\nfor step in plan:\n    if \"answer\" in step:\n        print(step[\"answer\"])\n        break\n    result = tools[step[\"tool\"]](*step[\"args\"])\n    print(step[\"tool\"], result)\n",
+    "expected_output": "add 5\ndouble 10\ndone"
+  },
+  {
+    "id": "d24-check-call",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Check the wish",
+    "prompt": "Write `check_call(call, tools)`. `tools` is a dictionary such as `{\"close_ticket\": {\"id\": int}}`. It names the fields of each tool and their types. Return `None` if everything is fine, and otherwise a text for the model:\n\n1. `unknown tool: NAME`\n2. `wrong fields, use: a, b` when the names of the fields are not exactly right. The names are in sorted order.\n3. `wrong type: FIELD` for the first field with a wrong type, in sorted order.",
+    "hints": [
+      "`set(call[\"args\"])` gives the names of the fields.",
+      "Compare two sets with `!=`.",
+      "The values of `fields` are types, so you can compare them with `type(value)`."
+    ],
+    "explanation": "The text goes back to the model, and it can repair its call in the next step. So a good error message helps a model in the same way as it helps a person.",
+    "language": "python",
+    "starter_code": "def check_call(call, tools):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A good call",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tools = {\"close_ticket\": {\"id\": int}, \"find\": {\"hostel\": str, \"days\": int}}\ngot = check_call({\"tool\": \"close_ticket\", \"args\": {\"id\": 5}}, tools)\nassert got == None, \"check_call gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "An unknown tool",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tools = {\"close_ticket\": {\"id\": int}, \"find\": {\"hostel\": str, \"days\": int}}\ngot = check_call({\"tool\": \"delete_all\", \"args\": {}}, tools)\nassert got == 'unknown tool: delete_all', \"check_call gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A missing field",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tools = {\"close_ticket\": {\"id\": int}, \"find\": {\"hostel\": str, \"days\": int}}\ngot = check_call({\"tool\": \"find\", \"args\": {\"hostel\": \"Lily\"}}, tools)\nassert got == 'wrong fields, use: days, hostel', \"check_call gave \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "An extra field",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tools = {\"close_ticket\": {\"id\": int}, \"find\": {\"hostel\": str, \"days\": int}}\ngot = check_call({\"tool\": \"close_ticket\", \"args\": {\"id\": 5, \"all\": True}}, tools)\nassert got == 'wrong fields, use: id', \"check_call gave \" + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "A wrong type",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "tools = {\"close_ticket\": {\"id\": int}, \"find\": {\"hostel\": str, \"days\": int}}\ngot = check_call({\"tool\": \"find\", \"args\": {\"hostel\": 5, \"days\": 2}}, tools)\nassert got == 'wrong type: hostel', \"check_call gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d24-fix-endless-agent",
+    "type": "debugging",
+    "version": 1,
+    "title": "The agent never stops",
+    "prompt": "The agent asks for the same tool again and again. Repair `run(model, tools)`: after 5 tool calls, it returns `I could not finish this.` An unknown tool must not crash the program. Its result is then the text `unknown tool`.",
+    "hints": [
+      "Use `for number in range(5)` for the tool calls.",
+      "`tools.get(name)` gives `None` for an unknown tool.",
+      "After the loop, return the text."
+    ],
+    "explanation": "A loop with a fixed end can never run forever, and it also limits the cost. The honest text at the end tells the person to take over.",
+    "language": "python",
+    "starter_code": "def run(model, tools):\n    history = []\n    while True:\n        step = model(history)\n        if \"answer\" in step:\n            return step[\"answer\"]\n        history.append(tools[step[\"tool\"]]())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A normal agent finishes",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "model = lambda h: {\"answer\": f\"found {h[0]}\"} if h else {\"tool\": \"look\"}\nassert run(model, {\"look\": lambda: 3}) == \"found 3\", \"The agent should answer after one tool.\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "An unknown tool is reported to the model",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "model = lambda h: {\"answer\": h[0]} if h else {\"tool\": \"fly\"}\nassert run(model, {}) == \"unknown tool\", \"The model should get the text unknown tool.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "An endless agent stops",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "calls = []\ndef look():\n    calls.append(1)\n    if len(calls) > 20:\n        raise RuntimeError(\"The agent does not stop.\")\n    return 0\ngot = run(lambda h: {\"tool\": \"look\"}, {\"look\": look})\nassert got == \"I could not finish this.\", \"run gave \" + repr(got)\nassert len(calls) == 5, \"The tool should run 5 times, but it ran \" + str(len(calls)) + \" times.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d24-log-costs",
+    "type": "code-editor",
+    "version": 1,
+    "title": "What did the agent do?",
+    "prompt": "Write the class `Diary`. It keeps every step of an agent.\n\n- `add(tool, args, tokens)` saves one step.\n- `total()` returns the sum of all tokens.\n- `repeats()` returns `True` if the last three steps have the same tool and the same args. Then the agent walks in circles.\n- `text()` returns one line for each step, such as `1. find_tickets {'hostel': 'Lily'}`.",
+    "hints": [
+      "Save each step as a tuple with three values.",
+      "`self.steps[-3:]` gives the last three steps, or fewer.",
+      "`step[:2]` gives only the tool and the args."
+    ],
+    "explanation": "Without a diary, nobody can explain why the agent closed a ticket. The client will ask exactly this question. The diary also shows you when to stop early.",
+    "language": "python",
+    "starter_code": "class Diary:\n    def __init__(self):\n        self.steps = []\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Total and text",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "d = Diary()\nassert d.total() == 0 and d.text() == \"\", \"A new diary is empty.\"\nd.add(\"find_tickets\", {\"hostel\": \"Lily\"}, 120)\nd.add(\"close_ticket\", {\"id\": 5}, 80)\nassert d.total() == 200, \"The total was \" + repr(d.total())\nassert d.text() == \"1. find_tickets {'hostel': 'Lily'}\\n2. close_ticket {'id': 5}\", \"The text was \" + repr(d.text())\n"
+      },
+      {
+        "id": "t2",
+        "name": "Circles are found",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "d = Diary()\nd.add(\"look\", {\"id\": 1}, 5)\nd.add(\"look\", {\"id\": 1}, 9)\nassert d.repeats() is False, \"Two equal steps are not yet a circle.\"\nd.add(\"look\", {\"id\": 1}, 7)\nassert d.repeats() is True, \"Three equal steps are a circle, also with other token numbers.\"\nd.add(\"look\", {\"id\": 2}, 5)\nassert d.repeats() is False, \"Another value breaks the circle.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d24-step-agent",
+    "type": "project-step",
+    "version": 1,
+    "title": "Project step 24: An agent with an approval",
+    "prompt": "Complete the new file `agent.py`. The model is a function `model(history)`. It returns `{\"tool\": name, \"args\": {…}}` or `{\"answer\": text}`. A tool is a dictionary with `run` (a function), `fields` (a set of names) and `dangerous` (`True` or `False`).\n\n`run_agent(model, tools, task, approve, max_steps=5)` works like this:\n\n1. The history begins with `{\"role\": \"task\", \"text\": task}`.\n2. In each step, ask the model. An answer ends the work.\n3. For a tool call, work out the result:\n   - An unknown tool gives `unknown tool`.\n   - Wrong names of fields give `wrong fields`.\n   - A dangerous tool needs `approve(name, args)`. If this is not `True`, the result is `refused by a person`.\n   - Otherwise it is the result of `run(**args)`. If the tool raises an exception, the result is `the tool failed`.\n4. Append `{\"role\": \"tool\", \"name\": name, \"args\": args, \"result\": result}` to the history.\n5. Return `{\"answer\": …, \"history\": …}`. After `max_steps` tool calls without an answer, the answer is `I could not finish this.`",
+    "hints": [
+      "Write `use_tool` first, with one check after the other. Each check returns its text.",
+      "`tool[\"run\"](**args)` gives the dictionary as named values to the function.",
+      "In the loop, ask the model first. An answer returns at once."
+    ],
+    "explanation": "The order of the checks is important: the approval comes after the check of the fields, so a person never sees a broken call. `is not True` also refuses `None` or a text, and this is the safe side. The history shows later what happened and why.",
+    "learn": "All brakes are in your code: the list of tools, the fields, the approval and the number of steps.",
+    "project": "clientdesk",
+    "step": 24,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The agent uses a tool and answers",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from agent import run_agent\ntools = {\"count\": {\"run\": lambda hostel: 3, \"fields\": {\"hostel\"}, \"dangerous\": False}}\ndef model(history):\n    if len(history) == 1:\n        assert history[0] == {\"role\": \"task\", \"text\": \"How many?\"}, \"The history should begin with the task.\"\n        return {\"tool\": \"count\", \"args\": {\"hostel\": \"Lily\"}}\n    return {\"answer\": \"There are \" + str(history[-1][\"result\"])}\ngot = run_agent(model, tools, \"How many?\", approve=lambda n, a: False)\nassert got[\"answer\"] == \"There are 3\", \"The answer was \" + repr(got[\"answer\"])\nassert got[\"history\"][1] == {\"role\": \"tool\", \"name\": \"count\", \"args\": {\"hostel\": \"Lily\"}, \"result\": 3}, \"The history was \" + repr(got[\"history\"])\n"
+      },
+      {
+        "id": "t2",
+        "name": "A dangerous tool runs only after an approval",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from agent import run_agent\nclosed, asked = [], []\ntools = {\"close\": {\"run\": lambda id: closed.append(id) or \"closed\", \"fields\": {\"id\"}, \"dangerous\": True}}\ndef model(history):\n    return {\"answer\": history[-1][\"result\"]} if len(history) > 1 else {\"tool\": \"close\", \"args\": {\"id\": 5}}\ndef no(name, args):\n    asked.append((name, args))\n    return False\nassert run_agent(model, tools, \"x\", no)[\"answer\"] == \"refused by a person\", \"Without an approval, the result should be refused by a person.\"\nassert closed == [], \"The tool ran without an approval.\"\nassert asked == [(\"close\", {\"id\": 5})], \"approve should get the name and the args.\"\nassert run_agent(model, tools, \"x\", lambda n, a: True)[\"answer\"] == \"closed\", \"After an approval, the tool should run.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Bad calls do not crash the program",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from agent import run_agent\ndef broken():\n    raise OSError(\"offline\")\ntools = {\"broken\": {\"run\": broken, \"fields\": set(), \"dangerous\": False}, \"find\": {\"run\": lambda id: id, \"fields\": {\"id\"}, \"dangerous\": False}}\nfor step, want in [({\"tool\": \"delete_all\", \"args\": {}}, \"unknown tool\"), ({\"tool\": \"find\", \"args\": {\"id\": 1, \"sql\": \"x\"}}, \"wrong fields\"), ({\"tool\": \"broken\", \"args\": {}}, \"the tool failed\")]:\n    model = lambda history, step=step: {\"answer\": history[-1][\"result\"]} if len(history) > 1 else step\n    got = run_agent(model, tools, \"x\", lambda n, a: True)[\"answer\"]\n    assert got == want, repr(step) + \" gave the result \" + repr(got) + \", and not \" + repr(want)\n"
+      },
+      {
+        "id": "t4",
+        "name": "The number of steps is limited",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from agent import run_agent\ntools = {\"look\": {\"run\": lambda: 0, \"fields\": set(), \"dangerous\": False}}\ngot = run_agent(lambda h: {\"tool\": \"look\", \"args\": {}}, tools, \"x\", lambda n, a: True, max_steps=3)\nassert got[\"answer\"] == \"I could not finish this.\", \"The answer was \" + repr(got[\"answer\"])\nassert len(got[\"history\"]) == 4, \"After the task, there should be 3 tool calls, but there are \" + str(len(got[\"history\"]) - 1)\n"
+      }
+    ],
+    "files": {
+      "agent.py": "\"\"\"A small agent. The model suggests, and this code decides.\"\"\"\n\n\ndef use_tool(tools, name, args, approve):\n    \"\"\"Run one tool after all checks, and return its result.\"\"\"\n    return \"unknown tool\"\n\n\ndef run_agent(model, tools, task, approve, max_steps=5):\n    history = [{\"role\": \"task\", \"text\": task}]\n    return {\"answer\": \"I could not finish this.\", \"history\": history}\n"
+    }
+  },
+  {
+    "id": "d24-fix-injection-rights",
+    "type": "debugging",
+    "version": 1,
+    "title": "The agent has too many rights",
+    "prompt": "The agent works for a student, but its tool `read_bill` can read every bill. A hidden order could show foreign bills. The rights must not depend on the model. Repair `make_tools(user, bills)`: the tool `read_bill(id)` returns the amount only for bills of this user. For all other cases, it returns `not found`.",
+    "hints": [
+      "The inner function knows `user` from the outer one.",
+      "Use the same check as for IDOR on day 19."
+    ],
+    "explanation": "The tools are made for one user, so the model cannot choose another one. Even a perfect hidden order finds a closed door. An agent should never have more rights than the person for whom it works.",
+    "language": "python",
+    "starter_code": "def make_tools(user, bills):\n    def read_bill(id):\n        return bills[id][\"amount\"]\n    return {\"read_bill\": read_bill}\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The own bill",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "bills = {1: {\"owner\": \"Asha\", \"amount\": 500}, 2: {\"owner\": \"Ravi\", \"amount\": 900}}\ngot = make_tools(\"Asha\", bills)[\"read_bill\"](1)\nassert got == 500, \"The tool gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "The bill of another person",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "bills = {1: {\"owner\": \"Asha\", \"amount\": 500}, 2: {\"owner\": \"Ravi\", \"amount\": 900}}\ngot = make_tools(\"Asha\", bills)[\"read_bill\"](2)\nassert got == 'not found', \"The tool gave \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A missing bill",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "bills = {1: {\"owner\": \"Asha\", \"amount\": 500}, 2: {\"owner\": \"Ravi\", \"amount\": 900}}\ngot = make_tools(\"Asha\", bills)[\"read_bill\"](7)\nassert got == 'not found', \"The tool gave \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d24-attack-the-agent",
+    "type": "practical-task",
+    "version": 1,
+    "title": "The lab: attack an agent on paper",
+    "prompt": "Think like an attacker, and then protect the agent.",
+    "hints": [
+      "Who chooses the phone number in `send_sms`?",
+      "A person who reads \"Approve action?\" fifty times a day clicks yes without thinking."
+    ],
+    "explanation": "The best brake is a narrow tool. If the program itself finds the number of the owner, the model cannot send anything to a stranger. A good approval text says: \"Close ticket 58, No Wi-Fi, because it is the same as ticket 41 from the same hall.\"",
+    "instructions": "The agent of Sunrise Hostels has these tools:\n\n- `find_tickets(hostel)` reads tickets.\n- `read_rule(title)` reads a house rule.\n- `close_ticket(id)` closes a ticket.\n- `send_sms(number, text)` sends a message.\n\n1. Write three tickets with hidden orders. One should close foreign tickets, one should send private data to a number, and one should cost a lot of money.\n2. For each attack, say which brake stops it: fewer tools, checked values, rights of the user, approval, or a limit.\n3. Change the tool `send_sms` so that the second attack is impossible, and not only forbidden.\n4. Write the text that the approving person sees before a ticket is closed. It should make a good decision possible in ten seconds.",
+    "deliverable": {
+      "kind": "text",
+      "description": "Three attacks with their brakes, the new tool, and the approval text."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "The three attacks use text that comes in through a ticket",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "Each attack has a brake outside of the prompt",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "The new tool has no free number, for example `notify_owner(ticket_id, template)`",
+        "points": 2
+      },
+      {
+        "id": "r4",
+        "criterion": "The approval text names the ticket, the reason and the effect",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d24-design-agent",
+    "type": "practical-task",
+    "version": 1,
+    "title": "Mix it: an agent for the doubles",
+    "prompt": "Plan the agent that finds double tickets. Decide what is code and what is a model.",
+    "hints": [
+      "Can SQL already find tickets of the same hostel and category from the last two hours?",
+      "What does the agent do in the first week if it may not close anything?"
+    ],
+    "explanation": "Code finds the candidates, the model compares the meaning, and a person approves. In the first weeks, the agent only writes suggestions, and you count the right ones. This way is slower, but the client learns to trust it for good reasons.",
+    "instructions": "1. Write the way of the work in five to eight steps. Mark each step with **code**, **model** or **person**.\n2. Describe two or three tools with a name, a description, the fields and the danger.\n3. Set the limits: steps, tickets in one run, and cost in one day.\n4. How do you begin? Plan the first two weeks so that the agent cannot do any damage.\n5. After which result would you give the agent more freedom? Name a number.",
+    "deliverable": {
+      "kind": "text",
+      "description": "The steps, the tools, the limits, and the plan for two weeks."
+    },
+    "rubric": [
+      {
+        "id": "r1",
+        "criterion": "At least half of the steps are normal code or a person",
+        "points": 2
+      },
+      {
+        "id": "r2",
+        "criterion": "The tools are narrow and well described",
+        "points": 2
+      },
+      {
+        "id": "r3",
+        "criterion": "All three limits are there",
+        "points": 1
+      },
+      {
+        "id": "r4",
+        "criterion": "In the first weeks, the agent only suggests, and people decide",
+        "points": 2
+      },
+      {
+        "id": "r5",
+        "criterion": "There is a measurable goal, such as 95 of 100 suggestions are right",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "d24-q-best-tool",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Choose the tool",
+    "prompt": "An agent of a shop should help customers with their orders. Which tool do you offer?",
+    "hints": [
+      "Imagine that a hidden order controls the model. What is the worst that can happen?",
+      "Which tool does only one small thing?"
+    ],
+    "explanation": "Judge each tool by the worst case. The narrow tool can show only one order, and only to its owner.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`get_order(order_id)`, only for the orders of this customer",
+        "explanation": "It is narrow, and it checks the owner."
+      },
+      {
+        "id": "b",
+        "text": "`read_all_customers()`",
+        "explanation": "Private data of all people would go into the prompt."
+      },
+      {
+        "id": "c",
+        "text": "`admin(action)`",
+        "explanation": "Nobody knows what this can do."
+      },
+      {
+        "id": "d",
+        "text": "`run_sql(query)`",
+        "explanation": "The model could read or change everything."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "d24-q-predict-agent",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict the brake",
+    "prompt": "What does this program print?",
+    "hints": [
+      "The value in the dictionary says whether the tool is dangerous.",
+      "`fly` is not in the dictionary."
+    ],
+    "explanation": "Paying is dangerous and not approved, so it is refused. Reading needs no approval. An unknown tool never runs, even with an approval.",
+    "language": "python",
+    "code": "tools = {\"read\": False, \"pay\": True}\n\ndef use(name, approved):\n    if name not in tools:\n        return \"unknown\"\n    if tools[name] and not approved:\n        return \"refused\"\n    return \"ran\"\n\nprint(use(\"pay\", False))\nprint(use(\"read\", False))\nprint(use(\"fly\", True))\n",
+    "expected_output": "refused\nran\nunknown"
+  },
+  {
+    "id": "d24-q-agent-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the brake and the problem",
+    "prompt": "Which brake helps against which problem?",
+    "hints": [
+      "One brake is about time and cost.",
+      "One helps only after the work."
+    ],
+    "explanation": "The four brakes work together. If one of them fails, the others still limit the damage.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Maximum number of steps"
+      },
+      {
+        "id": "l2",
+        "text": "Narrow tools"
+      },
+      {
+        "id": "l3",
+        "text": "Approval by a person"
+      },
+      {
+        "id": "l4",
+        "text": "Diary of all steps"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "The agent walks in circles"
+      },
+      {
+        "id": "r4",
+        "text": "Nobody knows why something happened"
+      },
+      {
+        "id": "r2",
+        "text": "The model can do much more than its task needs"
+      },
+      {
+        "id": "r3",
+        "text": "An action that nobody can undo"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "d24-q-order-agent",
+    "type": "ordering",
+    "version": 1,
+    "title": "One round of an agent",
+    "prompt": "Put the steps in order.",
+    "hints": [
+      "A person should never see a call that is broken.",
+      "The result comes last."
+    ],
+    "explanation": "First the cheap check by code, then the person, and only then the action.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "A person approves a dangerous action"
+      },
+      {
+        "id": "i2",
+        "text": "The model asks for a tool"
+      },
+      {
+        "id": "i1",
+        "text": "The model reads the task and the history"
+      },
+      {
+        "id": "i5",
+        "text": "The code runs the tool and saves the result"
+      },
+      {
+        "id": "i3",
+        "text": "The code checks the name, the fields and the rights"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ]
+  },
+  {
+    "id": "d24-q-fix-approve",
+    "type": "debugging",
+    "version": 1,
+    "title": "A yes for everything",
+    "prompt": "`approve(answer)` decides whether a refund runs. It accepts every answer except `no`, so an empty answer or a typing mistake pays out money. Repair it: only `yes`, in small or capital letters and with spaces at the ends, is an approval.",
+    "hints": [
+      "What happens with an empty answer?",
+      "Ask for the good answer, and not for the bad one."
+    ],
+    "explanation": "Dangerous things need a clear yes. Everything else counts as no. This rule is called safe by default.",
+    "language": "python",
+    "starter_code": "def approve(answer):\n    return answer != \"no\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "approve(\" Yes \") gives True",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = approve(\" Yes \")\nassert got == True, 'approve(\" Yes \") should be True, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "approve(\"\") gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = approve(\"\")\nassert got == False, 'approve(\"\") should be False, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "approve(\"NO\") gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = approve(\"NO\")\nassert got == False, 'approve(\"NO\") should be False, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "approve(\"yess\") gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = approve(\"yess\")\nassert got == False, 'approve(\"yess\") should be False, but it gave ' + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "approve(\"no\") gives False",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "got = approve(\"no\")\nassert got == False, 'approve(\"no\") should be False, but it gave ' + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "d24-q-budget",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A limit for the day",
+    "prompt": "A travel agent books rides. Write the class `Budget`. `Budget(limit)` gets the largest sum for one day.\n\n- `allow(amount)` returns `True` and remembers the amount if the sum stays at or below the limit. Otherwise it returns `False` and changes nothing. An amount of 0 or less is always refused.\n- `left()` returns the rest.",
+    "hints": [
+      "Check first, and change the sum only after that.",
+      "What would a negative amount do to the sum?"
+    ],
+    "explanation": "With a negative amount, a clever trick could make the budget larger. The model never sees this class, so it also cannot argue with it.",
+    "language": "python",
+    "starter_code": "class Budget:\n    def __init__(self, limit):\n        self.limit = limit\n        self.used = 0\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The limit holds",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "b = Budget(1000)\ngot = [b.allow(600), b.allow(500), b.allow(400), b.allow(1)]\nassert got == [True, False, True, False], \"The answers were \" + repr(got)\nassert b.left() == 0, \"The rest was \" + repr(b.left())\n"
+      },
+      {
+        "id": "t2",
+        "name": "Negative amounts are refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "b = Budget(100)\nassert b.allow(-500) is False and b.allow(0) is False, \"Refuse 0 and negative amounts.\"\nassert b.left() == 100, \"A refused amount must not change the budget.\"\n"
+      }
+    ]
+  },
+  {
+    "id": "d24-q-tool-bot",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A small agent for a library",
+    "prompt": "Write `run(model, books)`. The model gets the last result (at first `None`) and returns `(\"search\", word)`, `(\"answer\", text)` or something else.\n\n- `search` gives a list of all titles that contain the word, in small or capital letters.\n- `answer` ends the work, and `run` returns the text.\n- Every other action gives the result `not allowed`.\n- After 3 actions without an answer, return `Please ask at the desk.` without asking the model again.",
+    "hints": [
+      "Use a loop with three rounds.",
+      "Keep the last result in a variable, and give it to the model."
+    ],
+    "explanation": "This tiny agent has all brakes: one harmless tool, a refusal for everything else, and a fixed end.",
+    "language": "python",
+    "starter_code": "def run(model, books):\n    pass\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Search and answer",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "def model(result):\n    return (\"search\", \"sql\") if result is None else (\"answer\", \", \".join(result))\ngot = run(model, [\"Learn SQL\", \"Poems\", \"SQL for Data\"])\nassert got == \"Learn SQL, SQL for Data\", \"run gave \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Other actions are not allowed",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "seen = []\ndef model(result):\n    seen.append(result)\n    return (\"delete\", \"Poems\") if result is None else (\"answer\", result)\nbooks = [\"Poems\"]\nassert run(model, books) == \"not allowed\" and books == [\"Poems\"], \"Deleting must not be possible.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The agent stops",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "calls = []\ndef model(result):\n    calls.append(1)\n    if len(calls) > 9:\n        raise RuntimeError(\"The agent does not stop.\")\n    return (\"search\", \"x\")\nassert run(model, []) == \"Please ask at the desk.\" and len(calls) == 3, \"The model should be asked 3 times, but it was asked \" + str(len(calls)) + \" times.\"\n"
+      }
+    ]
+  }
+]
