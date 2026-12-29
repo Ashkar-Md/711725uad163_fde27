@@ -1,12 +1,250 @@
 {
-  "id": "forward-deployed-engineer",
-  "title": "Forward Deployed Engineer in 27 Days",
   "description": "Start with no programming at all. In 27 days you learn Python, data, web apps, deployment, AI and client work, and you build one real product for a client.",
-  "subject": "Computer Science",
-  "language": "en",
-  "version": "1.0.1",
+  "id": "forward-deployed-engineer",
   "kind": "project",
+  "language": "en",
+  "modules": [
+    {
+      "id": "d01-first-program",
+      "order": 1,
+      "path": "modules/d01-first-program"
+    },
+    {
+      "id": "d02-decisions",
+      "order": 2,
+      "path": "modules/d02-decisions"
+    },
+    {
+      "id": "d03-loops",
+      "order": 3,
+      "path": "modules/d03-loops"
+    },
+    {
+      "id": "d04-functions",
+      "order": 4,
+      "path": "modules/d04-functions"
+    },
+    {
+      "id": "d05-lists-and-git",
+      "order": 5,
+      "path": "modules/d05-lists-and-git"
+    },
+    {
+      "id": "d06-files-and-errors",
+      "order": 6,
+      "path": "modules/d06-files-and-errors"
+    },
+    {
+      "id": "d07-client-day-one",
+      "order": 7,
+      "path": "modules/d07-client-day-one"
+    },
+    {
+      "id": "d08-classes-and-modules",
+      "order": 8,
+      "path": "modules/d08-classes-and-modules"
+    },
+    {
+      "id": "d09-tests-and-reading-code",
+      "order": 9,
+      "path": "modules/d09-tests-and-reading-code"
+    },
+    {
+      "id": "d10-sql-questions",
+      "order": 10,
+      "path": "modules/d10-sql-questions"
+    },
+    {
+      "id": "d11-sql-joins-groups",
+      "order": 11,
+      "path": "modules/d11-sql-joins-groups"
+    },
+    {
+      "id": "d12-database-design",
+      "order": 12,
+      "path": "modules/d12-database-design"
+    },
+    {
+      "id": "d13-data-pipelines",
+      "order": 13,
+      "path": "modules/d13-data-pipelines"
+    },
+    {
+      "id": "d14-client-day-two",
+      "order": 14,
+      "path": "modules/d14-client-day-two"
+    },
+    {
+      "id": "d15-how-the-web-works",
+      "order": 15,
+      "path": "modules/d15-how-the-web-works"
+    },
+    {
+      "id": "d16-flask-pages",
+      "order": 16,
+      "path": "modules/d16-flask-pages"
+    },
+    {
+      "id": "d17-json-api",
+      "order": 17,
+      "path": "modules/d17-json-api"
+    },
+    {
+      "id": "d18-using-apis",
+      "order": 18,
+      "path": "modules/d18-using-apis"
+    },
+    {
+      "id": "d19-security",
+      "order": 19,
+      "path": "modules/d19-security"
+    },
+    {
+      "id": "d20-linux-docker",
+      "order": 20,
+      "path": "modules/d20-linux-docker"
+    },
+    {
+      "id": "d21-deploy-and-repair",
+      "order": 21,
+      "path": "modules/d21-deploy-and-repair"
+    },
+    {
+      "id": "d22-language-models",
+      "order": 22,
+      "path": "modules/d22-language-models"
+    },
+    {
+      "id": "d23-search-and-rag",
+      "order": 23,
+      "path": "modules/d23-search-and-rag"
+    },
+    {
+      "id": "d24-agents-and-tools",
+      "order": 24,
+      "path": "modules/d24-agents-and-tools"
+    },
+    {
+      "id": "d25-testing-ai",
+      "order": 25,
+      "path": "modules/d25-testing-ai"
+    },
+    {
+      "id": "d26-client-work",
+      "order": 26,
+      "path": "modules/d26-client-work"
+    },
+    {
+      "id": "d27-final-project",
+      "order": 27,
+      "path": "modules/d27-final-project"
+    }
+  ],
   "outcome": "Take a client's messy problem, build a working Python, SQL and AI solution, put it online, and explain it to the client in simple words.",
+  "placement": {
+    "questions": [
+      {
+        "activity": "d1-fill-variables",
+        "module": "d01-first-program"
+      },
+      {
+        "activity": "d2-fill-discount",
+        "module": "d02-decisions"
+      },
+      {
+        "activity": "d3-fill-total",
+        "module": "d03-loops"
+      },
+      {
+        "activity": "d4-fill-function",
+        "module": "d04-functions"
+      },
+      {
+        "activity": "d5-list-steps",
+        "module": "d05-lists-and-git"
+      },
+      {
+        "activity": "d6-fill-csv",
+        "module": "d06-files-and-errors"
+      },
+      {
+        "activity": "d7-count-dictionary",
+        "module": "d07-client-day-one"
+      },
+      {
+        "activity": "d8-fill-class",
+        "module": "d08-classes-and-modules"
+      },
+      {
+        "activity": "d9-assert-line",
+        "module": "d09-tests-and-reading-code"
+      },
+      {
+        "activity": "d10-fill-query",
+        "module": "d10-sql-questions"
+      },
+      {
+        "activity": "d11-fill-group",
+        "module": "d11-sql-joins-groups"
+      },
+      {
+        "activity": "d12-fill-sqlite",
+        "module": "d12-database-design"
+      },
+      {
+        "activity": "d13-fill-upsert",
+        "module": "d13-data-pipelines"
+      },
+      {
+        "activity": "d14-dict-compare",
+        "module": "d14-client-day-two"
+      },
+      {
+        "activity": "d15-fill-request",
+        "module": "d15-how-the-web-works"
+      },
+      {
+        "activity": "d16-fill-form-code",
+        "module": "d16-flask-pages"
+      },
+      {
+        "activity": "d17-choose-method",
+        "module": "d17-json-api"
+      },
+      {
+        "activity": "d18-predict-retry",
+        "module": "d18-using-apis"
+      },
+      {
+        "activity": "d19-attack-cure",
+        "module": "d19-security"
+      },
+      {
+        "activity": "d20-fill-dockerfile",
+        "module": "d20-linux-docker"
+      }
+    ]
+  },
+  "project": {
+    "entry": "app.py",
+    "id": "clientdesk",
+    "language": "python",
+    "result": "The finished app has these pages:\n\n| Address | What it shows |\n|---|---|\n| `/` | A list of all open tickets |\n| `/tickets/new` | A form for a new ticket |\n| `/api/tickets` | The tickets as JSON, for other programs |\n| `/health` | A short answer that says the app is alive |\n| `/login` | The login for the staff |\n| `/tickets/1/suggest` | For the staff: the category that the AI helper suggests, and the house rule that fits |\n\nAround the app you also build data cleaning, tests, a safe agent, an evaluation set and a handover document.",
+    "summary": "A support-ticket system for Sunrise Hostels, an invented company with many hostels. It starts as one printed line. It ends as a web app with a database, an API, a login and an AI helper that suggests what to do.",
+    "title": "ClientDesk",
+    "web_app": "app"
+  },
+  "schedule": {
+    "days_off": [
+      "sunday"
+    ],
+    "every": 1,
+    "modules_per_opening": 1,
+    "require_previous": true,
+    "time": "09:00",
+    "unit": "day",
+    "utc_offset": "+05:30"
+  },
   "skills": [
     {
       "id": "python-basics",
@@ -57,245 +295,7 @@
       "title": "I can ask, plan, explain and hand over work to a client"
     }
   ],
-  "project": {
-    "id": "clientdesk",
-    "title": "ClientDesk",
-    "summary": "A support-ticket system for Sunrise Hostels, an invented company with many hostels. It starts as one printed line. It ends as a web app with a database, an API, a login and an AI helper that suggests what to do.",
-    "language": "python",
-    "entry": "app.py",
-    "web_app": "app",
-    "result": "The finished app has these pages:\n\n| Address | What it shows |\n|---|---|\n| `/` | A list of all open tickets |\n| `/tickets/new` | A form for a new ticket |\n| `/api/tickets` | The tickets as JSON, for other programs |\n| `/health` | A short answer that says the app is alive |\n| `/login` | The login for the staff |\n| `/tickets/1/suggest` | For the staff: the category that the AI helper suggests, and the house rule that fits |\n\nAround the app you also build data cleaning, tests, a safe agent, an evaluation set and a handover document."
-  },
-  "schedule": {
-    "every": 1,
-    "unit": "day",
-    "modules_per_opening": 1,
-    "time": "09:00",
-    "utc_offset": "+05:30",
-    "days_off": [
-      "sunday"
-    ],
-    "require_previous": true
-  },
-  "placement": {
-    "questions": [
-      {
-        "module": "d01-first-program",
-        "activity": "d1-fill-variables"
-      },
-      {
-        "module": "d02-decisions",
-        "activity": "d2-fill-discount"
-      },
-      {
-        "module": "d03-loops",
-        "activity": "d3-fill-total"
-      },
-      {
-        "module": "d04-functions",
-        "activity": "d4-fill-function"
-      },
-      {
-        "module": "d05-lists-and-git",
-        "activity": "d5-list-steps"
-      },
-      {
-        "module": "d06-files-and-errors",
-        "activity": "d6-fill-csv"
-      },
-      {
-        "module": "d07-client-day-one",
-        "activity": "d7-count-dictionary"
-      },
-      {
-        "module": "d08-classes-and-modules",
-        "activity": "d8-fill-class"
-      },
-      {
-        "module": "d09-tests-and-reading-code",
-        "activity": "d9-assert-line"
-      },
-      {
-        "module": "d10-sql-questions",
-        "activity": "d10-fill-query"
-      },
-      {
-        "module": "d11-sql-joins-groups",
-        "activity": "d11-fill-group"
-      },
-      {
-        "module": "d12-database-design",
-        "activity": "d12-fill-sqlite"
-      },
-      {
-        "module": "d13-data-pipelines",
-        "activity": "d13-fill-upsert"
-      },
-      {
-        "module": "d14-client-day-two",
-        "activity": "d14-dict-compare"
-      },
-      {
-        "module": "d15-how-the-web-works",
-        "activity": "d15-fill-request"
-      },
-      {
-        "module": "d16-flask-pages",
-        "activity": "d16-fill-form-code"
-      },
-      {
-        "module": "d17-json-api",
-        "activity": "d17-choose-method"
-      },
-      {
-        "module": "d18-using-apis",
-        "activity": "d18-predict-retry"
-      },
-      {
-        "module": "d19-security",
-        "activity": "d19-attack-cure"
-      },
-      {
-        "module": "d20-linux-docker",
-        "activity": "d20-fill-dockerfile"
-      }
-    ]
-  },
-  "modules": [
-    {
-      "id": "d01-first-program",
-      "path": "modules/d01-first-program",
-      "order": 1
-    },
-    {
-      "id": "d02-decisions",
-      "path": "modules/d02-decisions",
-      "order": 2
-    },
-    {
-      "id": "d03-loops",
-      "path": "modules/d03-loops",
-      "order": 3
-    },
-    {
-      "id": "d04-functions",
-      "path": "modules/d04-functions",
-      "order": 4
-    },
-    {
-      "id": "d05-lists-and-git",
-      "path": "modules/d05-lists-and-git",
-      "order": 5
-    },
-    {
-      "id": "d06-files-and-errors",
-      "path": "modules/d06-files-and-errors",
-      "order": 6
-    },
-    {
-      "id": "d07-client-day-one",
-      "path": "modules/d07-client-day-one",
-      "order": 7
-    },
-    {
-      "id": "d08-classes-and-modules",
-      "path": "modules/d08-classes-and-modules",
-      "order": 8
-    },
-    {
-      "id": "d09-tests-and-reading-code",
-      "path": "modules/d09-tests-and-reading-code",
-      "order": 9
-    },
-    {
-      "id": "d10-sql-questions",
-      "path": "modules/d10-sql-questions",
-      "order": 10
-    },
-    {
-      "id": "d11-sql-joins-groups",
-      "path": "modules/d11-sql-joins-groups",
-      "order": 11
-    },
-    {
-      "id": "d12-database-design",
-      "path": "modules/d12-database-design",
-      "order": 12
-    },
-    {
-      "id": "d13-data-pipelines",
-      "path": "modules/d13-data-pipelines",
-      "order": 13
-    },
-    {
-      "id": "d14-client-day-two",
-      "path": "modules/d14-client-day-two",
-      "order": 14
-    },
-    {
-      "id": "d15-how-the-web-works",
-      "path": "modules/d15-how-the-web-works",
-      "order": 15
-    },
-    {
-      "id": "d16-flask-pages",
-      "path": "modules/d16-flask-pages",
-      "order": 16
-    },
-    {
-      "id": "d17-json-api",
-      "path": "modules/d17-json-api",
-      "order": 17
-    },
-    {
-      "id": "d18-using-apis",
-      "path": "modules/d18-using-apis",
-      "order": 18
-    },
-    {
-      "id": "d19-security",
-      "path": "modules/d19-security",
-      "order": 19
-    },
-    {
-      "id": "d20-linux-docker",
-      "path": "modules/d20-linux-docker",
-      "order": 20
-    },
-    {
-      "id": "d21-deploy-and-repair",
-      "path": "modules/d21-deploy-and-repair",
-      "order": 21
-    },
-    {
-      "id": "d22-language-models",
-      "path": "modules/d22-language-models",
-      "order": 22
-    },
-    {
-      "id": "d23-search-and-rag",
-      "path": "modules/d23-search-and-rag",
-      "order": 23
-    },
-    {
-      "id": "d24-agents-and-tools",
-      "path": "modules/d24-agents-and-tools",
-      "order": 24
-    },
-    {
-      "id": "d25-testing-ai",
-      "path": "modules/d25-testing-ai",
-      "order": 25
-    },
-    {
-      "id": "d26-client-work",
-      "path": "modules/d26-client-work",
-      "order": 26
-    },
-    {
-      "id": "d27-final-project",
-      "path": "modules/d27-final-project",
-      "order": 27
-    }
-  ]
+  "subject": "Computer Science",
+  "title": "Forward Deployed Engineer in 27 Days",
+  "version": "1.0.2"
 }

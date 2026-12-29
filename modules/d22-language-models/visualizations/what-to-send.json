@@ -1,21 +1,158 @@
 {
-  "question": "The model should find the category of a ticket. The ticket has a name, a phone number and the text. What do you send?",
-  "options": [
+  "description": "The model should find the category of this ticket. What leaves the building?",
+  "alt": "A hostel on the left and the computers of the model company on the right, with a wall between them. The parts of a ticket are cards: the problem, the name, the phone number and the room. The cards that you send move through the wall.",
+  "height": 240,
+  "guess": {
+    "question": "The ticket has a name, a phone number, a room and the text. What do you send?",
+    "after": "Send one part after the other. Which part helps to find the category?",
+    "options": [
+      {
+        "text": "Everything, because more data gives better answers"
+      },
+      {
+        "text": "Only the text, without phone numbers and names",
+        "correct": true
+      },
+      {
+        "text": "Only the phone number"
+      }
+    ]
+  },
+  "inputs": [
     {
-      "id": "o1",
-      "text": "Everything, because more data gives better answers",
-      "why": "The name does not help to find the category."
+      "id": "k",
+      "label": "Parts that you send",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": 315,
+      "y1": 40,
+      "x2": 315,
+      "y2": 225,
+      "stroke": "grey",
+      "width": 6
     },
     {
-      "id": "o2",
-      "text": "Only the text, without phone numbers and names",
-      "why": "The task needs nothing else.",
-      "correct": true
+      "kind": "object",
+      "name": "house",
+      "x": 70,
+      "y": 190,
+      "h": 90
     },
     {
-      "id": "o3",
-      "text": "Only the phone number",
-      "why": "It says nothing about the problem."
+      "kind": "object",
+      "name": "server",
+      "x": 575,
+      "y": 190,
+      "h": 110
+    },
+    {
+      "kind": "text",
+      "x": 70,
+      "y": 215,
+      "text": "hostel",
+      "size": 16
+    },
+    {
+      "kind": "text",
+      "x": 570,
+      "y": 215,
+      "text": "model company",
+      "size": 16
+    },
+    {
+      "kind": "rect",
+      "x": "140 + 190 * min(1, max(0, k - 0))",
+      "y": 50,
+      "w": 160,
+      "h": 34,
+      "fill": "green",
+      "round": 6
+    },
+    {
+      "kind": "text",
+      "x": "220 + 190 * min(1, max(0, k - 0))",
+      "y": 67,
+      "text": "the problem",
+      "size": 17
+    },
+    {
+      "kind": "rect",
+      "x": "140 + 190 * min(1, max(0, k - 1))",
+      "y": 92,
+      "w": 160,
+      "h": 34,
+      "fill": "light",
+      "round": 6,
+      "fill_to": "orange",
+      "mix": "min(1, max(0, k - 1))"
+    },
+    {
+      "kind": "text",
+      "x": "220 + 190 * min(1, max(0, k - 1))",
+      "y": 109,
+      "text": "name",
+      "size": 17
+    },
+    {
+      "kind": "rect",
+      "x": "140 + 190 * min(1, max(0, k - 2))",
+      "y": 134,
+      "w": 160,
+      "h": 34,
+      "fill": "light",
+      "round": 6,
+      "fill_to": "orange",
+      "mix": "min(1, max(0, k - 2))"
+    },
+    {
+      "kind": "text",
+      "x": "220 + 190 * min(1, max(0, k - 2))",
+      "y": 151,
+      "text": "phone number",
+      "size": 17
+    },
+    {
+      "kind": "rect",
+      "x": "140 + 190 * min(1, max(0, k - 3))",
+      "y": 176,
+      "w": 160,
+      "h": 34,
+      "fill": "light",
+      "round": 6,
+      "fill_to": "orange",
+      "mix": "min(1, max(0, k - 3))"
+    },
+    {
+      "kind": "text",
+      "x": "220 + 190 * min(1, max(0, k - 3))",
+      "y": 193,
+      "text": "room",
+      "size": 17
+    }
+  ],
+  "messages": [
+    {
+      "when": "k == 1",
+      "text": "This is enough. The category is in the text, and nothing private leaves the building.",
+      "tone": "success"
+    },
+    {
+      "when": "k == 4",
+      "text": "Now another company has everything about this person, and the category is not better.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "This part does not help to find the category, but it is private.",
+      "tone": "warning"
     }
   ]
 }

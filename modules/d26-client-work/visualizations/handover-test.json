@@ -1,21 +1,164 @@
 {
-  "question": "How do you know that your handover document is good?",
-  "options": [
+  "description": "A new colleague works with your document, and you say nothing. How far do they come?",
+  "alt": "A bridge with room for five planks: start, settings, backup, repair and open points. Each written part is one plank. A person walks over the bridge and stops where a plank is missing. You stand on the left side.",
+  "height": 230,
+  "guess": {
+    "question": "How do you know that your handover document is good?",
+    "after": "Write one part after the other. Where does your colleague stop?",
+    "options": [
+      {
+        "text": "It has more than 20 pages"
+      },
+      {
+        "text": "Another person starts the program with it, without your help",
+        "correct": true
+      },
+      {
+        "text": "You understand every sentence"
+      }
+    ]
+  },
+  "inputs": [
     {
-      "id": "o1",
-      "text": "It has more than 20 pages",
-      "why": "Long documents are often not read."
+      "id": "n",
+      "label": "Parts that are written",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 2,
+      "whole": true
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 150,
+      "w": 106,
+      "h": 80,
+      "fill": "brown"
     },
     {
-      "id": "o2",
-      "text": "Another person starts the program with it, without your help",
-      "why": "This is the only real test.",
-      "correct": true
+      "kind": "rect",
+      "x": 534,
+      "y": 150,
+      "w": 106,
+      "h": 80,
+      "fill": "brown"
     },
     {
-      "id": "o3",
-      "text": "You understand every sentence",
-      "why": "You already know everything that is missing."
+      "kind": "rect",
+      "x": 106,
+      "y": 205,
+      "w": 428,
+      "h": 25,
+      "fill": "sky"
+    },
+    {
+      "kind": "rect",
+      "x": "110 + 85 * k",
+      "y": 150,
+      "w": 80,
+      "h": 14,
+      "fill": "teal",
+      "round": 3,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "when": "k < n"
+    },
+    {
+      "kind": "text",
+      "x": 150,
+      "y": 184,
+      "text": "start",
+      "size": 14
+    },
+    {
+      "kind": "text",
+      "x": 235,
+      "y": 184,
+      "text": "settings",
+      "size": 14
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 184,
+      "text": "backup",
+      "size": 14
+    },
+    {
+      "kind": "text",
+      "x": 405,
+      "y": 184,
+      "text": "repair",
+      "size": 14
+    },
+    {
+      "kind": "text",
+      "x": 490,
+      "y": 184,
+      "text": "open points",
+      "size": 14
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": 24,
+      "y": 150,
+      "h": 80,
+      "fill": "grey"
+    },
+    {
+      "kind": "text",
+      "x": 24,
+      "y": 170,
+      "text": "you",
+      "size": 16,
+      "fill": "white"
+    },
+    {
+      "kind": "object",
+      "name": "person",
+      "x": "70 + 88 * n + 55 * max(0, n - 4)",
+      "y": 150,
+      "h": 80,
+      "fill": "orange"
+    },
+    {
+      "kind": "text",
+      "x": "70 + 88 * n + 55 * max(0, n - 4)",
+      "y": 54,
+      "text": "colleague",
+      "size": 16
+    },
+    {
+      "kind": "object",
+      "name": "flag",
+      "x": 612,
+      "y": 150,
+      "h": 50
+    }
+  ],
+  "messages": [
+    {
+      "when": "n == 5",
+      "text": "Your colleague comes to the other side without you. This is the only real test.",
+      "tone": "success"
+    },
+    {
+      "when": "n == 0",
+      "text": "Without a document, your colleague cannot even start the program.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Here your colleague needs you. You know this part, so you did not notice that it is missing.",
+      "tone": "warning"
     }
   ]
 }

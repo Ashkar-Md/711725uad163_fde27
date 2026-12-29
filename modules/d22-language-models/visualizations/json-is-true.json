@@ -1,21 +1,101 @@
 {
-  "question": "The model answers with perfect JSON, and the category is in your list. What do you know now?",
-  "options": [
+  "description": "The model has sorted 40 tickets. Every answer is perfect JSON, and every category is in your list.",
+  "alt": "Forty sheets of paper, one for each answer. Green sheets have the right category, and red sheets have a wrong one. When the model is right less often, more sheets are red.",
+  "height": 255,
+  "guess": {
+    "question": "The model answers with perfect JSON, and the category is in your list. What do you know now?",
+    "after": "Set the slider to 80. How many tickets go to the wrong person?",
+    "options": [
+      {
+        "text": "The category is right for this ticket"
+      },
+      {
+        "text": "Your program can work with the answer, but the choice can be wrong",
+        "correct": true
+      },
+      {
+        "text": "The model has checked the bathroom"
+      }
+    ]
+  },
+  "inputs": [
     {
-      "id": "o1",
-      "text": "The category is right for this ticket",
-      "why": "The form is right, but the choice can still be wrong."
+      "id": "p",
+      "label": "Right choices",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "value": 90,
+      "unit": "%"
+    }
+  ],
+  "values": [
+    {
+      "id": "good",
+      "formula": "round(40 * p / 100)"
     },
     {
-      "id": "o2",
-      "text": "Your program can work with the answer, but the choice can be wrong",
-      "why": "So you also measure how often it is right.",
-      "correct": true
+      "id": "bad",
+      "formula": "40 - round(40 * p / 100)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "file",
+      "x": "68 + 56 * c",
+      "y": "56 + 50 * r",
+      "h": 44,
+      "fill": "green",
+      "repeat": [
+        {
+          "id": "c",
+          "count": 10
+        },
+        {
+          "id": "r",
+          "count": 4
+        }
+      ],
+      "when": "(r * 10 + c) * 7 % 40 < round(40 * p / 100)"
     },
     {
-      "id": "o3",
-      "text": "The model has checked the bathroom",
-      "why": "It has only seen the text."
+      "kind": "object",
+      "name": "file",
+      "x": "68 + 56 * c",
+      "y": "56 + 50 * r",
+      "h": 44,
+      "fill": "red",
+      "repeat": [
+        {
+          "id": "c",
+          "count": 10
+        },
+        {
+          "id": "r",
+          "count": 4
+        }
+      ],
+      "when": "(r * 10 + c) * 7 % 40 >= round(40 * p / 100)"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 232,
+      "text": "{good} right, {bad} wrong, and all 40 have perfect JSON",
+      "size": 20
+    }
+  ],
+  "messages": [
+    {
+      "when": "p == 100",
+      "text": "You know this only because somebody compared the answers with the right ones.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "Your check of the form accepts the red sheets too. So you also measure how often the choice is right.",
+      "tone": "warning"
     }
   ]
 }

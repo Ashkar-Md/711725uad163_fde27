@@ -1,21 +1,165 @@
 {
-  "question": "Which question do you send to Farah first?",
-  "options": [
+  "description": "One real day at four schools (example numbers). Each crate is ten meals.",
+  "alt": "A school with two groups of crates. The left group shows the ordered meals, and the right group shows the delivered meals. Empty red places are missing meals, and orange crates are too many.",
+  "height": 230,
+  "guess": {
+    "question": "Which question do you send to Farah first?",
+    "after": "Go from school to school. What does one real day tell you that the word AI does not?",
+    "options": [
+      {
+        "text": "\"Which AI model do you want?\""
+      },
+      {
+        "text": "\"Can you show me yesterday: which schools had too few meals, and what did the file and the drivers say?\"",
+        "correct": true
+      },
+      {
+        "text": "\"Can we do it next week?\""
+      }
+    ]
+  },
+  "inputs": [
     {
-      "id": "o1",
-      "text": "\"Which AI model do you want?\"",
-      "why": "Farah has a problem with meals, and not with models."
+      "id": "s",
+      "label": "School",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 1,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "o",
+      "formula": "pick(round(s) - 1, 120, 80, 100, 150)"
     },
     {
-      "id": "o2",
-      "text": "\"Can you show me yesterday: which schools had too few meals, and what did the file and the drivers say?\"",
-      "why": "One real day shows the problem and the data.",
-      "correct": true
+      "id": "g",
+      "formula": "pick(round(s) - 1, 90, 100, 100, 110)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "school",
+      "x": 320,
+      "y": 92,
+      "h": 66
     },
     {
-      "id": "o3",
-      "text": "\"Can we do it next week?\"",
-      "why": "Look at the problem first. Perhaps a small part is possible today."
+      "kind": "text",
+      "x": 320,
+      "y": 14,
+      "text": "School {s}",
+      "size": 18
+    },
+    {
+      "kind": "object",
+      "name": "crate",
+      "x": "52 + 27 * c",
+      "y": "150 + 32 * r",
+      "h": 25,
+      "repeat": [
+        {
+          "id": "c",
+          "count": 10
+        },
+        {
+          "id": "r",
+          "count": 2
+        }
+      ],
+      "when": "r * 10 + c < o / 10"
+    },
+    {
+      "kind": "object",
+      "name": "crate",
+      "x": "345 + 27 * c",
+      "y": "150 + 32 * r",
+      "h": 25,
+      "repeat": [
+        {
+          "id": "c",
+          "count": 10
+        },
+        {
+          "id": "r",
+          "count": 2
+        }
+      ],
+      "when": "r * 10 + c < min(o, g) / 10"
+    },
+    {
+      "kind": "object",
+      "name": "crate",
+      "x": "345 + 27 * c",
+      "y": "150 + 32 * r",
+      "h": 25,
+      "fill": "orange",
+      "repeat": [
+        {
+          "id": "c",
+          "count": 10
+        },
+        {
+          "id": "r",
+          "count": 2
+        }
+      ],
+      "when": "and(r * 10 + c >= o / 10, r * 10 + c < g / 10)"
+    },
+    {
+      "kind": "rect",
+      "x": "334 + 27 * c",
+      "y": "127 + 32 * r",
+      "w": 22,
+      "h": 22,
+      "fill": "white",
+      "stroke": "red",
+      "width": 2,
+      "repeat": [
+        {
+          "id": "c",
+          "count": 10
+        },
+        {
+          "id": "r",
+          "count": 2
+        }
+      ],
+      "when": "and(r * 10 + c >= g / 10, r * 10 + c < o / 10)"
+    },
+    {
+      "kind": "text",
+      "x": 170,
+      "y": 208,
+      "text": "{o} meals ordered",
+      "size": 18
+    },
+    {
+      "kind": "text",
+      "x": 465,
+      "y": 208,
+      "text": "{g} meals delivered",
+      "size": 18
+    }
+  ],
+  "messages": [
+    {
+      "when": "g < o",
+      "text": "Too few meals. Now you can ask what the file and the driver said about this school.",
+      "tone": "danger"
+    },
+    {
+      "when": "g > o",
+      "text": "Too many meals. Somebody will throw food away.",
+      "tone": "warning"
+    },
+    {
+      "when": "1",
+      "text": "Here everything was right. So the problem is not in every school.",
+      "tone": "success"
     }
   ]
 }

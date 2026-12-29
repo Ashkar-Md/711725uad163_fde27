@@ -29,7 +29,7 @@ A **scope** says what you will deliver, how both sides can check it, and what do
 
 New wishes are normal. Do not say only yes or no. Say what it costs: "Yes, we can add this. Then the export moves to next week. Which one is more important?"
 
-:::interactive{type="scene" id="new-wish"}
+:::interactive{type="picture" id="new-wish"}
 :::
 
 ## Estimates are ranges
@@ -56,7 +56,7 @@ One day you go to the next client. A **handover** lets the others work without y
 
 The best test is simple: another person follows the document while you sit there and say nothing.
 
-:::interactive{type="check" id="handover-test"}
+:::interactive{type="picture" id="handover-test"}
 :::
 
 ## What you know now

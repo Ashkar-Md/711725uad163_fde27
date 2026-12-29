@@ -17,7 +17,7 @@ This email arrives at 9:00:
 
 > "Hello! Fresh Kitchen cooks lunch for 40 schools. Every day, some schools get too few meals, and others throw food away. The orders come as a file, and the drivers have their own app. My boss wants an AI until this evening. Can you help? Regards, Farah"
 
-:::interactive{type="check" id="farah-first"}
+:::interactive{type="picture" id="farah-first"}
 :::
 
 The word AI is in the message. That does not mean that AI is the answer. Find the problem first.
@@ -56,7 +56,7 @@ It will happen today, and it happens to every engineer. Use these steps:
 3. Make the problem smaller, until it fits into five lines.
 4. After 20 minutes without progress, ask for help. Show the three steps from above.
 
-:::interactive{type="check" id="stuck"}
+:::interactive{type="picture" id="stuck"}
 :::
 
 ## After today

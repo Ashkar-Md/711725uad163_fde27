@@ -62,7 +62,7 @@ Real prices change often, so look them up before you calculate for a client.
 
 When you call a model of another company, your text goes to its computers. So send only what is needed. Remove names, phone numbers and rooms when the task does not need them. Ask the client before you send any data, and write the answer down.
 
-:::interactive{type="check" id="what-to-send"}
+:::interactive{type="picture" id="what-to-send"}
 :::
 
 ## What you know now
@@ -71,5 +71,5 @@ When you call a model of another company, your text goes to its computers. So se
 - A good prompt has a role, a task, rules, data and a form.
 - Check every answer with code, and send as little private data as possible.
 
-:::interactive{type="check" id="json-is-true"}
+:::interactive{type="picture" id="json-is-true"}
 :::

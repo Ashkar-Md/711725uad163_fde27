@@ -1,21 +1,126 @@
 {
-  "question": "You have searched for a mistake for 40 minutes. What is the best next step?",
-  "options": [
+  "description": "One line of this program is wrong. Cut the program in half, and keep the half that still shows the mistake.",
+  "alt": "A program with 32 lines in two columns. With each cut, half of the dark lines become pale. After three cuts, four lines are left, and a bug sits next to one of them.",
+  "height": 270,
+  "guess": {
+    "question": "You have searched for a mistake for 40 minutes. What is the best next step?",
+    "after": "Cut until a colleague can read the rest in one minute.",
+    "options": [
+      {
+        "text": "Go on alone until the evening"
+      },
+      {
+        "text": "Show a colleague the smallest example, with what you expected and what you got",
+        "correct": true
+      },
+      {
+        "text": "Write everything again from the beginning"
+      }
+    ]
+  },
+  "inputs": [
     {
-      "id": "o1",
-      "text": "Go on alone until the evening",
-      "why": "The demo will not wait."
+      "id": "c",
+      "label": "Cuts",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "value": 0,
+      "whole": true
+    }
+  ],
+  "values": [
+    {
+      "id": "size",
+      "formula": "32 / 2 ^ round(c)"
     },
     {
-      "id": "o2",
-      "text": "Show a colleague the smallest example, with what you expected and what you got",
-      "why": "Often you find the mistake while you explain it.",
-      "correct": true
+      "id": "first",
+      "formula": "floor(21 / (32 / 2 ^ round(c))) * 32 / 2 ^ round(c)"
+    }
+  ],
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": "50 + 290 * a",
+      "y": "48 + 13 * r",
+      "w": "110 + 110 * noise(16 * a + r)",
+      "h": 8,
+      "fill": "light",
+      "round": 3,
+      "repeat": [
+        {
+          "id": "a",
+          "count": 2
+        },
+        {
+          "id": "r",
+          "count": 16
+        }
+      ],
+      "when": "not(and(16 * a + r >= first, 16 * a + r < first + size))"
     },
     {
-      "id": "o3",
-      "text": "Write everything again from the beginning",
-      "why": "You would probably make the same mistake again."
+      "kind": "rect",
+      "x": "50 + 290 * a",
+      "y": "48 + 13 * r",
+      "w": "110 + 110 * noise(16 * a + r)",
+      "h": 8,
+      "fill": "navy",
+      "round": 3,
+      "repeat": [
+        {
+          "id": "a",
+          "count": 2
+        },
+        {
+          "id": "r",
+          "count": 16
+        }
+      ],
+      "when": "(and(16 * a + r >= first, 16 * a + r < first + size))"
+    },
+    {
+      "kind": "rect",
+      "x": "340",
+      "y": 113,
+      "w": "110 + 110 * noise(21)",
+      "h": 8,
+      "fill": "red",
+      "round": 3,
+      "when": "round(c) == 3"
+    },
+    {
+      "kind": "object",
+      "name": "bug",
+      "x": 595,
+      "y": 134,
+      "h": 36,
+      "when": "round(c) == 3"
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 22,
+      "text": "{size} lines to read",
+      "size": 22
+    }
+  ],
+  "messages": [
+    {
+      "when": "c == 3",
+      "text": "Four lines. Show them to a colleague. Often you find the mistake while you explain it.",
+      "tone": "success"
+    },
+    {
+      "when": "c == 0",
+      "text": "Nobody can help you quickly with all of this.",
+      "tone": "danger"
+    },
+    {
+      "when": "1",
+      "text": "Better. Run the smaller program, and look whether the mistake is still there.",
+      "tone": "warning"
     }
   ]
 }

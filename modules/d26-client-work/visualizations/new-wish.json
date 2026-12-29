@@ -1,159 +1,177 @@
 {
-  "description": "In the middle of the project, a new wish arrives.",
-  "nodes": [
+  "description": "The plan has five parts, and the flag marks the agreed end. Each part and each new wish costs two days.",
+  "alt": "A time line from day 0 to day 20 with a flag on day 10. Blue blocks are the planned parts, and orange blocks are new wishes. Parts that move to later lie in a second row below.",
+  "height": 235,
+  "guess": {
+    "question": "The client has five small wishes, and you say yes to each one. What happens to the end?",
+    "after": "Add two wishes. Then find a way to finish on day 10 again.",
+    "options": [
+      {
+        "text": "Nothing, because each wish is small"
+      },
+      {
+        "text": "It moves by one or two days"
+      },
+      {
+        "text": "The project takes twice as long",
+        "correct": true
+      }
+    ]
+  },
+  "inputs": [
     {
-      "id": "c",
-      "label": "Client",
-      "icon": "person",
-      "x": 10,
-      "y": 50
+      "id": "w",
+      "label": "New wishes",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 0,
+      "whole": true
     },
     {
-      "id": "y",
-      "label": "You",
-      "icon": "laptop",
-      "x": 45,
-      "y": 50
-    },
-    {
-      "id": "p",
-      "label": "Plan",
-      "icon": "file",
-      "x": 82,
-      "y": 50
+      "id": "m",
+      "label": "Planned parts that move to later",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 0,
+      "whole": true
     }
   ],
-  "links": [
+  "values": [
     {
-      "id": "a",
-      "from": "c",
-      "to": "y"
-    },
-    {
-      "id": "b",
-      "from": "y",
-      "to": "c"
-    },
-    {
-      "id": "d",
-      "from": "y",
-      "to": "p"
+      "id": "e",
+      "formula": "round(10 + 2 * w - 2 * m)"
     }
   ],
-  "scenarios": [
+  "shapes": [
     {
-      "id": "s1",
-      "label": "Yes to everything",
-      "steps": [
+      "kind": "line",
+      "x1": 40,
+      "y1": 150,
+      "x2": 600,
+      "y2": 150,
+      "stroke": "ink",
+      "width": 3
+    },
+    {
+      "kind": "text",
+      "x": "40 + 140 * k",
+      "y": 170,
+      "text": "{d}",
+      "size": 16,
+      "repeat": [
         {
-          "caption": "The client asks for a chart.",
-          "flows": [
-            {
-              "link": "a",
-              "label": "a chart"
-            }
-          ],
-          "focus": [
-            "y"
-          ]
-        },
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "let": [
         {
-          "caption": "You say yes, and tell nobody what it costs.",
-          "flows": [
-            {
-              "link": "d",
-              "label": "+ chart",
-              "tone": "warning"
-            }
-          ],
-          "focus": [
-            "p"
-          ],
-          "nodes": {
-            "p": {
-              "status": "warning"
-            }
-          }
-        },
-        {
-          "caption": "Five wishes later, everything is late, and both sides are angry.",
-          "focus": [
-            "p"
-          ],
-          "nodes": {
-            "p": {
-              "status": "error"
-            },
-            "y": {
-              "status": "error"
-            },
-            "c": {
-              "status": "error"
-            }
-          }
+          "id": "d",
+          "formula": "5 * k"
         }
       ]
     },
     {
-      "id": "s2",
-      "label": "Show the price",
-      "steps": [
+      "kind": "rect",
+      "x": "41 + 56 * k",
+      "y": 104,
+      "w": 54,
+      "h": 40,
+      "fill": "blue",
+      "round": 5,
+      "repeat": [
         {
-          "caption": "The client asks for a chart.",
-          "flows": [
-            {
-              "link": "a",
-              "label": "a chart"
-            }
-          ],
-          "focus": [
-            "y"
-          ]
-        },
-        {
-          "caption": "You answer: two days, and then the export moves to next week.",
-          "flows": [
-            {
-              "link": "b",
-              "label": "2 days"
-            }
-          ],
-          "focus": [
-            "c"
-          ]
-        },
-        {
-          "caption": "The client chooses the chart first.",
-          "flows": [
-            {
-              "link": "a",
-              "label": "chart first",
-              "tone": "success"
-            }
-          ],
-          "focus": [
-            "y"
-          ]
-        },
-        {
-          "caption": "The plan is changed, and both sides know it.",
-          "flows": [
-            {
-              "link": "d",
-              "label": "new order",
-              "tone": "success"
-            }
-          ],
-          "focus": [
-            "p"
-          ],
-          "nodes": {
-            "p": {
-              "status": "ok"
-            }
-          }
+          "id": "k",
+          "count": 5
         }
-      ]
+      ],
+      "when": "k < 5 - m"
+    },
+    {
+      "kind": "rect",
+      "x": "41 + 56 * (5 - m + k)",
+      "y": 104,
+      "w": 54,
+      "h": 40,
+      "fill": "orange",
+      "round": 5,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "when": "k < w"
+    },
+    {
+      "kind": "rect",
+      "x": "41 + 56 * k",
+      "y": 192,
+      "w": 54,
+      "h": 30,
+      "fill": "sky",
+      "round": 5,
+      "repeat": [
+        {
+          "id": "k",
+          "count": 5
+        }
+      ],
+      "when": "k < m"
+    },
+    {
+      "kind": "text",
+      "x": 385,
+      "y": 207,
+      "text": "for later",
+      "size": 17,
+      "when": "m > 0"
+    },
+    {
+      "kind": "line",
+      "x1": 320,
+      "y1": 50,
+      "x2": 320,
+      "y2": 150,
+      "stroke": "red",
+      "width": 2
+    },
+    {
+      "kind": "object",
+      "name": "flag",
+      "x": 330,
+      "y": 98,
+      "h": 44
+    },
+    {
+      "kind": "text",
+      "x": 320,
+      "y": 24,
+      "text": "The end is on day {e}",
+      "size": 22
+    }
+  ],
+  "messages": [
+    {
+      "when": "w > m",
+      "text": "Yes to everything: the end moves, and nobody has agreed to it. Soon both sides are angry.",
+      "tone": "danger"
+    },
+    {
+      "when": "m > w",
+      "text": "You are ready early, but the client gets less than you promised.",
+      "tone": "warning"
+    },
+    {
+      "when": "w > 0",
+      "text": "You showed the price, and the client chose. Something else moves to later, and the end stays.",
+      "tone": "success"
+    },
+    {
+      "when": "1",
+      "text": "This is the plan that both sides know."
     }
   ]
 }
