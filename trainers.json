@@ -1,0 +1,14 @@
+{
+  "format": "kgpractica-trainers-v1",
+  "about": "People whose public keys are in manifest.json trainer_recipients. Managed by KGPractica Teach → Share. Public keys only.",
+  "trainers": [
+    {
+      "login": "Aiswariya3a",
+      "github_id": 113989649,
+      "recipients": [
+        "age1dasgj600wfz9hnqhczryg2ccx09ang8dskxm3ay3df8gt8gpts4qcm8fh7"
+      ],
+      "added_at": "2026-12-29T01:37:43.258Z"
+    }
+  ]
+}

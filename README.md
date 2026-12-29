@@ -43,6 +43,7 @@ KGPractica downloads the Python packages for Flask once. After that, the tasks i
 - **One start date for the whole class:** add `"start_date": "YYYY-MM-DD"` to `schedule` in `course.json`. You can also change the time and the free days there.
 - **What the app checks:** code, SQL, projects and questions are checked by the app.
 - **What the app cannot check:** practical tasks, such as Git, Docker, messages to clients and demos, are marked by the students themselves with a list of points. Please look at some of them each week. The most important ones are on the days 7, 14, 21, 26 and 27.
+- **Private work:** the names, answers and code that students send are locked. Only people with a key of this course can read them in KGPractica, under Teach. A short summary of the progress stays public, and so does the name of the student's repository, which has the register number in it. To let another trainer read the work, use Teach → Share before the students begin.
 - **Live final:** on day 27, each student shows the work to you for ten minutes. You play Farah from Fresh Kitchen. The task has example questions.
 - **Answers:** the answers of the questions and the tests are in the files of the course, as in every KGPractica course. A student who searches there can find them. The live final shows who really understood the work.
 - **Security tasks:** the students attack only their own program. Please say this clearly on day 19.

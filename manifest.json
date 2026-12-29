@@ -1,7 +1,12 @@
 {
+  "protect_submissions": true,
+  "trainer_recipients": [
+    "age1wejyz8lzqmp5m5ysdhkcwzh0tj0sawfchr4k5glayv3hkv44k3ls8p6fva",
+    "age1dasgj600wfz9hnqhczryg2ccx09ang8dskxm3ay3df8gt8gpts4qcm8fh7"
+  ],
   "schema_version": "1.0",
   "content_id": "forward-deployed-engineer",
-  "content_version": "1.0.0",
+  "content_version": "1.0.1",
   "minimum_app_version": "0.8.0",
   "required_features": [
     "activity:code-editor@1",

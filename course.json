@@ -4,7 +4,7 @@
   "description": "Start with no programming at all. In 27 days you learn Python, data, web apps, deployment, AI and client work, and you build one real product for a client.",
   "subject": "Computer Science",
   "language": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "project",
   "outcome": "Take a client's messy problem, build a working Python, SQL and AI solution, put it online, and explain it to the client in simple words.",
   "skills": [
